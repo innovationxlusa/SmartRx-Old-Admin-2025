@@ -1,0 +1,9 @@
+<div>
+	<table cellspacing="0" rules="all" style="border-width:0px;border-style:None;border-collapse:collapse;">
+		<tr>
+			<th scope="col">EmployeeID</th><th scope="col">EmployeeFullName</th><th scope="col">DesignationName</th><th scope="col">JobLevelName</th><th scope="col">Ordering</th><th scope="col">EmployeeJoinDate</th><th scope="col">ConfirmationDate</th><th scope="col">DebitBranchID</th><th scope="col">CostCenterID</th><th scope="col">JobBaseName</th><th scope="col">BonusPercentage</th><th scope="col">BonusDate</th><th scope="col">BonusDay</th><th scope="col">SalaryGroupName</th><th scope="col">SalaryAmount</th><th scope="col">IsBasic</th><th scope="col">BonusAmount</th><th scope="col">TaxPercentage</th><th scope="col">TaxAmount</th><th scope="col">NetAmount</th>
+		</tr><tr>
+			<td>3788</td><td>MR. FAISAL AHMED</td><td>Senior Vice President </td><td>SVP</td><td>4</td><td>07-Feb-2019 12:00:00 AM</td><td>07-Feb-2019 12:00:00 AM</td><td>0001</td><td>0001</td><td>Permanent</td><td>0.00</td><td>04-Aug-2019 12:00:00 AM</td><td>180</td><td>Regular</td><td>141750.000000</td><td>No</td><td>141750.0000000000</td><td>0.00</td><td>0.000000</td><td>141750.000000</td>
+		</tr>
+	</table>
+</div>

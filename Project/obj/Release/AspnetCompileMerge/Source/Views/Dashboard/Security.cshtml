@@ -1,0 +1,690 @@
+﻿<style type="text/css">
+    div#clock {
+        color: white;
+        margin: 20px auto;
+        overflow: hidden;
+        text-align: center;
+        width: 600px;
+    }
+
+        div#clock p {
+            background: none repeat scroll 0 0 #a52a2a;
+            float: left;
+            height: 96px;
+            width: 96px;
+            border-radius: 50px 50px 50px 50px;
+        }
+
+            div#clock p span {
+                display: block;
+                font-size: 50px;
+                font-weight: bold;
+                padding: 5px 0 0;
+            }
+
+        div#clock div.space {
+            color: #a52a2a;
+            display: block;
+            float: left;
+            font-size: 50px;
+            height: 88px;
+            line-height: 1.7em;
+            width: 30px;
+        }
+
+    div.coupon {
+        color: #ccc !important;
+        font-size: 50px;
+        font-weight: bold;
+    }
+
+    div.multi_clock {
+        border: 1px solid #666;
+        color: #ccc;
+        float: left;
+        margin: 10px;
+        padding: 5px;
+    }
+
+    div.dashbord-tiles {
+        background: #ffffff;
+        float: left;
+        height: 100px;
+        width: 180px;
+        border-radius: 8px 8px 8px 8px;
+        /*border: 2px solid #306062;*/
+        margin-bottom: 20px;
+        border: 1px solid #2d5658;
+    }
+</style>
+
+
+<div class="page-content">
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="row">
+
+                <div class="col-md-8">
+                    @*<h4 class="mbs text-uppercase">Security Charts</h4>*@
+                    <div class="col-md-12">
+                        <div class="portlet box portlet-violet">
+                            <div class="portlet-header" style="background: linear-gradient(to bottom,#103c29 0%, #207952 100%)">
+                                <div class="caption" style="color: white;">Active User Monitoring</div>
+                                <div class="tools">
+                                    <i class="fa fa-chevron-up"></i>
+                                </div>
+                            </div>
+                            <div class="portlet-body">
+                                <div id="spline-updating-each-second">
+
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div id="area-chart-spline" style="width: 100%; height:300px"></div>
+
+                    @*<div class="col-md-12">
+                        <div class="panel">
+                            <div class="panel-heading" style="background: linear-gradient(to bottom,#103c29 0%, #207952 100%)">
+                                <div class="caption">
+                                    <i style="font-size: 17px; margin-top: 2px; color: #ffffff;" class="fa fa-sign-in"></i>&nbsp; <b style="color: #ffffff">Recent Activities</b>
+                                </div>
+                            </div>
+                            <div class="panel-body">
+                                <div class="div-user-recent-activities" style="overflow-y: scroll; height:200px;">
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>*@
+                </div>
+                <div class="col-md-4">
+
+                    <div id="Recent-Activities">
+                        <div class="panel">
+                            <div class="panel-heading" style="background: linear-gradient(to bottom,#103c29 0%, #207952 100%)">
+                                <div class="caption">
+                                    <i style="font-size: 17px; margin-top: 2px; color: #ffffff;" class="fa fa-sign-in"></i>&nbsp; <b style="color: #ffffff">Active Users</b>
+                                </div>
+                            </div>
+                            <div class="panel-body">
+                                <div class="ul-scroller div-recent-activities" style="margin-bottom:0px">
+
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+            @*<div class="row">
+                <div class="col-md-8">
+                    <div class="panel">
+                        <div class="panel-heading" style="background: linear-gradient(to bottom,#103c29 0%, #207952 100%)">
+                            <div class="caption">
+                                <i style="font-size: 17px; margin-top: 2px; color: #ffffff;" class="fa fa-sign-in"></i>&nbsp; <b style="color: #ffffff">Recent Activities</b>
+                            </div>
+                        </div>
+                        <div class="panel-body">
+                            <div class="ul-scroller div-user-recent-activities">
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>*@
+
+            @*///////////////////////////Start Of Dashbord Tiles///////////////////////////*@
+            @*<div id="sum_box" class="row mbl">
+
+                    <div class="col-sm-6 col-md-3">
+                        <div class="dashbord-tiles">
+                            <div class="panel-body">
+                                <p class="icon"><i class="icon fa fa-sign-in"></i></p>
+                                <h4 class="value">
+                                    <span>@ViewData["LoggedInUserCount"]</span>
+                                </h4>
+                                <p class="description">Logged In Users</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 col-md-3">
+                        <div class="dashbord-tiles">
+                            <div class="panel-body">
+                                <p class="icon"><i class="icon fa fa-arrow-circle-o-left"></i></p>
+                                <h4 class="value">
+                                    <span id="presentpercentage"></span><span>%</span>
+                                </h4>
+                                <p class="description">Rate of Present</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 col-md-3">
+                        <div class="dashbord-tiles">
+                            <div class="panel-body">
+                                <p class="icon"><i class="icon fa fa-signal"></i></p>
+                                <h4 class="value">
+                                    <span id="absentpercentage"></span><span>%</span>
+                                </h4>
+                                <p class="description">Rate of Absence</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 col-md-3">
+                        <div class="dashbord-tiles">
+                            <div class="panel-body">
+                                <p class="icon"><i class="icon fa fa-tablet"></i></p>
+                                <h4 class="value">
+                                    <span>2</span>
+                                </h4>
+                                <p class="description">Training Session Today</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 col-md-3">
+                        <div class="dashbord-tiles">
+                            <div class="panel-body">
+                                <p class="icon"><i class="icon fa fa-group"></i></p>
+                                <h4 class="value">
+                                    <span>5</span>
+                                </h4>
+                                <p class="description">Starters</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 col-md-3">
+                        <div class="dashbord-tiles">
+                            <div class="panel-body">
+                                <p class="icon"><i class="icon fa fa-send"></i></p>
+                                <h4 class="value">
+                                    <span>3</span>
+                                </h4>
+                                <p class="description">Leavers</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 col-md-3">
+                        <div class="dashbord-tiles">
+                            <div class="panel-body">
+                                <p class="icon"><i class="icon fa fa-thumbs-up"></i></p>
+                                <h4 class="value">
+                                    <span>12</span>
+                                </h4>
+                                <p class="description">High Performers</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 col-md-3">
+                        <div class="dashbord-tiles">
+                            <div class="panel-body">
+                                <p class="icon"><i class="icon fa fa-thumbs-down"></i></p>
+                                <h4 class="value">
+                                    <span>3</span>
+                                </h4>
+                                <p class="description">Low Performers</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>*@
+        </div>
+
+
+
+
+
+
+    </div>
+</div>
+
+
+<style type="text/css">
+    .marquee {
+        height: 170px;
+        overflow: hidden;
+    }
+
+    .comment {
+        width: 400px;
+        /*background-color: #f0f0f0;*/
+        margin: 0px;
+    }
+
+    a.moreLink {
+        text-decoration: none;
+        outline: none;
+    }
+
+    .morecontent span {
+        display: none;
+    }
+
+    .officenotice {
+        /*background: #b3e5fc;*/
+        background: #CCFF66;
+        margin-left: 1px;
+        /*border-left: 4px solid #03a9f4;*/
+        border-radius: 2px;
+    }
+
+    .published-date {
+        font-style: italic;
+        color: #708090;
+        font-size: 11px;
+    }
+
+    .activity-date {
+        font-style: italic;
+        color: #5f9ea0;
+        font-size: 11px;
+    }
+</style>
+
+@section scripts{
+
+    <script type="text/javascript">
+        var numberOfCurrentlyLoggedInUser = 0;
+        window.setInterval(function updateUserOnline() {
+            $.ajax({
+                url: '/Dashboard/GetNumberOfLoggedInUser',
+                method: 'get',
+                dataType: 'json',
+                async: false,
+                global: false,
+                success: function (userCount) {
+                    numberOfCurrentlyLoggedInUser = userCount;
+                }
+            });
+        }, 3500);
+
+        $(document).ready(function () {
+
+            //ajax for online user count
+            $.ajax({
+                url: '/Dashboard/GetNumberOfLoggedInUser',
+                method: 'get',
+                dataType: 'json',
+                async: false,
+                global: false,
+                success: function (userCount) {
+                    numberOfCurrentlyLoggedInUser = userCount;
+                }
+            });
+
+            //// ajax for attendance percentage data
+            //$.ajax({
+            //    url: '/Dashboard/GetDailyAttendanceSummary',
+            //    method: 'get',
+            //    dataType: 'json',
+            //    global: false,
+            //    success: function (data) {
+            //        var myObject = data[0];
+            //        $('#absentpercentage').html(myObject["Absent Employee"]);
+            //        $('#presentpercentage').html(myObject["Present Employee"]);
+            //    }
+            //});
+
+            Highcharts.setOptions({
+                global: {
+                    useUTC: false
+                }
+            });
+
+            var chart;
+            $('#spline-updating-each-second').highcharts({
+                chart: {
+                    type: 'spline',
+                    animation: Highcharts.svg, // don't animate in old IE
+                    marginRight: 10,
+                    events: {
+                        load: function () {
+                            console.log(numberOfCurrentlyLoggedInUser);
+                            // set up the updating of the chart each second
+                            var series = this.series[0];
+                            setInterval(function () {
+                                var x = (new Date()).getTime(), // current time
+                                    y = numberOfCurrentlyLoggedInUser;
+                                series.addPoint([x, y], true, true);
+                            }, 5000);
+                        }
+                    }
+                },
+                title: {
+                    text: ''
+                },
+
+                xAxis: {
+                    type: 'datetime',
+                    tickPixelInterval: 150
+                },
+                yAxis: {
+                    title: {
+                        text: 'Value'
+                    },
+                    min: 0,
+                    allowDecimals: false,
+                    plotLines: [
+                        {
+                            value: 0,
+                            width: 1,
+                            color: '#808080'
+                        }
+                    ]
+                },
+                tooltip: {
+                    formatter: function () {
+                        return '<b>' + '' +
+                            'Time : ' + Highcharts.dateFormat('%Y-%m-%d %H:%M:%S', this.x) + '<br/>' +
+                            'Active User : ' + Highcharts.numberFormat(this.y, 0);
+                    }
+                },
+                legend: {
+                    enabled: false
+                },
+                exporting: {
+                    enabled: false
+                },
+                series: [
+                    {
+                        name: 'Data',
+                        data: (function () {
+                            // generate an array of random data
+
+
+                            var data = [],
+                                time = (new Date()).getTime(),
+                                i;
+
+                            for (i = -19; i <= 0; i++) {
+                                data.push({
+                                    x: time + i * 1000,
+                                    y: numberOfCurrentlyLoggedInUser //Math.random()
+                                });
+                            }
+                            return data;
+                        })()
+                    }
+                ]
+            });
+        });
+
+
+        $(window).load(function () {
+            $('.marquee').marquee({
+                direction: 'up',
+                pauseOnHover: true,
+            });
+        });
+
+        //$(window).unload(function () {
+        //    return "Leave";
+        //    //window.location.herf = "/Login/Logout";
+        //});
+
+        //$(window).bind("beforeunload",function () {
+        //    return "Leave";
+        //    //window.location.herf = "/Login/Logout";
+        //});
+
+        var showChar = 30;
+        var ellipsestext = ".....";
+        var moretext = "more";
+        var lesstext = "less";
+        $(document).ready(function () {
+
+            init();
+
+            $(".morelink").click(function () {
+
+                if ($(this).hasClass("less")) {
+                    $(this).removeClass("less");
+                    $(this).html(moretext);
+                } else {
+                    $(this).addClass("less");
+                    $(this).html(lesstext);
+                }
+                $(this).parent().prev().toggle();
+                $(this).prev().toggle();
+                return false;
+
+            });
+
+            $("#trial_period_message").click(function () {
+                window.location.href = "/Dashboard/UpdateKey";
+            });
+        });
+
+        function init() {
+
+            $('.ul-scroller').slimScroll({
+                "width": '100%',
+                "height": '100vh', //$(window).height()
+                "wheelStep": 30,
+                "scrollTo": "100px"
+            });
+
+            var days = GetTrialPeriodInformation(15);
+
+            GetLoggedInUsersDetails();
+            //GetRecentlyActivity();
+
+
+            if (parseInt(days) > 0) {
+                $("#expire_message_div").removeClass("collapse");
+                $("#trial_period_message").text("Your license will be expired within " + days + " days.");
+            }
+
+
+        }
+
+        function GetTopVisitedScreen() {
+            $.ajax({
+                url: '/Dashboard/GetTopVisitedScreen',
+                method: 'get',
+                data: {
+                    count: 10
+                },
+                success: function (data) {
+                    if (data != null) {
+                        var res = jQuery.parseJSON(data);
+                        if (res.length > 0) {
+                            var $element = "";
+                            $element += "<div>";
+                            $element += "<ul>";
+                            $.each(res, function (index) {
+                                $element += "<li> <a href=" + res[index].URl + "> " + res[index].ScreenName + "</a></li>";
+                            });
+                            $element += "<ul>";
+                            $element += "</div>";
+
+                            $(".div-top-visited-screen").append($element);
+                        }
+                    } else {
+                        $(".div-top-visited-screen").append("No information found.");
+                    }
+                },
+                error: function () {
+
+                }
+            });
+        }
+
+        function GetRecentVisitedScreen() {
+            $.ajax({
+                url: '/Dashboard/GetRecentlyVisitedScreen',
+                method: 'get',
+                data: {
+                    count: 10
+                },
+                success: function (data) {
+                    if (data != null) {
+                        var res = jQuery.parseJSON(data);
+                        if (res.length > 0) {
+                            var $element = "";
+                            $element += "<div>";
+                            $element += "<ul>";
+                            $.each(res, function (index) {
+                                $element += "<li> <a href=" + res[index].URl + "> " + res[index].ScreenName + "</a></li>";
+                            });
+                            $element += "<ul>";
+                            $element += "</div>";
+
+                            $(".div-recent-visited-screen").append($element);
+                        }
+                    } else {
+                        $(".div-recent-visited-screen").append("No information found.");
+                    }
+                },
+                error: function () {
+
+                }
+            });
+        }
+
+        function GetRecentlyActivity() {
+            $.ajax({
+                url: '/Dashboard/GetRecentlyActivity',
+                method: 'get',
+                data: {
+                    count: 50
+                },
+                success: function (data) {
+                    if (data != null) {
+                        var res = jQuery.parseJSON(data);
+                        if (res.length > 0) {
+                            var $element = "";
+                            $element += "<div>";
+                            $element += "<ul class='nav'>";
+                            $.each(res, function (index) {
+                                var icon = "";
+                                var background = "";
+                                if (res[index].Operation == "C") {
+                                    icon = '<i class="fa fa-pencil"></i>';
+                                    background = 'style="background-color: #D8CEF6; color: black"';
+                                } else if (res[index].Operation == "U") {
+                                    icon = '<i class="fa fa-edit"></i>';
+                                    background = 'style="background-color: #E2F35C; color: black"';
+                                } else if (res[index].Operation == "D") {
+                                    icon = '<i class="fa fa-trash-o"></i>';
+                                    background = 'style="background-color: #F5A9E1; color: black"';
+                                } else {
+                                    icon = '<i class="fa fa-info"></i>';
+                                    background = 'style="background-color: salmon; color: black"';
+                                }
+                                $element += "<li " + background + "> " + icon + " " + res[index].Remarks;
+                                $element += "<p class='activity-date'> at " + (res[index].VDate) + "</p></li>";
+                            });
+                            $element += "</ul>";
+                            $element += "</div>";
+
+                            $(".div-user-recent-activities").append($element);
+                        }
+                    } else {
+                        $(".div-user-recent-activities").append("No information found.");
+                    }
+                },
+                error: function () {
+
+                }
+            });
+        }
+
+
+        function SetMore() {
+            $(".more").each(function () {
+                var content = $(this).html();
+                if (content.length > showChar) {
+                    var c = content.substr(0, showChar);
+                    var h = content.substr(showChar - 1, content.length - showChar);
+                    var html = c + '<span class="moreelipses">' + ellipsestext + '</span>&nbsp;<span class="morecontent"> <span>' + h + '</span>&nbsp;&nbsp;<a href="" class="morelink">' + moretext + '</a></span>';
+                    $(this).html(html);
+                }
+            });
+        }
+
+        function GetLoggedInUsersDetails() {
+            $.ajax({
+                url: '/Dashboard/GetAllLoggedInUser',
+                method: 'get',
+                data: {
+
+                },
+                success: function (data) {
+                    if (data != null) {
+                        $(".div-recent-activities").empty();
+                        var $element = "";
+                        $element += "<div>";
+                        $element += "<ul class='nav'>";
+                        $.each(data, function (index) {
+                            if (data[index].Employee != null) {
+                                $element += "<div class='span4'>";
+                                $element += "<img src='data:image/jpg;base64," + data[index].Employee.EmployeeImage + "' class='img-responsive' style='float:left' width='63px'/>";
+                                $element += "<li style = 'text-align:right'><b> " + data[index].Employee.EmployeeFullName + "</b></li>";
+                                $element += "<li style = 'text-align:right'> " + data[index].Employee.DesignationName;
+                                $element += "<li style = 'text-align:right'><p> " + (data[index].Employee.WorkEmail) + "</p></li>";
+                                $element += "<li style = 'text-align:right'><p class='activity-date'> Logged On From: " + (data[index].LastLogInDate) + "</p></li></div>";
+                            } else {
+                                $element += "<div class='span4'>";
+                                $element += "<li style = 'text-align:right'> User ID: " + data[index].UserId;
+                                $element += "<li style = 'text-align:right'><p class='activity-date'> Logged On From: " + (data[index].LastLogInDate) + "</p></li></div>";
+                                $element += "<li style = 'text-align:right'><b> No Employee Information Found </b></li>";
+                            }
+
+                        });
+
+                        $(".div-recent-activities").append($element);
+
+                    }
+                        //if (data != null) {
+                        //    var res = jQuery.parseJSON(data);
+                        //    if (res.length > 0) {
+                        //        var $element = "";
+                        //        $.each(res, function (index) {
+                        //            $element += "<ul class='chats'>";
+                        //            $element += "<img src='data:image/jpg;base64," + data[index].EmployeeImage + "' class='avatar img-responsive' />";
+                        //            $element += "<li > " + data[index].Employee.EmployeeFullName;
+                        //            $element += "<p class='activity-date'> at " + (data[index].LastLogInDate) + "</p></li>";;
+                        //            $element += "</li>";
+                        //            $element += "</ul>";
+                        //        });
+                        //    }
+                        //}
+                    else {
+                        alert("No information found.");
+                    }
+                },
+
+                error: function () {
+
+                }
+            });
+        }
+
+        //window.onbeforeunload = function(event) {
+        //    //if (window.screenTop > 10000) {
+        //    //    alert("open");
+        //    //} else {
+        //    //    alert("Closed");
+        //    //}
+        //    return event;
+        //};
+
+
+    </script>
+}
+
+
+
+
+

@@ -1,0 +1,574 @@
+﻿@using System.Collections
+@using System.Web.UI.WebControls
+@using Utility.Models
+@{
+    var session = Session["Session"] as AppSession;
+
+    var collapse = "collapse";
+
+    if (session.UserAccessLevelType == UserAccessLevelTypes.Application)
+    {
+        collapse = "";
+    }
+}
+
+
+
+<script id="templateCon" type="text/html">
+    <table class="table table-bordered table-striped table-hover" id="ConTable">
+        <thead>
+        <th>Particulars</th>
+        <th>Count</th>
+        </thead>
+        <tbody>
+            {{#Model}}
+            <tr>
+                <td><b>{{StatusName}}</b></td>
+                <td> {{StatusCount}}</td>
+            </tr>
+            {{/Model}}
+        </tbody>
+    </table>
+</script>
+
+<script id="templateConEmployee" type="text/html">
+    <table class="table table-bordered table-striped table-hover" id="ConTableEmployee">
+        <thead>
+        <th>Employee ID</th>
+        <th>Employee Name</th>
+        <th>Branch</th>
+        <th>Designation</th>
+        </thead>
+        <tbody>
+            {{#Model}}
+            <tr>
+                <td> {{EmployeeID}} </td>
+                <td> {{EmployeeName}}</td>
+                <td> {{AreaName}}</td>
+                <td> {{DesignationName}}</td>
+            </tr>
+            {{/Model}}
+        </tbody>
+    </table>
+</script>
+
+<style type="text/css">
+    div#clock {
+        color: white;
+        margin: 20px auto;
+        overflow: hidden;
+        text-align: center;
+        width: 600px;
+    }
+
+        div#clock p {
+            background: none repeat scroll 0 0 #a52a2a;
+            float: left;
+            height: 96px;
+            width: 96px;
+            border-radius: 50px 50px 50px 50px;
+        }
+
+            div#clock p span {
+                display: block;
+                font-size: 50px;
+                font-weight: bold;
+                padding: 5px 0 0;
+            }
+
+        div#clock div.space {
+            color: #a52a2a;
+            display: block;
+            float: left;
+            font-size: 50px;
+            height: 88px;
+            line-height: 1.7em;
+            width: 30px;
+        }
+
+    div.coupon {
+        color: #ccc !important;
+        font-size: 50px;
+        font-weight: bold;
+    }
+
+    div.multi_clock {
+        border: 1px solid #666;
+        color: #ccc;
+        float: left;
+        margin: 10px;
+        padding: 5px;
+    }
+
+    div.TestR {
+        background: #ffffff;
+        float: left;
+        height: 100px;
+        width: 180px;
+        border-radius: 8px 8px 8px 8px;
+        /*border: 2px solid #306062;*/
+        margin-bottom: 20px;
+    }
+</style>
+
+<div class="page-content">
+    @Html.Partial("_CompanyCode")
+
+    <div class="portlet box portlet-blue">
+        @*<div class="portlet-header" style="background: linear-gradient(to bottom,#103c29 0%, #207952 100%); color: white; ">
+            <div class="caption" style="color: white">Turnover Rate</div>
+            <div class="tools">
+                <i class="fa fa-chevron-up"></i>
+            </div>
+        </div>*@
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="portlet box">
+                    <div class="portlet-body">
+                        <div id="line-chart-yaerlycomparison"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="portlet box">
+                    <div class="portlet-body">
+                        <div id="bar-chart-retirementlist"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div>
+
+        </div>
+
+
+    </div>
+</div>
+
+<style type="text/css">
+    .marquee {
+        height: 170px;
+        overflow: hidden;
+    }
+
+    .comment {
+        width: 400px;
+        /*background-color: #f0f0f0;*/
+        margin: 0px;
+    }
+
+    a.moreLink {
+        text-decoration: none;
+        outline: none;
+    }
+
+    .morecontent span {
+        display: none;
+    }
+
+    .officenotice {
+        /*background: #b3e5fc;*/
+        background: #CCFF66;
+        margin-left: 1px;
+        /*border-left: 4px solid #03a9f4;*/
+        border-radius: 2px;
+    }
+
+    .published-date {
+        font-style: italic;
+        color: #708090;
+        font-size: 11px;
+    }
+
+    .activity-date {
+        font-style: italic;
+        color: #5f9ea0;
+        font-size: 11px;
+    }
+</style>
+
+@section scripts{
+    <script src="~/Plugins/madmin/js/charts-highchart-pie.js"></script>
+
+    <script type="text/javascript">
+        $(window).load(function () {
+            //pieChartOrgData();
+            $('.marquee').marquee({
+                direction: 'up',
+                pauseOnHover: true,
+            });
+        });
+
+
+
+        ////---------------------------Start of Chart Global Function & Variables---------------------------
+        var chartArrayUpload = [];
+        var chartArrayEntry = [];
+        var categories = [];
+        //var backGroundColor = ['#b366ff', '#99e6e6', '#ff8533', '#e6194b', '#3cb44b', '#ffe119', '#4363d8', '#f58231', '#911eb4', '#46f0f0', '#f032e6', '#bcf60c', '#fabebe', '#008080', '#e6beff', '#9a6324', '#fffac8', '#800000', '#aaffc3', '#808000', '#ffd8b1', '#000075', '#808080', '#ffffff', '#000000', '#b366ff', '#99e6e6', '#ff8533', '#e6194b', '#3cb44b', '#ffe119', '#4363d8', '#f58231', '#911eb4', '#46f0f0', '#f032e6', '#bcf60c', '#fabebe', '#008080', '#e6beff', '#9a6324', '#fffac8', '#800000', '#aaffc3', '#808000', '#ffd8b1', '#000075', '#808080', '#ffffff', '#000000', '#b366ff', '#99e6e6', '#ff8533', '#e6194b', '#3cb44b', '#ffe119', '#4363d8', '#f58231', '#911eb4', '#46f0f0', '#f032e6', '#bcf60c', '#fabebe', '#008080', '#e6beff', '#9a6324', '#fffac8', '#800000', '#aaffc3', '#808000', '#ffd8b1', '#000075', '#808080', '#ffffff', '#000000', '#b366ff', '#99e6e6', '#ff8533', '#e6194b', '#3cb44b', '#ffe119', '#4363d8', '#f58231', '#911eb4', '#46f0f0', '#f032e6', '#bcf60c', '#fabebe', '#008080', '#e6beff', '#9a6324', '#fffac8', '#800000', '#aaffc3', '#808000', '#ffd8b1', '#000075', '#808080', '#ffffff', '#000000', '#b366ff', '#99e6e6', '#ff8533', '#e6194b', '#3cb44b', '#ffe119', '#4363d8', '#f58231', '#911eb4', '#46f0f0', '#f032e6', '#bcf60c', '#fabebe', '#008080', '#e6beff', '#9a6324', '#fffac8', '#800000', '#aaffc3', '#808000', '#ffd8b1', '#000075', '#808080', '#ffffff', '#000000'];
+        //var backGroundColor = ['#39ac39', '#ff471a', '#ffa64d', '#6666ff', '#b366ff', '#99e6e6'];
+        var backGroundColor = [{
+            radialGradient: { cx: 0.5, cy: 0.5, r: 0.5 },
+            stops: [
+                    [0, '#00cc00'],
+                    [1, '#008000']
+            ]
+        }, {
+            radialGradient: { cx: 0.5, cy: 0.5, r: 0.5 },
+            stops: [
+                    [0, '#ff3333'],
+                    [1, '#ff0000']
+            ]
+        }, {
+            radialGradient: { cx: 0.5, cy: 0.5, r: 0.5 },
+            stops: [
+                    [0, '#ffad33'],
+                    [1, '#ff9900']
+            ]
+        }, {
+            radialGradient: { cx: 0.5, cy: 0.5, r: 0.5 },
+            stops: [
+                    [0, '#4d79ff'],
+                    [1, '#0033cc']
+            ]
+        }, {
+            radialGradient: { cx: 0.5, cy: 0.5, r: 0.5 },
+            stops: [
+                    [0, '#ff3333'],
+                    [1, '#ff0000']
+            ]
+        }];
+        var count = 0;
+
+        function loadLineChart() {
+            //loadLineChartCurrentYear();
+            loadLineChartPreviousYear();
+        }
+
+        function loadLineChartTrunOverRate() {
+            $('#line-chart-turnoverrate').highcharts({
+                title: {
+                    text: 'Last 3 Years (Month Wise)'
+                },
+
+                subtitle: {
+                    text: ''
+                },
+
+                yAxis: {
+                    title: {
+                        text: 'Number of Employee'
+                    }
+                },
+                xAxis: {
+                    categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+                },
+
+                plotOptions: {
+                    series: {
+                        label: {
+                            connectorAllowed: false
+                        },
+                    }
+                },
+
+                series: [{
+                    name: year,
+                    data: chartArrayUpload
+                }, {
+                    name: year-1,
+                    data: chartArrayEntry,
+                    color: 'rgba(230, 0, 0, 0.70)'
+                }, {
+                    name: year-2,
+                    data: chartArrayTurnover3,
+                    color: 'rgba(0, 239, 3)'
+                }],
+
+                responsive: {
+                    rules: [{
+                        condition: {
+                            maxWidth: 500
+                        },
+                        chartOptions: {
+                            legend: {
+                                layout: 'vertical',
+                                align: 'center',
+                                verticalAlign: 'bottom'
+                            }
+                        }
+                    }]
+                }
+            });
+        };
+
+
+        function lineChartTurnOverCumulativeData() {
+            chartArrayUpload = [];
+            chartArrayEntry = [];
+            year = '';
+            year2 = '';
+            year3 = '';
+            var companyId = $('#CompanyID').val();
+
+            var data = {
+                companyId: companyId,
+                returnType: '02'
+            }
+
+            chartArrayUpload = [12, 31, 26, 40, 53, 26];
+            chartArrayEntry = [3, 16, 32, 51, 27, 32];
+            loadLineChart();
+            //$.ajax({
+            //    url: '/Dashboard/GetTurnoverRate',
+            //    method: 'get',
+            //    data: data,
+            //    dataType: 'json',
+            //    async: false,
+            //    success: function (data) {
+            //        if (data) {
+            //            var count = 0;
+            //            $.each(data, function (i, item) {
+            //                chartArrayUpload.push(item.ThisYearData);
+            //                chartArrayEntry.push(item.LastYearData);
+            //                chartArrayTurnover3.push(item.ThirdYearData);
+            //            });
+            //            year = data[0].Year;
+            //        }
+            //        loadLineChart();
+
+            //    },
+            //    error: function () {
+            //        ShowNotification('2', 'No Information Found.');
+            //    }
+            //});
+        };
+
+        function loadLineChart() {
+            $('#line-chart-yaerlycomparison').highcharts({
+                title: {
+                    text: 'Uploaded Files and Digitalization Rate'
+                },
+
+                subtitle: {
+                    text: ''
+                },
+
+                yAxis: {
+                    title: {
+                        text: 'Number of RX'
+                    }
+                },
+                xAxis: {
+                    categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+                },
+
+                plotOptions: {
+                    series: {
+                        label: {
+                            connectorAllowed: false
+                        },
+                    }
+                },
+
+                series: [{
+                    name: 'Uploaded RX',
+                    data: chartArrayUpload
+                }, {
+                    name: 'Digitalized RX',
+                    data: chartArrayEntry,
+                    color: 'rgba(230, 0, 0, 0.70)'
+                }],
+
+                responsive: {
+                    rules: [{
+                        condition: {
+                            maxWidth: 500
+                        },
+                        chartOptions: {
+                            legend: {
+                                layout: 'vertical',
+                                align: 'center',
+                                verticalAlign: 'bottom'
+                            }
+                        }
+                    }]
+                }
+            });
+        };
+
+        function barChartRetirement() {
+            chartArrayUpload = [];
+            chartArrayEntry = [];
+
+            var companyId = $('#CompanyID').val();
+
+            var data = {
+                companyId: companyId,
+                returnType: ''
+            }
+
+            //$.ajax({
+            //    url: '/Dashboard/GetEmployeeRetirementData',
+            //    method: 'get',
+            //    data: data,
+            //    dataType: 'json',
+            //    async: false,
+            //    success: function (data) {
+            //        if (data) {
+            //            var count = 0;
+            //            $.each(data, function (i, item) {
+            //                chartArrayUpload.push(item.DesignationName);
+            //                chartArrayEntry.push(item.NumberOfEmployee);
+            //            });
+            //            year = data[0].Year;
+            //        }
+            //        loadBarChart();
+
+            //    },
+            //    error: function () {
+            //        ShowNotification('2', 'No Information Found.');
+            //    }
+            //});
+
+            categories = ['Week 1', 'Week 2', 'Week 3', 'Week 4'];
+            chartArrayUpload = [20, 10, 29, 9];;
+            chartArrayEntry = [13, 17, 21, 5];
+            loadBarChart();
+        };
+
+        function loadBarChart() {
+            $('#bar-chart-retirementlist').highcharts({
+                chart: {
+                    type: 'column'
+                },
+                title: {
+                    text: 'Week Wise Upload (Current Month)'
+                },
+                xAxis: {
+                    categories: categories,
+                    crosshair: true
+                },
+                yAxis: {
+                    min: 0,
+                    title: {
+                        text: 'Number of RX'
+                    }
+                },
+                tooltip: {
+                    headerFormat: '<span style="font-size:10px">{point.key}</span><table>',
+                    pointFormat: '<tr><td style="color:{series.color};padding:0">{series.name}: </td>' +
+                        '<td style="padding:0"><b>{point.y:.1f} mm</b></td></tr>',
+                    footerFormat: '</table>',
+                    shared: true,
+                    useHTML: true
+                },
+                plotOptions: {
+                    column: {
+                        pointPadding: 0.2,
+                        borderWidth: 0
+                    }
+                },
+                series: [{
+                    name: 'Uploaded',
+                        data: chartArrayUpload,
+                        color: {
+                            linearGradient: { cx: 0.5, cy: 0.5, r: 0.5 },
+                            stops: [
+                                    [0, '#4d79ff'],
+                                    [1, '#000000']
+                            ]
+                        }
+
+                    },
+                    {
+                        name: 'Digitalized',
+                        data: chartArrayEntry,
+                        color: {
+                            linearGradient: { cx: 0.5, cy: 0.5, r: 0.5 },
+                            stops: [
+                                    [0, '#000000'],
+                                    [1, '#32a846']
+                            ]
+                        }
+                }]
+            });
+        };
+
+
+        //---------------------------End of Chart Global Function & Variables---------------------------
+        var showChar = 30;
+        var ellipsestext = ".....";
+        var moretext = "more";
+        var lesstext = "less";
+
+        $(document).ready(function () {
+
+            init();
+
+            $(".morelink").click(function () {
+
+                if ($(this).hasClass("less")) {
+                    $(this).removeClass("less");
+                    $(this).html(moretext);
+                } else {
+                    $(this).addClass("less");
+                    $(this).html(lesstext);
+                }
+                $(this).parent().prev().toggle();
+                $(this).prev().toggle();
+                return false;
+
+            });
+
+
+            $("#trial_period_message").click(function () {
+                window.location.href = "/Dashboard/UpdateKey";
+            });
+        });
+
+        function init() {
+
+            lineChartTurnOverCumulativeData();
+            barChartRetirement();
+            barChartManpower();
+
+            $('.ul-scroller').slimScroll({
+                "width": '100%',
+                "height": '170px',
+                "wheelStep": 30,
+                "scrollTo": "100px"
+            });
+
+            $('.ul-scroller2').slimScroll({
+                "width": '100%',
+                "height": '400px',
+                "wheelStep": 30,
+                "scrollTo": "100px"
+            });
+
+
+        }
+
+        function SetMore() {
+            $(".more").each(function () {
+                var content = $(this).html();
+                if (content.length > showChar) {
+                    var c = content.substr(0, showChar);
+                    var h = content.substr(showChar - 1, content.length - showChar);
+                    var html = c + '<span class="moreelipses">' + ellipsestext + '</span>&nbsp;<span class="morecontent"> <span>' + h + '</span>&nbsp;&nbsp;<a href="" class="morelink">' + moretext + '</a></span>';
+                    $(this).html(html);
+                }
+            });
+        }
+
+    </script>
+}
+
+
+
+
+

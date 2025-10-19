@@ -1,0 +1,183 @@
+﻿@using Project.Core.Models.Security
+@using Utility.Models
+@{
+    var session = Session["Session"] as AppSession;
+    var permission = TempData["ScreenPermission"] as ScreenPermission;
+}
+
+
+<script id="templateCon" type="text/html">
+    <table class="table table-bordered table-striped table-hover" id="ConTable">
+        <thead>
+        <th class="collapse">CompanyID</th>
+        <th class="collapse">User ID</th>
+        <th class="collapse">File Path</th>
+        <th>Prescription ID</th>
+        <th>User Name</th>
+        <th>Patient Name</th>
+        <th>Doctor</th>
+        <th>Chember</th>
+        <th>Prescription Date</th>
+        <th>Upload Date</th>
+        <th>Status</th>
+        <th>Status E Date</th>
+        <th>Remarks</th>
+        <th>Action</th>
+        <th>Action</th>
+
+        </thead>
+        <tbody>
+            {{#Model}}
+            <tr>
+                <td class="collapse"> {{CompanyID}}</td>
+                <td class="collapse"> {{UserID}}</td>
+                <td class="collapse"> {{FilePath}}</td>
+                <td> {{PrescriptionID}}</td>
+                <td> {{UserName}}</td>
+                <td> {{PatientName}}</td>
+                <td> {{DoctorName}}</td>
+                <td> {{ChemberName}}</td>
+                <td> {{PrescriptionDate}}</td>
+                <td> {{UploadDate}}</td>
+                <td> {{Status}}</td>
+                <td> {{EffectiveDate}}</td>
+                <td> {{Remarks}}</td>
+                <td class="action-sm">
+                    <a class="btn btn-primary btn-xs" onclick="PrescriptionManagement.OnEdit('{{CompanyID}}', '{{ChemberID}}')"><i class="fa fa-download"></i> Download</a>
+                </td>
+                <td class="action-sm">
+                    <a class="btn btn-warning btn-xs" onclick="PrescriptionManagement.OnEdit('{{CompanyID}}', '{{ChemberID}}')"><i class="fa fa-edit"></i> View File</a>
+                </td>
+                <td class="action-sm">
+                    <a class="btn btn-violet btn-xs" onclick="PrescriptionManagement.OnEdit('{{CompanyID}}', '{{ChemberID}}')"><i class="fa fa-edit"></i> Edit</a>
+                </td>
+
+            </tr>
+
+            {{/Model}}
+        </tbody>
+    </table>
+</script>
+
+
+<div class="page-content">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="portlet box portlet-blue">
+                <div class="portlet-header">
+                    <div class="caption">Prescription Management</div>
+                    <div class="tools">
+                        <i class="fa fa-chevron-up"></i>
+                    </div>
+                </div>
+                <div class="portlet-body">
+                    <div class="form-horizontal">
+                        <form name="frmChemberSetup" id="frmPrescriptionManagement" action="javascript:;">
+                            @Html.Partial("_CompanyCode")
+
+                            <div class="form-group">
+                                <label class="col-md-2 control-label">
+                                    Chember
+                                </label>
+                                <div class="col-md-4 validation">
+                                    <select class="form-element" id="ChemberID" name="ChemberID" style="width:100%"></select>
+                                </div>
+                                <label class="col-md-2 control-label">
+                                    Doctor
+                                </label>
+                                <div class="col-md-4 validation">
+                                    <select class="form-element" id="DoctorID" name="DoctorID" style="width:100%"></select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="col-md-2 control-label">
+                                    Entry User
+                                </label>
+                                <div class="col-md-4 validation">
+                                    <select class="form-element" id="EntryUserID" name="EntryUserID" style="width:100%"></select>
+                                </div>
+                                <label class="col-md-2 control-label">
+                                    Approver
+                                </label>
+                                <div class="col-md-4 validation">
+                                    <select class="form-element" id="ApproverID" name="ApproverID" style="width:100%"></select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="col-md-2 control-label">
+                                    Status
+                                </label>
+                                <div class="col-md-4 validation">
+                                    <select id="Status" name="Status" class="form-control form-element">
+                                        <option value="00">All</option>
+                                        <option value="01">New Upload</option>
+                                        <option value="02">Locked</option>
+                                        <option value="03">Pending for Approval</option>
+                                        <option value="04">Completed</option>
+                                        <option value="05">Skipped</option>
+                                    </select>
+                                </div>
+                                <label class="col-md-2 control-label">
+                                    Reason
+                                </label>
+                                <div class="col-md-4 validation">
+                                    <select id="ReasonID" name="ReasonID" class="form-control form-element"></select>
+                                </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="col-md-offset-3 col-md-9">
+                                        <button id="BtnSearch" class="btn btn-primary ladda-button" data-style="expand-left" type="button"> <i class="fa fa-search"></i>&nbsp;Search</button>
+                                        <button id="BtnReset" class="btn btn-green" type="button"><i class="fa fa-refresh"></i>&nbsp;Clear</button>
+                                    </div>
+                                </div>
+</form>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="portlet box portlet-blue">
+                <div class="portlet-header">
+                    <div class="caption">
+                        Rx List
+                    </div>
+                    <div class="tools">
+                        <i class="fa fa-chevron-up"></i>
+                    </div>
+                </div>
+                <div class="portlet-body">
+                    <div class="table-responsive" id="div-list">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section scripts{
+    <script type="text/javascript" src="~/Areas/Prescription/Scripts/PrescriptionManagement.js"></script>
+    <script>
+        $(document).ready(function () {
+            PrescriptionManagement.init();
+        });
+    </script>
+
+}
+
+
+
+
+
+
+
+

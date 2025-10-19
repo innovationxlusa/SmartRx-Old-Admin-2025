@@ -1,0 +1,211 @@
+﻿@using Project.Core.Models.Security
+@using Utility.Models
+@model IEnumerable<Project.Core.Models.Security.RoleWiseScreenPermission>
+@{
+    var permittedModules = ViewBag.PermittedModules as IEnumerable<Module>;
+    var subModuleId = Session["SetSubModule"] != null ? Session["SetSubModule"].ToString() : string.Empty;
+    var moduleId = Session["SetModule"] != null ? Session["SetModule"].ToString() : string.Empty;
+    var isAdminUser = Session["UserRole"];
+}
+
+<style>
+    /*#topbar .navbar-top-links li.topbar-user a {
+        padding: 15px !important;
+    }*/
+</style>
+
+
+@*<nav class="navbar-default navbar-static-side" role="navigation" id="sidebar" style="min-height: 100%;">*@
+<nav id="sidebar" role="navigation" data-step="2" data-intro="Template has <b>many navigation styles</b>" data-position="right" class="navbar-default navbar-static-side" style="min-height: 100%;">
+    <div id="divSidebar" class="sidebar-collapse menu-scroll" style="height: auto;">
+        <ul class="nav" id="side-menu" style="">
+
+            <li class="user-panel">
+                @*<li class="dropdown topbar-user">
+                        <a data-hover="dropdown" href="#" class="dropdown-toggle"><img src="https://s3.amazonaws.com/uifaces/faces/twitter/kolage/48.jpg" alt="" class="img-responsive img-circle" />&nbsp;<span class="hidden-xs">John Doe</span>&nbsp;<span class="caret"></span></a>
+                        <ul class="dropdown-menu dropdown-user pull-right">
+                            <li><a href="extra-profile.html"><i class="fa fa-user"></i>My Profile</a></li>
+                            <li><a href="page-calendar.html"><i class="fa fa-calendar"></i>My Calendar</a></li>
+                            <li><a href="email-inbox.html"><i class="fa fa-envelope"></i>My Inbox<span class="badge badge-danger">3</span></a></li>
+                            <li><a href="#"><i class="fa fa-tasks"></i>My Tasks<span class="badge badge-success">7</span></a></li>
+                            <li class="divider"></li>
+                            <li><a href="extra-lock-screen.html"><i class="fa fa-lock"></i>Lock Screen</a></li>
+                            <li><a href="extra-signin.html"><i class="fa fa-key"></i>Log Out</a></li>
+                        </ul>
+                    </li>*@
+
+
+
+                <div class="clearfix"></div>
+            </li>
+
+
+
+            @if (permittedModules != null && permittedModules.Any())
+            {
+                @*<li class="active">
+                        <a href="@Url.Action("Dashboard", "Dashboard", new { Area = "" })">
+                            <i class="fa fa-tachometer fa-fw">
+                                <div class="icon-bg bg-orange"></div>
+                            </i><span class="menu-title">Dashboard</span>
+                        </a>
+                    </li>*@
+            foreach (var module in permittedModules)
+            {
+
+                var subModules = Model.Where(o => o.ModueId == module.ModuleId).GroupBy(o => new { o.SubmoduleId, o.SubmoduleName, o.SubmoduleIconName });//.Where(o => o.IsSelfServiceScreen).
+                foreach (var v in subModules)
+                {
+                    <li class="top-link" id="@string.Format("p_{0}_{1}", @v.Key.SubmoduleId, @v.FirstOrDefault().ModueId)">
+
+                        <a data-sectionname="@v.Key.SubmoduleName" data-section="@string.Format("s_{0}_{1}", @v.Key.SubmoduleId, @v.FirstOrDefault().ModueId)" data-screen="s_@v.Key.SubmoduleId" id="@string.Format("t_{0}_{1}", @v.Key.SubmoduleId, @v.Key.SubmoduleName)" href="@Url.Action("Index", "Dashboard", new { Area = "", moduleId = @v.FirstOrDefault().ModueId, subModuleId = @v.Key.SubmoduleId }, null)">
+                            <i>
+                                <img src="~/Images/Icons/TopLinkIcon/@v.Key.SubmoduleIconName" style="width: 32px;height: 32px" />
+                                <div class="icon-bg bg-green" style="opacity:0.4"></div>
+                            </i>
+
+                            <span class="menu-title">@v.Key.SubmoduleName</span><span class="fa arrow"></span>
+                        </a>
+                        <ul class="nav nav-second-level collapse">
+
+                            @{
+                                var sections = (Model.Where(o => o.SubmoduleId == v.Key.SubmoduleId && o.ModueId == module.ModuleId).Select(o => new
+                                {
+                                    o.SectionId,
+                                    o.SectionName,
+                                    o.SectionIconName
+                                })).Distinct();
+                            }
+
+                            @foreach (var sec in sections)
+                            {
+                                <li id="@string.Format("q_{0}_{1}", @v.Key.SubmoduleId, @v.FirstOrDefault().ModueId)">
+                                    <a href="javascript:;">
+                                        @*<img src="~/Images/Icons/TopLinkIcon/@v.Key.SubmoduleIconName" style="width: 16px;height: 16px" />*@
+                                        <img src="~/Images/Icons/LeftLinkIcon/@sec.SectionIconName" style="width: 32px;height: 32px" />
+                                        <span class="menu-title">@sec.SectionName</span><span class="fa arrow"></span>
+                                    </a>
+
+                                    <ul class="nav nav-third-level ">
+                                        @{
+                                            var screens = (Model.Where(o => o.SectionId == sec.SectionId && o.SubmoduleId == v.Key.SubmoduleId && o.ModueId == module.ModuleId).Select(o => new
+                                            {
+                                                o.ScreenCode,
+                                                o.ScreenName,
+                                                o.AreaName,
+                                                o.Url
+                                            })).Distinct();
+                                        }
+
+                                        @foreach (var scr in screens)
+                                        {
+                                            <li id="s_@scr.ScreenCode">
+                                                @if (module.ModuleId == "00")
+                                                {
+                                                    <a class="TopMenuLink" data-sectionname="@sec.SectionName" data-url="/@string.Format("{0}/{1}", scr.AreaName, scr.Url)" data-section="@string.Format("p_{0}_{1}", @sec.SectionId, @v.FirstOrDefault().ModueId)" data-screen="s_@scr.ScreenCode" href="/@scr.Url">
+                                                        <i class="fa fa-adjust"></i>
+                                                        <span class="submenu-title">@scr.ScreenName</span>
+                                                    </a>
+                                                }
+                                                else
+                                                {
+                                                    <a class="TopMenuLink" data-sectionname="@sec.SectionName" data-url="/@string.Format("{0}/{1}", scr.AreaName, scr.Url)" data-section="@string.Format("p_{0}_{1}", @sec.SectionId, @v.FirstOrDefault().ModueId)" data-screen="s_@scr.ScreenCode" href="/@string.Format("{0}/{1}", scr.AreaName, scr.Url)">
+                                                        <i class="fa fa-arrow-circle-right"></i>
+                                                        <span class="submenu-title">@scr.ScreenName</span>
+                                                    </a>
+                                                }
+                                            </li>
+                                        }
+
+                                    </ul>
+
+                                </li>
+                                            }
+                        </ul>
+                    </li>
+                                                    }
+                                                }
+                                            }
+
+
+
+        </ul>
+    </div>
+</nav>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+
+        $('.top-link').click(function () {
+            var m_id = $(this).attr('id');
+            var m_name = $("#" + m_id).text();
+            sessionStorage.selectedSubModule_id = m_id;
+            sessionStorage.selectedSubModule_name = m_name;
+        });
+    });
+
+</script>
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+        SelectSelectedMenu();
+
+        $('.MenuLink,.TopMenuLink').click(function () {
+            var url = $(this).attr('data-url');
+            var sectionId = $(this).attr('data-section');
+            var screenId = $(this).attr('data-screen');
+
+            var sub_module_name = "";
+
+            var section_name = $(this).attr('data-sectionname');
+            var section_icon = $('#' + sectionId + '> a img').attr('src');
+            var screen_name = $(this).text();
+
+            sessionStorage.section_id = sectionId;
+            sessionStorage.screen_id = screenId;
+            sessionStorage.sub_module_name = sub_module_name;
+            sessionStorage.section_name = section_name;
+            sessionStorage.section_icon = section_icon;
+            sessionStorage.screen_name = screen_name;
+
+        });
+
+        function SelectSelectedMenu() {
+            if (sessionStorage.section_id && sessionStorage.screen_id) {
+                var sectionId = sessionStorage.section_id;
+                var screenId = sessionStorage.screen_id;
+                $('#' + sectionId).addClass('active');
+                $('#' + screenId).addClass('active');
+                $('#' + screenId).parent().addClass('in');
+                $('#' + sessionStorage.selectedSubModule_id).addClass('active');
+            }
+
+           
+            var url = window.location.pathname.split('/')[1];
+
+            
+            if (url != 'Dashboard') {
+                $("#sub_module_name").text(url);
+                if (sessionStorage.section_name) {
+                    $("#section_name").text(sessionStorage.section_name);
+                    $(".breadcrumb").removeClass("collapse");
+                }
+
+                if (sessionStorage.screen_name) {
+                    $("#screen_name").html('<i class="fa fa-angle-right"></i>' + sessionStorage.screen_name);
+                }
+            } else {
+                $("#sub_module_name").text("Dashboard");
+                //if (sessionStorage.selectedSubModule_name) {
+                //    $("#sub_module_name").text("Dashboard" + " / " + sessionStorage.selectedmodule_name);
+                //} else {
+                //    $("#sub_module_name").text("Dashboard");
+                //}
+                $(".breadcrumb").addClass("collapse");
+            }
+
+        }
+
+    });
+</script>

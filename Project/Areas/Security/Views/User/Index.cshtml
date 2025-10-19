@@ -1,0 +1,223 @@
+﻿@using Utility.Models
+@{
+    ViewBag.Title = "Index";
+    var session = Session["Session"] as AppSession;
+    var permission = TempData["ScreenPermission"] as ScreenPermission;
+    var collapse = "collapse";
+    var applicationPolicy = ViewBag.ApplicationPolicy as ApplicationPolicy;
+
+}
+
+
+<script id="templateCon" type="text/html">
+    <table id="ConTable" class="table table-bordered table-striped table-hover">
+        <thead>
+            <tr>
+                <th style="width:250px">User Full Name</th>
+                <th>Username</th>
+                <th>Role</th>
+                <th>Email</th>
+                <th style="width: 60px">Active</th>
+                <th style="width: 60px">Locked</th>
+                <th>Action</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#Model}}
+            <tr>
+                <td style="width:250px">{{UserFullName}}</td>
+                <td>{{UserName}}</td>
+                <td>{{RoleName}}</td>
+                <td>{{Email}}</td>
+                <td>
+                    <a href="javascript:;" onclick="UserSetup.ActiveOrInActiveUser('{{UserId}}')" title="Click to Active/In-Active">
+                        {{#IsActive}}
+                        <i style="color:green;" class="fa fa-check-circle"></i>
+                        {{/IsActive}}
+                        {{^IsActive}}
+                        <i class="fa fa-check-circle"></i>
+                        {{/IsActive}}
+                    </a>
+                </td>
+                <td>
+                    <a href="javascript:;" onclick="UserSetup.LockOrUnLockUser('{{UserId}}')" title="Click to Active/In-Active">
+                        {{#IsLockedOut}}
+                        <i style="color:green;" class="fa fa-check-circle"></i>
+                        {{/IsLockedOut}}
+                        {{^IsLockedOut}}
+                        <i class="fa fa-check-circle"></i>
+                        {{/IsLockedOut}}
+                    </a>
+                </td>
+                <td>
+                    <button class="btn btn-violet btn-xs" onclick="UserSetup.ResetPassword('{{UserId}}')"><i class="fa fa-undo"></i> Reset Password</button>
+                </td>
+                <td class="action-sm">
+                    <button class="btn btn-primary btn-xs" onclick="UserSetup.OnEdit('{{UserId}}','{{UserName}}','{{UserFullName}}','{{RoleID}}','{{Email}}','{{EmployeeID}}')"><i class="fa fa-edit"></i> Edit</button>
+                </td>
+            </tr>
+            {{/Model}}
+        </tbody>
+    </table>
+
+</script>
+
+<div class="page-content">
+
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="portlet box portlet-blue">
+                <div class="portlet-header">
+                    <div class="caption">
+                        User Management
+                    </div>
+                    <div class="tools">
+                        <i class="fa fa-chevron-up"></i>
+                    </div>
+                </div>
+                <div class="portlet-body">
+                    <div class="form-horizontal">
+                        <form id="frmManageUser" name="frmManageUser" action="javascript:;">
+                            <div class="form-horizontal">
+                                @Html.Partial("_CompanyCode")
+                                <div class="form-group collapse">
+                                    <div class="col-md-2 control-label">
+                                        User ID
+                                    </div>
+                                    <div class="col-md-4 validation">
+                                        <input type="text" id="UserId" name="UserId" class="form-control form-element" />
+                                    </div>
+
+
+                                </div>
+
+                                <div class="form-group">
+                                    <div class="col-md-2 control-label">
+                                        User Role
+                                    </div>
+                                    <div class="col-md-4 validation">
+                                        <select id="RoleID" name="RoleID" class="form-control form-element"> </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-group collapse">
+                                    <div class="col-md-2 control-label">
+                                        Employee ID
+                                    </div>
+                                    <div class="col-md-4 validation">
+                                        <div class="input-group">
+                                            <input id="EmployeeID" name="EmployeeID" class="form-control form-element" type="text" maxlength="8" />
+                                            <span class="input-group-btn">
+                                                <button class="btn btn-blue" type="button" onclick="ShowModal()"> <i class="fa fa-search"></i> </button>
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2 control-label">
+                                        Employee Name
+                                    </div>
+                                    <div class="col-md-4">
+                                        <input id="EmployeeName" name="EmployeeName" type="text" class="form-control disabled-input" />
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <div class="col-md-2 control-label">
+                                        Full Name
+                                    </div>
+                                    <div class="col-md-4 validation">
+                                        <input id="UserFullName" name="UserFullName" type="text" class="form-control form-element" />
+                                    </div>
+
+                                    <div class="col-md-2 control-label">
+                                        User Name
+                                    </div>
+                                    <div class="col-md-4 validation">
+                                        <input id="UserName" name="UserName" type="text" class="form-control form-element" />
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <div class="col-md-2 control-label">
+                                        Email
+                                    </div>
+                                    <div class="col-md-4 validation">
+                                        <input id="Email" name="Email" type="text" class="form-control form-element" />
+                                    </div>
+                                    <div class="col-md-2 control-label">
+                                        Mobile No
+                                    </div>
+                                    <div class="col-md-4 validation">
+                                        <input id="MobileNo" name="MobileNo" type="text" class="form-control form-element" />
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <div class="col-md-2 control-label">
+                                        Password
+                                    </div>
+                                    <div class="col-md-4 validation">
+                                        <input id="Password" autocomplete="off" name="Password" type="password" class="form-control form-element" />
+                                    </div>
+                                    <div class="col-md-2 control-label">
+                                        Confirm Password
+                                    </div>
+                                    <div class="col-md-4 validation">
+                                        <input id="ConfirmPassword" autocomplete="off" name="ConfirmPassword" type="password" class="form-control form-element" />
+                                    </div>
+                                </div>
+
+                                @if (session.UserAccessLevelType == UserAccessLevelTypes.Application || permission.CanAdd || permission.CanModify)
+                                {
+                                    <div class="form-group">
+                                        <div class="col-md-offset-2 col-md-4">
+                                            <button id="BtnSave" type="button" value="Save" class="btn btn-primary"><i class="fa fa-save">&nbsp;</i> Save</button>
+                                            <button id="BtnReset" type="button" value="Clear" class="btn btn-green"><i class="fa fa-refresh">&nbsp;</i> Clear</button>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="portlet box portlet-blue">
+                <div class="portlet-header">
+                    <div class="caption">
+                        User  List
+                    </div>
+                    <div class="tools">
+                        <i class="fa fa-chevron-up"></i>
+                    </div>
+                </div>
+                <div class="portlet-body">
+                    <div id="div-users">
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+@section scripts{
+    <script type="text/javascript" src="~/Areas/Security/Scripts/User.js"></script>
+    <script>
+        $(document).ready(function () {
+            UserSetup.init();
+        });
+    </script>
+
+}
+
+

@@ -1,0 +1,214 @@
+﻿<style type="text/css">
+    div#clock {
+        color: white;
+        margin: 20px auto;
+        overflow: hidden;
+        text-align: center;
+        width: 600px;
+    }
+
+        div#clock p {
+            background: none repeat scroll 0 0 #a52a2a;
+            float: left;
+            height: 96px;
+            width: 96px;
+            border-radius: 50px 50px 50px 50px;
+        }
+
+            div#clock p span {
+                display: block;
+                font-size: 50px;
+                font-weight: bold;
+                padding: 5px 0 0;
+            }
+
+        div#clock div.space {
+            color: #a52a2a;
+            display: block;
+            float: left;
+            font-size: 50px;
+            height: 88px;
+            line-height: 1.7em;
+            width: 30px;
+        }
+
+    div.coupon {
+        color: #ccc !important;
+        font-size: 50px;
+        font-weight: bold;
+    }
+
+    div.multi_clock {
+        border: 1px solid #666;
+        color: #ccc;
+        float: left;
+        margin: 10px;
+        padding: 5px;
+    }
+
+    div.dashbord-tiles {
+        background: #ffffff;
+        float: left;
+        height: 100px;
+        width: 180px;
+        border-radius: 8px 8px 8px 8px;
+        /*border: 2px solid #306062;*/
+        margin-bottom: 20px;
+        border: 1px solid #2d5658;
+    }
+</style>
+
+
+<script id="templateCon" type="text/html">
+    <table class="table table-bordered table-striped table-hover" id="ConTable">
+        <thead>
+        <th class="collapse">User ID</th>
+        <th class="collapse">Prescription ID</th>
+        <th>Prescription</th>
+        <th>Action</th>
+
+        </thead>
+        <tbody>
+            {{#Model}}
+            <tr>
+                <td class="collapse"> {{{UserID}}}</td>
+                <td class="collapse"> {{{PrescriptionID}}}</td>
+                <td> {{PrescriptionID}}</td>
+                <td class="action-sm">
+                    <a class="btn btn-primary btn-xs" onclick="Digitalize('{{UserID}}','{{PrescriptionID}}','{{{FilePath}}}')"><i class="fa fa-edit"></i> Create Smart RX</a>
+                </td>
+            </tr>
+
+            {{/Model}}
+        </tbody>
+    </table>
+</script>
+
+<div class="page-content">
+
+    @*<div class="row">
+        <div class="col-lg-12">
+            <div class="portlet box portlet-blue">
+                <div class="portlet-header">
+                <div class="caption">Thana Setup </div>
+                <div class="tools">
+                    <i class="fa fa-chevron-up"></i>
+                </div>
+            </div>
+            <div class="portlet-body">
+                <div class="form-horizontal">
+
+                </div>
+                </div>
+                </div>
+
+            </div>
+        </div>*@
+    <div class="row">
+        <div class="col-md-12">
+            <div class="portlet box portlet-blue">
+                <div class="portlet-header">
+                    <div class="caption">
+                        Prescription List
+                    </div>
+                    <div class="tools">
+                        <i class="fa fa-chevron-up"></i>
+                    </div>
+                </div>
+                <div class="portlet-body">
+                    <div class="table-responsive" id="div-list">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<style type="text/css">
+    .marquee {
+        height: 170px;
+        overflow: hidden;
+    }
+
+    .comment {
+        width: 400px;
+        /*background-color: #f0f0f0;*/
+        margin: 0px;
+    }
+
+    a.moreLink {
+        text-decoration: none;
+        outline: none;
+    }
+
+    .morecontent span {
+        display: none;
+    }
+
+    .officenotice {
+        /*background: #b3e5fc;*/
+        background: #CCFF66;
+        margin-left: 1px;
+        /*border-left: 4px solid #03a9f4;*/
+        border-radius: 2px;
+    }
+
+    .published-date {
+        font-style: italic;
+        color: #708090;
+        font-size: 11px;
+    }
+
+    .activity-date {
+        font-style: italic;
+        color: #5f9ea0;
+        font-size: 11px;
+    }
+</style>
+
+@section scripts{
+
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+
+            //ajax for online user count
+            $.ajax({
+                url: '/Dashboard/GetAllFiles',
+                method: 'get',
+                success: function (res) {
+                    if (res == null) {
+                        res = [];
+                    }
+                    var templateWithData = Mustache.to_html($("#templateCon").html(), { Model: res });
+                    $("#div-list").empty().html(templateWithData);
+                    var columnsToBeExported = [1, 2];
+                    MakePaginationWithExport('ConTableThana', columnsToBeExported, "Thana List", "", "portrait", "ThanaList");
+                }
+            });
+
+        });
+
+        function Digitalize(userId, prescriptionId, filePath) {
+
+            //var file = fileName.split('.');
+            //var splitItem = file[0];
+            //var fields = splitItem.split('_');
+
+            //var userId = fields[0];
+            //var prescriptionId = fields[1];
+            window.close();
+            window.open('@Url.Action("Index", "SmartRX", new { Area = "Prescription" })?userId=' + userId + '&prescriptionId=' + prescriptionId + '&filePath=' + filePath.replace('/','-'));
+        };
+
+
+
+    </script>
+}
+
+
+
+
+

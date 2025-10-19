@@ -1,0 +1,99 @@
+﻿@using Project.Core.Models.Security
+@{
+    var screens = Session["Menu"] as IEnumerable<RoleWiseScreenPermission>;
+    ViewBag.PermittedModules = Session["PermittedModules"] as IEnumerable<Module>;
+    var applicationName = Convert.ToString(Session["ApplicationName"]);
+    var applicationIcon = Convert.ToString(Session["ApplicationIcon"]);
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=10" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="~/Images/fav1.png" />
+    <title>@applicationName</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+    @Scripts.Render("~/bundles/jquery")
+    @*<link href="~/Plugins/madmin/css/themes/style3/pink-green.css" rel="stylesheet" />*@
+    <link href="~/Plugins/madmin/vendors/bootstrap-timepicker/css/bootstrap-timepicker.css" rel="stylesheet" />
+    <script src="~/Plugins/madmin/vendors/bootstrap-timepicker/js/bootstrap-timepicker.js"></script>
+    <link href="~/Plugins/madmin/vendors/select2/select2.css" rel="stylesheet" />
+    @*<link href="~/Plugins/CircularNavigation/CircularNavigation/css/component1.css" rel="stylesheet" />*@
+    <link type="text/css" rel="stylesheet" href="/plugins/madmin/vendors/bootstrap-datepicker/css/datepicker.css">
+    @*<script src="~/Plugins/madmin/vendors/bootstrap-daterangepicker/moment.js"></script>*@
+    <script src="~/Plugins/dtpicker/js/moment.js"></script>
+    @*<script src="~/Plugins/madmin/vendors/bootstrap-datetimepicker/build/js/bootstrap-datetimepicker.min.js"></script>*@
+    <link href="~/Plugins/dtpicker/css/bootstrap-datetimepicker.css" rel="stylesheet" />
+    <link href="~/Plugins/madmin/vendors/bootstrap-datetimepicker/build/css/bootstrap-datetimepicker.css" rel="stylesheet" />
+    <link href="~/Plugins/madmin/vendors/font-awesome/css/font-awesome.css" rel="stylesheet" />
+    <script src="~/Plugins/dtpicker/js/bootstrap-datetimepicker.min.js"></script>
+    <script src="~/Scripts/TrainingSystem.js"></script>
+    <script src="~/Scripts/CommonComboLoder.js"></script>
+    <script src="~/Plugins/ckeditor/ckeditor.js"></script>
+</head>
+
+
+<body class="" id="" oncontextmenu="return false;">
+    <div>
+        <div class="news-ticker bg-red collapse" id="expire_message_div">
+            <div class="container">
+                <ul class="list-unstyled mbn" id="news-ticker-content">
+                    <li>
+                        <a id="trial_period_message" href="javascript:;"></a>
+                    </li>
+                </ul>
+                <a id="news-ticker-close" href="javascript:;">
+                    <i class="fa fa-times"></i>
+                </a>
+            </div>
+        </div>
+
+        <a href="#" id="totop" style="display: none;"><i class="fa fa-angle-up"></i></a>
+        <div id="wrapper">
+            @RenderBody()
+            <div id="footer" style="color:white">
+                <div class="copyright">2020 &copy; @applicationName - Epsilon Limited</div>
+            </div>
+        </div>
+
+    </div>
+
+
+    @Scripts.Render("~/bundles/madmin")
+    @Scripts.Render("~/bundles/OthersScripts")
+    @Scripts.Render("~/bundles/application")
+    @RenderSection("scripts", false)
+
+    <script type="text/javascript" src="@Url.Content("~/Scripts/site.layout.js")"></script>
+    @Html.Partial("_CommonModals")
+
+</body>
+
+</html>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+
+        //document.onkeydown = function (e) {
+        //    if (e.keyCode == 123)
+        //    {
+        //        return false;
+        //    }
+        //    if (e.ctrlKey && e.shiftKey && e.keyCode == 'I'.charCodeAt(0)) {
+        //        return false;
+        //    }
+        //    if (e.ctrlKey && e.shiftKey && e.keyCode == 'C'.charCodeAt(0)) {
+        //        return false;
+        //    }
+        //    if (e.ctrlKey && e.shiftKey && e.keyCode == 'J'.charCodeAt(0)) {
+        //        return false;
+        //    }
+        //    if (e.ctrlKey && e.keyCode == 'U'.charCodeAt(0)) {
+        //        return false;
+        //    }
+        //}
+    });
+
+</script>

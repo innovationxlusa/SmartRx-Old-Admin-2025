@@ -1,0 +1,125 @@
+﻿@model IEnumerable<User>
+
+
+
+<table id="example" class="table table-bordered table-striped table-hover">
+    <thead>
+        <tr>
+            <th style="width:250px">User Full Name</th>
+            <th>Username</th>
+            <th>Role</th>
+            <th>Email</th>
+            <th style="width: 60px">Active</th>
+            <th style="width: 60px">Locked</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var v in Model)
+        {
+            <tr id="@v.UserId">
+                <td style="width:250px">@v.UserFullName</td>
+                <td>@v.UserName</td>
+                <td>@v.UserRole.RoleName</td>
+                <td>@v.Email</td>
+                <td>
+                    <a href="javascript:;" class="aActive" title="Click to Active/In-Active">
+                       
+                        @if (v.IsActive)
+                        {
+                            <i style="color:green;" class="fa fa-check-circle"></i>
+                        }
+                        else
+                        {
+                            <i class="fa fa-check-circle"></i>
+                        }
+                    </a>
+                </td>
+                <td>
+                    <a href="javascript:;" class="aLocked" title="Click to Active/In-Active">
+                        @if (v.IsLockedOut)
+                        {
+                            <i style="color:green;" class="fa fa-check-circle"></i>
+                        }
+                        else
+                        {
+                            <i class="fa fa-check-circle"></i>
+                        }
+                    </a>
+                </td>
+                <td>
+                    <a class="btn btn-violet btn-xs aResetPassword" href="javascript:; "><i class="fa fa-undo"></i> Reset Password</a>
+                    <a class="btn btn-primary btn-xs" href="javascript:;" onclick="OnUserEdit('@v.UserId','@v.UserName','@v.UserFullName','@v.AccessLevel','@v.UserRole.RoleId','@v.Email','@v.EmployeeID')"><i class="fa fa-edit"></i> Edit</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<script>
+    $(document).ready(function () {
+        window.MakePagination('example');
+
+
+
+        $('.aActive').click(function () {
+            var userId = $(this).parent().parent().attr('id');
+            $.ajax({
+                type: 'post',
+                url: '@Url.Action("ActiveOrInActiveUser", "User")',
+                data: {
+                    userId: userId
+                }
+            }).done(function (data) {
+                if (data.msg.MessageType == 1) {
+                    ShowNotification(data.msg.MessageType, data.msg.CurrentMessage);                   
+                    $('#div-users').empty().load('@Url.Action("UserList", "User")');
+                }
+            }).error(function (jqXHR, textStatus, errorThrown) {
+
+            });
+
+        });
+
+
+        $('.aLocked').click(function () {
+            var userId = $(this).parent().parent().attr('id');
+            $.ajax({
+                type: 'post',
+                url: '@Url.Action("LockOrUnLockUser", "User")',
+                data: {
+                    userId: userId
+                }
+            }).done(function (data) {
+                if (data.msg.MessageType == 1) {
+                    ShowNotification(data.msg.MessageType, data.msg.CurrentMessage);
+                    $('#div-users').empty().load('@Url.Action("UserList", "User")');
+                }
+            }).error(function (jqXHR, textStatus, errorThrown) {
+
+            });
+        });
+
+
+        $('.aResetPassword').click(function () {
+            var userId = $(this).parent().parent().attr('id');
+
+            $.ajax({
+                type: 'post',
+                url: '@Url.Action("ResetPassword", "User")',
+                data: {
+                    userId: userId
+                }
+            }).done(function (data) {
+
+                ShowNotification(data.msg.MessageType, data.msg.CurrentMessage);
+
+            }).error(function (jqXHR, textStatus, errorThrown) {
+
+            });
+
+        });
+
+    });
+
+</script>

@@ -1,0 +1,87 @@
+﻿@model IEnumerable<SubModule>
+@{
+    Layout = null;
+}
+
+
+<input name="AppClientId" id="AppClientId" value="0001" /><br/>
+
+@foreach (var subModle in Model)
+{
+    <input type="checkbox" class="ChkSubModule" id="SubModule_@subModle.SubModuleId" /> <span>@subModle.Name</span>
+    <div class="SubModule_@subModle.SubModuleId">
+        @foreach (var screen in subModle.Screens)
+        {
+            <input style="margin-left:20px;" type="checkbox" class="ChkScreen" id="Screen_@screen.ScreenCode" /> <span>@screen.ScreenName</span>
+            <br />
+        }
+    </div>
+}
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+
+        var appClientId = $('#AppClientId').val();
+        var url = '@Url.Action("GetPermittedScreens", "ApplicationClient")';
+        $.get(url + '?appClientId=' + appClientId, function (res, status) {            
+            for (var i = 0; i < res.length; i++) {                
+                document.getElementById('Screen_'+res[i]).checked = true;
+            }
+        });
+    });
+
+
+
+    $('.ChkSubModule').change(function () {
+        var subModuleId = this.id;
+        var isChecked = document.getElementById(subModuleId).checked;
+
+        $('.' + subModuleId + ' input[type=checkbox]').each(function () {
+            document.getElementById(this.id).checked = isChecked;
+        });
+
+        var appClientId = $('#AppClientId').val();
+        $.ajax({
+            url: '@Url.Action("SaveScreenPermissionBySubModule", "ApplicationClient")',
+            type: 'post',
+            async: false,
+            data: {
+                appClientId: appClientId,
+                subModuleId: subModuleId.split('_')[1],
+                hasPermission: isChecked
+            },
+            success: function (res) {
+            },
+            error: function () {
+            }
+        });
+    });
+
+    $('.ChkScreen').change(function () {
+        var screenId = this.id;
+        var isChecked = document.getElementById(screenId).checked;
+        screenId = screenId.split('_')[1];
+
+        var appClientId = $('#AppClientId').val();
+        $.ajax({
+            url: '@Url.Action("SaveScreenPermissionByScreen", "ApplicationClient")',
+            type: 'post',
+            async: false,
+            data: {
+                appClientId: appClientId,
+                screenId: screenId,
+                hasPermission: isChecked
+            },
+            success: function (res) {
+                //  window.ShowNotification(res.MessageType, res.CurrentMessage);
+            },
+            error: function () {
+            }
+        });
+    });
+
+
+</script>
+
+

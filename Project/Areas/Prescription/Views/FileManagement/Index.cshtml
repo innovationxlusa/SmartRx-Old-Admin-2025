@@ -1,0 +1,107 @@
+﻿@using Project.Core.Models.Security
+@using Utility.Models
+@{
+    var session = Session["Session"] as AppSession;
+    var permission = TempData["ScreenPermission"] as ScreenPermission;
+}
+
+
+<script id="templateCon" type="text/html">
+    <table class="table table-bordered table-striped table-hover" id="ConTable">
+        <thead>
+        <th class="collapse">CompanyID</th>
+        <th class="collapse">Prescription ID</th>
+        <th class="collapse">File Path</th>
+        <th>Prescription Date</th>
+        <th>Chember</th>
+        <th>Date of Upload</th>
+        <th>Action</th>
+
+        </thead>
+        <tbody>
+            {{#Model}}
+            <tr>
+                <td class="collapse"> {{CompanyID}}</td>
+                <td class="collapse"> {{PrescriptionID}}</td>
+                <td class="collapse"> {{{FilePath}}}</td>
+                <td> {{PrescriptionDate}}</td>
+                <td> {{Chember}}</td>
+                <td> {{EntryDate}}</td>
+                @if (session.UserAccessLevelType == UserAccessLevelTypes.Application || permission.CanModify)
+                {
+                    <td class="action-sm">
+                        <a class="btn btn-primary btn-xs" onclick="FileManagement.downloadFile('{{CompanyID}}', '{{{FilePath}}}')"><i class="fa fa-external-link"></i> Open Rx</a>
+                    </td>
+                }
+                else
+                {
+                    <td></td>
+                }
+            </tr>
+
+            {{/Model}}
+        </tbody>
+    </table>
+</script>
+
+
+<div class="page-content">
+    <div class="row collapse">
+        <div class="col-lg-12">
+            <div class="portlet box portlet-blue">
+                <div class="portlet-header">
+                    <div class="caption">RX Download</div>
+                    <div class="tools">
+                        <i class="fa fa-chevron-up"></i>
+                    </div>
+                </div>
+                <div class="portlet-body">
+                    <div class="form-horizontal">
+                        <form name="frmChemberSetup" id="frmChemberSetup" action="javascript:;">
+                            @Html.Partial("_CompanyCode")
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="portlet box portlet-blue">
+                <div class="portlet-header">
+                    <div class="caption">
+                        RX List
+                    </div>
+                    <div class="tools">
+                        <i class="fa fa-chevron-up"></i>
+                    </div>
+                </div>
+                <div class="portlet-body">
+                    <div class="table-responsive" id="div-list">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section scripts{
+    <script type="text/javascript" src="~/Areas/Prescription/Scripts/FileManagement.js"></script>
+    <script>
+        $(document).ready(function () {
+            FileManagement.init();
+        });
+    </script>
+
+}
+
+
+
+
+
+
+
+

@@ -1,0 +1,548 @@
+﻿@using Utility.Models
+@{
+    ViewBag.Title = "RoleWiseScreenPermission";
+    var session = Session["Session"] as AppSession;
+    var permission = TempData["ScreenPermission"] as ScreenPermission;
+
+    var disabled = "disabled = /disabled/";
+
+    if (session.UserAccessLevelType == UserAccessLevelTypes.Application || permission.CanAdd || permission.CanModify)
+    {
+        disabled = "";
+    }
+}
+
+
+<div class="page-content">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="portlet box portlet-blue">
+                <div class="portlet-header">
+                    <div class="caption">
+                        Role wise screen permission
+                    </div>
+                    <div class="tools">
+                        <i class="fa fa-chevron-up"></i>
+                    </div>
+                </div>
+                <div class="portlet-body">
+                    <div class="form-horizontal form-separated">
+                        <div class="form-body">
+
+                            <div class="form-group">
+                                @if (session.UserAccessLevelType == UserAccessLevelTypes.Application)
+                                {
+                                    <div class="col-md-3">
+                                        <label>Company</label><br />
+                                        @Html.DropDownList("CompanyId", ViewBag.Companies as IEnumerable<SelectListItem>, new { @class = "form-control" })
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="col-md-3 collapse">
+                                        <label>Company</label><br />
+                                        @Html.DropDownList("CompanyId", ViewBag.Companies as IEnumerable<SelectListItem>, new { @class = "form-control" })
+                                    </div>
+                                }
+                                <div class="col-md-6">
+                                    <div class="col-md-3 control-label">
+                                        Role
+                                    </div>
+                                    <div class="col-md-9">
+                                        <select id="RoleId" class="form-control"></select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 collapse">
+                                    <div class="col-md-3 control-label">
+                                        Module
+                                    </div>
+                                    <div class="col-md-9">
+                                        @Html.DropDownList("ModuleId", ViewBag.PermittedModules as IEnumerable<SelectListItem>, new { @class = "form-control" })
+                                    </div>
+                                    
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="col-md-3 control-label">
+                                        Sub Module
+                                    </div>
+                                    <div class="col-md-9">
+                                        <select name="SubModuleId" id="SubModuleId" class="form-control"></select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="portlet box portlet-blue">
+                <div class="portlet-header">
+                    <div class="caption">
+                        Screen List
+                    </div>
+                    <div class="tools">
+                        <i class="fa fa-chevron-up"></i>
+                    </div>
+                </div>
+                <div class="portlet-body">
+                    <div class="form-inline" style="margin-top:30px;">
+                        @*<div class="form-group">
+                                <label>Module</label><br />
+                                @Html.DropDownList("ModuleId", ViewBag.PermittedModules as IEnumerable<SelectListItem>, new { @class = "form-control" })
+                            </div>
+                            <div class="form-group">
+                                <label>Sub-Module</label><br />
+                                <select name="SubModuleId" id="SubModuleId" class="form-control"></select>
+                            </div>*@
+                    </div>
+                    <div class="table-responsive" id="div-screen-list" style="margin-top: 20px;">
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section scripts{
+
+
+    <script id="templateRoles" type="text/html">
+        <table class="table table-bordered table-striped table-hover table-role-permission" id="example">
+            <thead>
+            <th>
+                C&nbsp R &nbspU &nbspD
+                <br />
+                <input type="checkbox" class="all-permission all-create-permission" />
+                <input type="checkbox" class="all-permission all-read-permission" />
+                <input type="checkbox" class="all-permission all-update-permission" />
+                <input type="checkbox" class="all-permission all-delete-permission" />
+            </th>
+            <th style="vertical-align:middle;">Screen Code</th>
+            <th style="vertical-align:middle;">Screen Name</th>
+
+            </thead>
+            <tbody>
+                {{#Screens}}
+
+                <tr>
+                    <td style="width: 100px;">
+
+                        {{#Create}}
+                        <input type="checkbox" class="permission create-permission" id="create_{{ScreenCode}}" checked />
+                        {{/Create}}
+                        {{^Create}}
+                        <input type="checkbox" class="permission create-permission" id="create_{{ScreenCode}}" />
+                        {{/Create}}
+
+
+                        {{#Read}}
+                        <input type="checkbox" class="permission read-permission" id="read_{{ScreenCode}}" checked />
+                        {{/Read}}
+                        {{^Read}}
+                        <input type="checkbox" class="permission read-permission" id="read_{{ScreenCode}}" />
+                        {{/Read}}
+
+                        {{#Update}}
+                        <input type="checkbox" class="permission update-permission" id="update_{{ScreenCode}}" checked />
+                        {{/Update}}
+                        {{^Update}}
+                        <input type="checkbox" class="permission update-permission" id="update_{{ScreenCode}}" />
+                        {{/Update}}
+
+                        {{#Delete}}
+                        <input type="checkbox" class="permission delete-permission" id="delete_{{ScreenCode}}" checked />
+                        {{/Delete}}
+                        {{^Delete}}
+                        <input type="checkbox" class="permission delete-permission" id="delete_{{ScreenCode}}" />
+                        {{/Delete}}
+
+                    </td>
+                    <td> {{ScreenCode}}</td>
+                    <td> {{{ScreenName}}}</td>
+                </tr>
+
+                {{/Screens}}
+            </tbody>
+        </table>
+    </script>
+
+
+
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+            LoadRoles();
+            LoadSubModules();
+            LoadScreens();
+        });
+
+        $('#CompanyId').change(function () {
+            LoadRoles();
+            LoadScreens();
+        });
+
+        $('#ModuleId').change(function () {
+            LoadSubModules();
+            LoadScreens();
+        });
+
+        $('#SubModuleId').change(function () {
+            LoadScreens();
+        });
+        $('#RoleId').change(function () {
+            LoadScreens();
+        });
+
+        function LoadRoles() {
+            var companyId = $('#CompanyId').val();
+            $.ajax({
+                url: '/UserRole/GetCompanyWiseRole',
+                type: 'get',
+                async: false,
+                data: {
+                    companyId: companyId
+                },
+                success: function (res) {
+                    var options = '';
+                    for (var o in res) {
+                        options += '<option value="' + res[o].RoleId + '">' + res[o].RoleName + '</option>';
+                    }
+                    $('#RoleId').empty().append(options);
+                },
+                error: function () {
+                }
+            });
+        }
+
+        function LoadSubModules() {
+            var moduleId = $('#ModuleId').val();
+            $.ajax({
+                url: '/UserRole/GetPermittedSubmodules',
+                type: 'get',
+                async: false,
+                data: {
+                    moduleId: moduleId
+                },
+                success: function (res) {
+                    var options = '';
+                    for (var o in res) {
+                        options += '<option value="' + res[o].Value + '">' + res[o].Text + '</option>';
+                    }
+                    $('#SubModuleId').empty().append(options);
+
+                },
+                error: function () {
+                }
+            });
+
+        }
+
+        function LoadScreens() {
+
+            var moduleId = $('#ModuleId').val();
+            var subModuleId = $('#SubModuleId').val();
+            var companyId = $('#CompanyId').val();
+            var roleId = $('#RoleId').val();
+            if (roleId != null && roleId != '') {
+
+                $.ajax({
+                    url: '/UserRole/GetWiseRoleScreens',
+                    type: 'get',
+                    async: false,
+                    data: {
+                        roleId: roleId,
+                        companyId: companyId,
+                        moduleId: moduleId,
+                        subModuleId: subModuleId
+                    },
+                    success: function (res) {
+
+                        var templateWithData = Mustache.to_html($("#templateRoles").html(), { Screens: res });
+                        $("#div-screen-list").empty().html(templateWithData);
+                        MakePagination('example');
+
+                    },
+                    error: function () {
+
+                    }
+                });
+
+            } else {
+                $("#div-screen-list").empty();
+
+            }
+        }
+
+
+
+
+        $(document).on('click', '.permission', function () {
+            var screensPermision = [];
+            var screenId = this.id.split('_')[1];
+
+            var companyId = $('#CompanyId').val();
+            var roleId = $('#RoleId').val();
+            var isChecked = $(this).prop('checked');
+
+            var screenPermision = GetPermissionData(screenId, companyId, roleId);
+
+            if ($(this).hasClass('create-permission')) {
+                screenPermision = RenderCreatePermission(screenPermision, isChecked);
+            }
+            else if ($(this).hasClass('read-permission')) {
+                screenPermision = RenderReadPermission(screenPermision, isChecked);
+            }
+            else if ($(this).hasClass('update-permission')) {
+                screenPermision = RenderUpdatePermission(screenPermision, isChecked);
+            }
+            else if ($(this).hasClass('delete-permission')) {
+                screenPermision = RenderDeletePermission(screenPermision, isChecked);
+            }
+            screensPermision.push(screenPermision);
+
+            SavePermission(screensPermision);
+        });
+
+
+
+
+        $(document).on('click', '.all-create-permission', function () {
+
+            var screensPermision = [];
+            var companyId = $('#CompanyId').val();
+            var roleId = $('#RoleId').val();
+            var isChecked = $(this).prop('checked');
+            CheckedAllForCreate(isChecked);
+            $('.create-permission').each(function () {
+                var screenId = this.id.split('_')[1];
+                var screenPermision = GetPermissionData(screenId, companyId, roleId);
+                screenPermision = RenderCreatePermission(screenPermision, isChecked);
+                screensPermision.push(screenPermision);
+            });
+
+            SavePermission(screensPermision);
+
+            //var s = '';
+            //for (var i = 0; i < screensPermision.length; i++) {
+            //    s += screensPermision[i].ScreenId + '   ' + screensPermision[i].Create + '   ' + screensPermision[i].Read + '   ' + screensPermision[i].Update + '   ' + screensPermision[i].Delete + '\n';
+            //}
+            //alert(s);
+        });
+        $(document).on('click', '.all-read-permission', function () {
+
+            var screensPermision = [];
+            var companyId = $('#CompanyId').val();
+            var roleId = $('#RoleId').val();
+            var isChecked = $(this).prop('checked');
+            CheckedAllForRead(isChecked);
+            $('.read-permission').each(function () {
+                var screenId = this.id.split('_')[1];
+                var screenPermision = GetPermissionData(screenId, companyId, roleId);
+                screenPermision = RenderReadPermission(screenPermision, isChecked);
+                screensPermision.push(screenPermision);
+            });
+
+            SavePermission(screensPermision);
+        });
+        $(document).on('click', '.all-update-permission', function () {
+
+            var screensPermision = [];
+
+            var companyId = $('#CompanyId').val();
+            var roleId = $('#RoleId').val();
+            var isChecked = $(this).prop('checked');
+            CheckedAllForUpdate(isChecked);
+            $('.update-permission').each(function () {
+                var screenId = this.id.split('_')[1];
+                var screenPermision = GetPermissionData(screenId, companyId, roleId);
+                screenPermision = RenderUpdatePermission(screenPermision, isChecked);
+
+                screensPermision.push(screenPermision);
+            });
+
+            SavePermission(screensPermision);
+        });
+        $(document).on('click', '.all-delete-permission', function () {
+
+            var screensPermision = [];
+            var companyId = $('#CompanyId').val();
+            var roleId = $('#RoleId').val();
+            var isChecked = $(this).prop('checked');
+            CheckedAllForDelete(isChecked);
+            $('.delete-permission').each(function () {
+                var screenId = this.id.split('_')[1];
+                var screenPermision = GetPermissionData(screenId, companyId, roleId);
+                screenPermision = RenderDeletePermission(screenPermision, isChecked);
+
+                screensPermision.push(screenPermision);
+            });
+
+            SavePermission(screensPermision);
+        });
+
+
+        function CheckedAllForCreate(isChecked) {
+            if (isChecked) {
+                $('.all-read-permission').prop('checked', true);
+                $('.all-update-permission').prop('checked', true);
+                $('.all-delete-permission').prop('checked', true);
+            }
+            else {
+
+                $('.all-delete-permission').prop('checked', false);
+            }
+        }
+        function CheckedAllForRead(isChecked) {
+            if (!isChecked) {
+                $('.all-create-permission').prop('checked', false);
+                $('.all-update-permission').prop('checked', false);
+                $('.all-delete-permission').prop('checked', false);
+            }
+
+        }
+        function CheckedAllForUpdate(isChecked) {
+            if (isChecked) {
+                $('.all-read-permission').prop('checked', true);
+            }
+
+        }
+        function CheckedAllForDelete(isChecked) {
+            if (isChecked) {
+                $('.all-read-permission').prop('checked', true);
+                $('.all-update-permission').prop('checked', true);
+                $('.all-create-permission').prop('checked', true);
+            }
+        }
+
+
+        function GetPermissionData(screenId, companyId, roleId) {
+
+            var screenPermision = {
+                ScreenId: screenId,
+                CompanyID: companyId,
+                RoleId: roleId,
+                Create: document.getElementById('create_' + screenId).checked,
+                Read: document.getElementById('read_' + screenId).checked,
+                Update: document.getElementById('update_' + screenId).checked,
+                Delete: document.getElementById('delete_' + screenId).checked,
+                IsSaved: false
+            };
+
+            return screenPermision;
+        }
+
+        function RenderCreatePermission(screenPermision, isChecked) {
+
+            if (isChecked) {
+                screenPermision.Create = true;
+                screenPermision.Read = true;
+                screenPermision.Update = true;
+                screenPermision.Delete = true;
+            }
+            else {
+                screenPermision.Create = false;
+                screenPermision.Delete = false;
+            }
+            return screenPermision;
+        }
+
+        function RenderReadPermission(screenPermision, isChecked) {
+            if (!isChecked) {
+                screenPermision.Read = false;
+                screenPermision.Create = false;
+                screenPermision.Update = false;
+                screenPermision.Delete = false;
+            }
+            else {
+                screenPermision.Read = true;
+            }
+            return screenPermision;
+        }
+
+        function RenderUpdatePermission(screenPermision, isChecked) {
+            if (isChecked) {
+                screenPermision.Update = true;
+                screenPermision.Read = true;
+            }
+            else {
+                screenPermision.Update = false;
+            }
+            return screenPermision;
+        }
+
+        function RenderDeletePermission(screenPermision, isChecked) {
+            if (isChecked) {
+                screenPermision.Delete = true;
+                screenPermision.Read = true;
+                screenPermision.Update = true;
+                screenPermision.Create = true;
+            } else {
+                screenPermision.Delete = false;
+            }
+            return screenPermision;
+        }
+
+
+        function SavePermission(permissions) {
+
+            var companyId = $('#CompanyID').val();
+            var roleId = $('#RoleId').val();
+
+            $.ajax({
+                url: '/UserRole/SavePermission',
+                type: 'post',
+                async: false,
+                contentType: 'application/json; charset=utf-8',
+                dataType: 'json',
+                data: JSON.stringify({ permissions: permissions }),
+                success: function (data) {
+                    var res = data.permissions;
+                    for (var i = 0; i < res.length; i++) {
+                        if (res[i].IsSaved) {
+                            document.getElementById('create_' + res[i].ScreenId).checked = res[i].Create;
+                            document.getElementById('read_' + res[i].ScreenId).checked = res[i].Read;
+                            document.getElementById('update_' + res[i].ScreenId).checked = res[i].Update;
+                            document.getElementById('delete_' + res[i].ScreenId).checked = res[i].Delete;
+                        }
+                    }
+                    if (permissions.length > 1) {
+                        var unsavedScreens = $.grep(res, function (n, i) {
+                            return (n.IsSaved === false)
+                        });
+                        var screenNames = '';
+                        if (unsavedScreens.length > 0) {
+                            unsavedScreens.forEach(function (item) {
+                                screenNames += item.ScreenId + ', ';
+                            });
+                            screenNames = screenNames.substring(0, screenNames.length - 2);
+                            window.ShowNotification('4', 'Following screens permission information not saved: '+screenNames);
+                        }
+                        else {
+                            window.ShowNotification('1', 'Screen Permission Information Saved Successfully.');
+                        }
+                    }
+                    else {
+                        window.ShowNotification(data.message.MessageType, data.message.CurrentMessage);
+                    }
+                },
+                error: function () {
+
+                }
+            });
+
+        }
+
+
+
+    </script>
+}
+

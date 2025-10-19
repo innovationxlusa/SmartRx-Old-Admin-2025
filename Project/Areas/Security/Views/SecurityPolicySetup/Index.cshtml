@@ -1,0 +1,165 @@
+﻿@using Utility.Models
+@model SecurityPolicy
+@{
+    ViewBag.Title = "Security Policy Setup";
+    var session = Session["Session"] as AppSession;
+    var permission = TempData["ScreenPermission"] as ScreenPermission;
+    var collapse = "collapse";
+
+    if (session.UserAccessLevelType == UserAccessLevelTypes.Application)
+    {
+        collapse = "";
+    }
+}
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+
+    <div class="page-content">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="portlet box portlet-blue">
+                    <div class="portlet-header">
+                        <div class="caption">
+                            Security Policy Setup
+                        </div>
+                        <div class="tools">
+                            <i class="fa fa-chevron-up"></i>
+                        </div>
+                    </div>
+                    <div class="portlet-body">
+                        <div class="form-horizontal">
+                            @Html.HiddenFor(model => model.SecurityPolicyId)
+
+
+                            <div class="form-group @collapse">
+                                <label class="control-label col-md-3">Company</label>
+
+                                <div class="col-md-4">
+                                    @Html.DropDownList("IdentityCode", ViewBag.Companies as IEnumerable<SelectListItem>, new { @class = "form-control form-element", @id = "IdentityCode" })
+                                    @Html.ValidationMessageFor(model => model.CompanyID)
+                                </div>
+                            </div>
+
+
+
+                            <div class="form-group">
+                                <label class="control-label col-md-3">Max Login Try</label>
+                                <div class="col-md-2">
+                                    @Html.TextBoxFor(model => model.MaximumWrongLoginTry, new { @class = "form-control number-only  form-element", @id = "MaximumWrongLoginTry" })
+                                    @Html.ValidationMessageFor(model => model.MaximumWrongLoginTry)
+                                </div>
+                                <div class="col-md-offset-1 col-md-6">
+                                    <div class="checkbox">
+                                        <label>
+                                            @Html.CheckBoxFor(model => model.IsEmployeeIdRequired, new { @class = "form-element", @id = "IsEmployeeIdRequired" })
+                                            Is Employee Id Required
+                                            @Html.ValidationMessageFor(model => model.IsEmployeeIdRequired)
+                                        </label>
+                                    </div>
+                                    @Html.ValidationMessageFor(model => model.IsAlphaNumericPasswordRequired)
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="control-label col-md-3">Min. Pass. Length</label>
+                                <div class="col-md-2">
+                                    @Html.TextBoxFor(model => model.MinimumPasswordLength, new { @class = "form-control number-only  form-element", @id = "MinimumPasswordLength" })
+                                    @Html.ValidationMessageFor(model => model.MinimumPasswordLength)
+                                </div>
+                                <div class="col-md-offset-1 col-md-6">
+                                    <div class="checkbox">
+                                        <label>
+                                            @Html.CheckBoxFor(model => model.IsUniqueEmailRequired, new { @class = "form-element", @id = "IsUniqueEmailRequired" })
+                                            Is Unique Email Required
+                                            @Html.ValidationMessageFor(model => model.IsUniqueEmailRequired)
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <div class="col-md-offset-6 col-md-7">
+                                    <div class="checkbox">
+                                        <label>
+                                            @Html.CheckBoxFor(model => model.IspasswordStrengthRequired, new { @class = "form-element", @id = "IspasswordStrengthRequired" })
+                                            Is Password Strength Required
+                                            @Html.ValidationMessageFor(model => model.IspasswordStrengthRequired)
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="col-md-offset-6 col-md-7">
+                                    <div class="checkbox">
+                                        <label>
+                                            @Html.CheckBoxFor(model => model.IsAlphaNumericPasswordRequired, new { @class = " form-element", @id = "IsAlphaNumericPasswordRequired" })
+                                            Is AlphaNumeric Password Required
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <br />
+
+                            @if (session.UserAccessLevelType == UserAccessLevelTypes.Application || permission.CanAdd || permission.CanModify)
+                            {
+                                <div class="form-group">
+                                    <div class="col-md-offset-3 col-md-9">
+                                        <button type="submit" value="Save" class="btn btn-primary"><i class="fa fa-save">&nbsp;</i>Save</button>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@section scripts{
+    <script src="~/Scripts/scaled.js"></script>
+    <script type="text/javascript">
+
+
+        $(document).ready(function () {
+
+            var msg = @Html.Raw(Json.Encode(ViewBag.Message))
+            ShowNotification(msg.MessageType, msg.CurrentMessage);
+
+            GetSecurityPolicy();
+
+            $('#IdentityCode').change(function () {
+                GetSecurityPolicy();
+            });
+
+            function GetSecurityPolicy() {
+                var identityCode = $('#IdentityCode').val();
+
+                $.ajax({
+                    url: '/SecurityPolicySetup/GetSecurityPolicy',
+                    type: 'get',
+                    data: { identityCode: identityCode },
+                    success: function (data) {
+                        SetFormData(data.securityPolicy);
+                        if (data.blockEmailField === true) {
+                            $('#IsUniqueEmailRequired').attr('disabled', 'disabled')
+                        }
+                        else {
+                            $('#IsUniqueEmailRequired').removeAttr('disabled')
+                        }
+                    },
+                    failure: function (msg) {
+
+                    }
+                });
+            }
+        });
+
+    </script>
+}

@@ -1,0 +1,336 @@
+﻿@using Utility.Models
+@model UserRole
+@{
+    ViewBag.Title = "User Role";
+    var session = Session["Session"] as AppSession;
+    var permission = TempData["ScreenPermission"] as ScreenPermission;
+
+
+    var collapse = "collapse";
+    var disabled = "disabled = /disabled/";
+
+    if (session.UserAccessLevelType == UserAccessLevelTypes.Application || permission.CanAdd || permission.CanModify)
+    {
+        disabled = "";
+    }
+
+    if (session.UserAccessLevelType == UserAccessLevelTypes.Application)
+    {
+        collapse = "";
+    }
+}
+
+<script id="templateCon" type="text/html">
+    <table class="table table-bordered table-striped table-hover" id="ConTable">
+        <thead>
+        <th class="collapse">Company ID</th>
+        <th>Role ID</th>
+        <th>Role Name</th>
+        <th>Description</th>
+        <th>Self Service</th>
+        <th>Action</th>
+        <th>Action</th>
+
+        </thead>
+        <tbody>
+            {{#Model}}
+            <tr>
+                <td class="collapse"> {{CompanyID}}</td>
+                <td> {{RoleId}}</td>
+                <td> {{RoleName}}</td>
+                <td> {{RoleDescription}}</td>
+                <td> 
+                    {{#IsSelfService}}
+                    <i style="color:green;" class="fa fa-check-circle"></i>
+                    {{/IsSelfService}}
+                    {{^IsSelfService}}
+                    <i style="color:red;" class="fa fa-times-circle"></i>
+                    {{/IsSelfService}}
+                </td>
+                @if (session.UserAccessLevelType == UserAccessLevelTypes.Application || permission.CanModify)
+                {
+                    <td class="action-sm">
+                        <a class="btn btn-primary btn-xs" onclick="onEdit('{{CompanyID}}', '{{RoleId}}')"><i class="fa fa-edit"></i> Edit</a>
+                    </td>
+                }
+                else
+                {
+                    <td></td>
+                }
+                @if (session.UserAccessLevelType == UserAccessLevelTypes.Application || permission.CanDelete)
+                {
+                    <td class="action-sm">
+                        <a class="btn btn-danger btn-xs" onclick="onDelete('{{CompanyID}}', '{{RoleId}}')"><i class="fa fa-trash-o"></i> Delete</a>
+                    </td>
+                }
+                else
+                {
+                    <td></td>
+                }
+
+            </tr>
+
+            {{/Model}}
+        </tbody>
+    </table>
+</script>
+
+<script id="templateRoles" type="text/html">
+    <table class="table table-bordered table-striped table-hover table-role-permission" id="ScreenList">
+        <thead>
+        <th>
+            C&nbsp R &nbspU &nbspD
+            <br />
+            <input type="checkbox" class="all-permission all-create-permission" />
+            <input type="checkbox" class="all-permission all-read-permission" />
+            <input type="checkbox" class="all-permission all-update-permission" />
+            <input type="checkbox" class="all-permission all-delete-permission" />
+        </th>
+        <th style="vertical-align:middle;">Screen Code</th>
+        <th style="vertical-align:middle;">Screen Name</th>
+
+        </thead>
+        <tbody>
+            {{#Screens}}
+
+            <tr>
+                <td style="width: 100px;">
+
+                    {{#Create}}
+                    <input type="checkbox" class="permission create-permission" id="create_{{ScreenCode}}" checked />
+                    {{/Create}}
+                    {{^Create}}
+                    <input type="checkbox" class="permission create-permission" id="create_{{ScreenCode}}" />
+                    {{/Create}}
+
+
+                    {{#Read}}
+                    <input type="checkbox" class="permission read-permission" id="read_{{ScreenCode}}" checked />
+                    {{/Read}}
+                    {{^Read}}
+                    <input type="checkbox" class="permission read-permission" id="read_{{ScreenCode}}" />
+                    {{/Read}}
+
+                    {{#Update}}
+                    <input type="checkbox" class="permission update-permission" id="update_{{ScreenCode}}" checked />
+                    {{/Update}}
+                    {{^Update}}
+                    <input type="checkbox" class="permission update-permission" id="update_{{ScreenCode}}" />
+                    {{/Update}}
+
+                    {{#Delete}}
+                    <input type="checkbox" class="permission delete-permission" id="delete_{{ScreenCode}}" checked />
+                    {{/Delete}}
+                    {{^Delete}}
+                    <input type="checkbox" class="permission delete-permission" id="delete_{{ScreenCode}}" />
+                    {{/Delete}}
+
+                </td>
+                <td> {{ScreenCode}}</td>
+                <td> {{{{ScreenName}}}</td>
+            </tr>
+
+            {{/Screens}}
+        </tbody>
+    </table>
+</script>
+
+<div class="page-content">
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="portlet box portlet-blue">
+                <div class="portlet-header">
+                    <div class="caption">
+                        User Role Management
+                    </div>
+                    <div class="tools">
+                        <i class="fa fa-chevron-up"></i>
+                    </div>
+                </div>
+                <div class="portlet-body">
+                    @using (Html.BeginForm("CreateOrUpdateRole", "UserRole", FormMethod.Post, new { id = "CreateUserRoleForm" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.HiddenFor(m => m.RoleId)
+
+                        <div class="form-horizontal form-separated">
+                            <div class="form-body">
+
+                                <div class="row">
+
+                                    <div class="col-md-7">
+                                        @Html.Partial("_CompanyCode")
+
+                                        <div class="form-group collapse">
+                                            <div class="col-md-5 control-label">
+                                                Role ID
+                                            </div>
+                                            <div class="col-md-6">
+                                                @Html.TextBoxFor(m => Model.RoleId, new { @class = "form-control"})
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <div class="col-md-5 control-label">
+                                                Role Name
+                                            </div>
+                                            <div class="col-md-6">
+                                                @Html.TextBoxFor(m => Model.RoleName, new { @class = "form-control", @maxlength = 50 })
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <div class="col-md-5 control-label">
+                                                Description
+                                            </div>
+                                            <div class="col-md-6">
+                                                @Html.TextAreaFor(m => Model.RoleDescription, new { @class = "form-control ", @maxlength = 200 })
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group">
+
+                                            <label class="col-md-5 control-label">
+                                            </label>
+
+                                            <div class="col-md-7">
+                                                <div class="checkbox" style="margin-left:20px">
+                                                    <label>
+                                                        @Html.CheckBoxFor(model => model.IsSelfService, new { @class = "form-element", @id = "IsSelfService" })
+                                                        Self Service
+                                                        @Html.ValidationMessageFor(model => model.IsSelfService)
+                                                    </label>
+                                                </div>
+
+
+                                            </div>
+                                        </div>
+
+
+                                        @if (session.UserAccessLevelType == UserAccessLevelTypes.Application || permission.CanAdd || permission.CanModify)
+                                        {
+
+                                            <div class="form-group">
+                                                <div class="col-md-offset-5 col-md-9">
+                                                    <button type="submit" value="CreateOrUpdateRole" class="btn btn-primary"><i class="fa fa-save"></i>&nbsp;Save</button>
+                                                    <button id="BtnReset" class="btn btn-green"><i class="fa fa-refresh"></i>&nbsp;Clear</button>
+                                                </div>
+                                            </div>
+                                        }
+
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    }
+
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="portlet box portlet-blue">
+                <div class="portlet-header">
+                    <div class="caption">
+                        User Role List
+                    </div>
+                    <div class="tools">
+                        <i class="fa fa-chevron-up"></i>
+                    </div>
+                </div>
+                <div class="portlet-body">
+                    <div class="table-responsive" id="div-list">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts
+{
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+            LoadData();
+
+            //$('#ShowModal').click(function () {
+            //    $('#RoleWiseScreenPermissionModal').modal('show');
+            //    LoadRoles();
+            //    LoadSubModules();
+            //    LoadScreens();                
+            //});
+
+        });
+
+        function onEdit(companyId, userRoleId) {
+            var data = {
+                companyId: companyId,
+                userRoleId: userRoleId
+            };
+            AjaxRequest('/UserRole/Get', 'get', data, false, false, function (res) {
+                reset();
+                $('#RoleId').val(res.RoleId);
+                $('#RoleName').val(res.RoleName);
+                $('#RoleDescription').val(res.RoleDescription);
+                document.getElementById('IsSelfService').checked = res.IsSelfService;
+            });
+        };
+
+        function onDelete(companyId, userRoleId) {
+
+            bootbox.confirm("Do you want to delete this record ?", function (result) {
+                if (result) {
+                    var data = {
+                        companyId: companyId,
+                        userRoleId: userRoleId
+                    };
+                    AjaxRequest('/UserRole/Delete', 'post', data, false, false, function (res) {
+                        window.ShowNotification(res.MessageType, res.CurrentMessage);
+                        if (res.MessageType == 1) {
+                            LoadData();
+                        }
+                    });
+                }
+            });
+        };
+
+        function reset() {
+            $('input[type=text]').val('');
+            $('input[type=hidden]').val('');
+            document.getElementById('IsSelfService').checked = false;
+        };
+
+        function LoadData() {
+            var companyId = $('#CompanyID').val();
+            var data = {
+                companyId: companyId
+            }
+            AjaxRequest('/UserRole/GetAll', 'get', data, false, false, function (res) {
+                if (res == null) {
+                    res = [];
+                }
+                var templateWithData = Mustache.to_html($("#templateCon").html(), { Model: res });
+                $("#div-list").empty().html(templateWithData);
+                var columnsToBeExported = [1, 2];
+                MakePaginationWithExport('ConTable', columnsToBeExported, "User Role List", "", "portrait", "RoleList");
+            });
+        }
+
+        var msg = @Html.Raw(Json.Encode(ViewBag.Message))
+        ShowNotification(msg.MessageType, msg.CurrentMessage);
+
+    </script>
+}
+
+
+
+

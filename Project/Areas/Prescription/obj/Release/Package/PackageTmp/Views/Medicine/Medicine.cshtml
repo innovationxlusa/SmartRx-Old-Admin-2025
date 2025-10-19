@@ -1,0 +1,278 @@
+﻿@using Project.Core.Models.Security
+@using Utility.Models
+@{
+    var session = Session["Session"] as AppSession;
+    var permission = TempData["ScreenPermission"] as ScreenPermission;
+}
+<link type="text/css" rel="stylesheet" href="http://fonts.googleapis.com/css?family=Open+Sans:400italic,400,300,700">
+<link type="text/css" rel="stylesheet" href="http://fonts.googleapis.com/css?family=Oswald:400,700,300">
+<link type="text/css" rel="stylesheet" href="vendors/dropzone/css/dropzone.css">
+
+<script id="templateCon" type="text/html">
+    <table class="table table-bordered table-striped table-hover" id="ConTable">
+        <thead>
+        <th class="collapse">CompanyID</th>
+        <th class="collapse">Product ID</th>
+        <th>Medicine Name</th>
+        <th>Manufacturer</th>
+        <th>Unit Price</th>
+        <th>Action</th>
+        <th>Action</th>
+
+        </thead>
+        <tbody>
+            {{#Model}}
+            <tr>
+                <td class="collapse"> {{CompanyID}}</td>
+                <td class="collapse"> {{ProductID}}</td>
+                <td> {{ProductName}}</td>
+                <td> {{ManufacturerName}}</td>
+                <td> {{Price}}</td>
+                @if (session.UserAccessLevelType == UserAccessLevelTypes.Application || permission.CanModify)
+                {
+                    <td class="action-sm">
+                        <a class="btn btn-primary btn-xs" onclick="Medicine.OnEdit('{{CompanyID}}', '{{ProductID}}')"><i class="fa fa-edit"></i> Edit</a>
+                    </td>
+                }
+                else
+                {
+                    <td></td>
+                }
+                @if (session.UserAccessLevelType == UserAccessLevelTypes.Application || permission.CanDelete)
+                {
+                    <td class="action-sm">
+                        <a class="btn btn-danger btn-xs" onclick="Medicine.OnDelete('{{CompanyID}}', '{{ProductID}}')"><i class="fa fa-trash-o"></i> Delete</a>
+                    </td>
+                }
+                else
+                {
+                    <td></td>
+                }
+
+            </tr>
+
+            {{/Model}}
+        </tbody>
+    </table>
+</script>
+
+
+<div class="page-content">
+    <div class="row" id="divOperation">
+        <div class="col-md-4">
+            <select id="CategoryID_MS_Filter" name="CategoryID_MS_Filter" class="form-control form-element"></select>
+        </div>
+        <div class="col-md-8">
+            <div class="form-group" style="text-align:right">
+                <button id="BtnAddNew" class="btn btn-primary ladda-button" data-style="expand-left" type="button"> <i class="fa fa-plus"></i>&nbsp;Add New</button>
+                <button id="BtnUploadData" class="btn btn-violet" type="button"><i class="fa fa-upload"></i>&nbsp;Upload Data</button>
+                <button id="BtnDownloadData" class="btn btn-green" type="button"><i class="fa fa-download"></i>&nbsp;Download Data</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="row collapse" id="divFileUpload">
+        <div class="col-md-12">
+            <div class="portlet-body">
+                <div class="form-horizontal">
+                    <div class="form-group">
+                        <input type="file" name="AttachedFile" id="AttachedFile" accept=".xl*" />
+                    </div>
+                    <div class="form-group">
+                        <button id="BtnUpload" class="btn btn-primary ladda-button" data-style="expand-left" type="button"> <i class="fa fa-save"></i>&nbsp;Upload</button>
+                        <button id="BtnClose" class="btn btn-green ladda-button" data-style="expand-left" type="button"> <i class="fa fa-times"></i>&nbsp;Close</button>
+                    </div>
+                </div>
+            </div>
+            </div>
+    </div>
+
+        <div class="row collapse" id="divMedicineSetup">
+            <div class="col-lg-12">
+                <div class="portlet box portlet-blue">
+                    <div class="portlet-header">
+                        <div class="caption">Medicine Setup </div>
+                        <div class="tools">
+                            <i class="fa fa-chevron-up"></i>
+                        </div>
+                    </div>
+                    <div class="portlet-body">
+                        <div class="form-horizontal">
+                            <form name="frmDiagonosticSetup" id="frmDiagonosticSetup" action="javascript:;">
+                                @Html.Partial("_CompanyCode")
+
+                                <div class="form-group collapse">
+                                    <label class="col-md-2 control-label" for="DirectorID">
+                                        ProductID
+                                        <span class="require">*</span>
+                                    </label>
+                                    <div class="col-md-4">
+                                        <div class="row">
+                                            <div class="col-md-6 validation">
+                                                <input type="text" name="ProductID" id="ProductID" class="form-control form-element" onkeypress="return integer(event,this)" />
+                                            </div>
+                                            <div class="col-md-4">
+                                                <button class="btn btn-blue" type="button" id="BtnGetNewId"> <i class="fa fa-edit"></i> Get New ID</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <div class="form-group">
+                                    <label class="col-md-2 control-label">
+                                        Brand Name
+                                        <span class="require">*</span>
+                                    </label>
+                                    <div class="col-md-4 validation">
+                                        <input type="text" id="ProductName" name="ProductName" class="form-control form-element" />
+                                    </div>
+                                    <label class="col-md-2 control-label">
+                                        Strength
+                                    </label>
+                                    <div class="col-md-4 validation">
+                                        <input type="text" id="Strength" name="Strength" class="form-control form-element" />
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="col-md-2 control-label">
+                                        Category
+                                    </label>
+                                    <div class="col-md-4 validation">
+                                        <select class="form-element" id="CategoryID" name="CategoryID" style="width:100%"></select>
+                                    </div>
+                                    <label class="col-md-2 control-label">
+                                        Generic
+                                    </label>
+                                    <div class="col-md-4 validation">
+                                        <select class="form-element" id="GenericID" name="GenericID" style="width:100%"></select>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="col-md-2 control-label">
+                                        Manufacturer
+                                    </label>
+                                    <div class="col-md-4 validation">
+                                        <select class="form-element" id="ManufacturerID" name="ManufacturerID" style="width:100%"></select>
+                                    </div>
+                                    <label class="col-md-2 control-label">
+                                        Price
+                                    </label>
+                                    <div class="col-md-4 validation">
+                                        <input type="text" id="Price" name="Price" class="form-control form-element" onkeypress="return integer(event, this)" />
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="col-md-2 control-label">
+                                        Unit
+                                    </label>
+                                    <div class="col-md-4 validation">
+                                        <input type="text" id="Unit" name="Unit" class="form-control form-element" maxlength="50" />
+                                    </div>
+                                    <label class="col-md-2 control-label">
+                                        Unit Quantity
+                                    </label>
+                                    <div class="col-md-4 validation">
+                                        <input type="text" id="UnitQuantity" name="UnitQuantity" class="form-control form-element" maxlength="50" />
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="col-md-2 control-label">
+                                        Pack Type
+                                    </label>
+                                    <div class="col-md-4 validation">
+                                        <input type="text" id="PackType" name="PackType" class="form-control form-element" maxlength="50" />
+                                    </div>
+                                    <label class="col-md-2 control-label">
+                                        Pack Size
+                                    </label>
+                                    <div class="col-md-4 validation">
+                                        <input type="text" id="PackSize" name="PackSize" class="form-control form-element" maxlength="50" />
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="col-md-2 control-label">
+                                        DAR No
+                                    </label>
+                                    <div class="col-md-4 validation">
+                                        <input type="text" id="DARNo" name="DARNo" class="form-control form-element" maxlength="500" />
+                                    </div>
+                                    <label class="col-md-2 control-label">
+                                        Remarks
+                                    </label>
+                                    <div class="col-md-4 validation">
+                                        <input type="text" id="Remarks" name="Remarks" class="form-control form-element" maxlength="500" />
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <div class="col-md-2 control-label">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <input type="checkbox" id="IsActive" name="IsActive" class="form-element form-element" /> Is Active ?
+                                    </div>
+                                </div>
+
+                                @if (session.UserAccessLevelType == UserAccessLevelTypes.Application || permission.CanAdd || permission.CanModify)
+                                {
+                                    <div class="form-group">
+                                        <div class="col-md-offset-2 col-md-9">
+                                            <button id="BtnSave" class="btn btn-primary ladda-button" data-style="expand-left" type="button"> <i class="fa fa-save"></i>&nbsp;Save</button>
+                                            <button id="BtnReset" class="btn btn-green" type="button"><i class="fa fa-refresh"></i>&nbsp;Clear</button>
+                                        </div>
+                                    </div>
+                                }
+                            </form>
+
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+        <div class="row">
+            <div class="col-md-12">
+                <div class="portlet box portlet-blue">
+                    <div class="portlet-header">
+                        <div class="caption">
+                            Medicine List
+                        </div>
+                        <div class="tools">
+                            <i class="fa fa-chevron-up"></i>
+                        </div>
+                    </div>
+                    <div class="portlet-body">
+                        <div class="table-responsive" id="div-list">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+@*@section scripts{
+        <script type="text/javascript" src="~/Areas/Prescription/Scripts/Medicine.js"></script>
+        <script>
+            $(document).ready(function () {
+                Medicine.init();
+            });
+        </script>
+
+    }*@
+
+
+
+
+
+
+
+

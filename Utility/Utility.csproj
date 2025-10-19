@@ -1,0 +1,110 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{4AA5473C-0040-444C-87C2-A88CB7D5DFFD}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Utility</RootNamespace>
+    <AssemblyName>Utility</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>
+    </SccProjectName>
+    <SccLocalPath>
+    </SccLocalPath>
+    <SccAuxPath>
+    </SccAuxPath>
+    <SccProvider>
+    </SccProvider>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="CrystalDecisions.CrystalReports.Design, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="CrystalDecisions.CrystalReports.Engine, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="CrystalDecisions.Shared, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="CrystalDecisions.Web, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="Microsoft.Office.Interop.Excel, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Mvc, Version=4.0.0.1, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.0.0\lib\net45\System.Web.Mvc.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="BLL\BllCommon.cs" />
+    <Compile Include="BLL\Interfaces\IDateTimeUtilityManager.cs" />
+    <Compile Include="BLL\Manager\DateTimeUtilityManager.cs" />
+    <Compile Include="Data\DataCommon.cs" />
+    <Compile Include="Data\DBContext.cs" />
+    <Compile Include="Data\Interfaces\IAuditEntryRepository.cs" />
+    <Compile Include="Data\Interfaces\IDateTimeRepository.cs" />
+    <Compile Include="Data\Parameter.cs" />
+    <Compile Include="Data\Repositories\AuditEntryRepository.cs" />
+    <Compile Include="Data\Repositories\DateTimeRepository.cs" />
+    <Compile Include="Models\AccessRight.cs" />
+    <Compile Include="Models\ActionFilters\CheckSession.cs" />
+    <Compile Include="Models\ActionFilters\ClearCache.cs" />
+    <Compile Include="Models\AppConstant.cs" />
+    <Compile Include="Models\AppDbConnection.cs" />
+    <Compile Include="Models\AppSession.cs" />
+    <Compile Include="Models\AuditStatus.cs" />
+    <Compile Include="Models\CrystalReportHelper.cs" />
+    <Compile Include="Models\CurrentSession.cs" />
+    <Compile Include="Models\DatabaseConfiguration.cs" />
+    <Compile Include="Models\DataDecryption.cs" />
+    <Compile Include="Models\DataHashUtilities.cs" />
+    <Compile Include="Models\DateConverter.cs" />
+    <Compile Include="Models\DtConverter.cs" />
+    <Compile Include="Models\EmailSender.cs" />
+    <Compile Include="Models\EnumExtensions.cs" />
+    <Compile Include="Models\ExcelExportHelper.cs" />
+    <Compile Include="Models\FillClass.cs" />
+    <Compile Include="Models\JavascriptExtension.cs" />
+    <Compile Include="Models\Match.cs" />
+    <Compile Include="Models\Message.cs" />
+    <Compile Include="Models\NullOrEmpty.cs" />
+    <Compile Include="Models\ReportHelper.cs" />
+    <Compile Include="Models\UserAccessLevelTypes.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

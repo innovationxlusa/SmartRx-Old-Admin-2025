@@ -1,0 +1,1100 @@
+﻿@using Project.Core.Models.Security
+@using Utility.Models
+
+@model Project.Core.Models.EmployeeInfo.PersonalInfo.EmployeeProfile
+@{
+    var session = Session["Session"] as AppSession;
+    var EID = session.EmployeeId;
+    var permission = TempData["ScreenPermission"] as ScreenPermission;
+
+    var collapse = "collapse";
+
+    if (session.UserAccessLevelType == UserAccessLevelTypes.Application)
+    {
+        collapse = "";
+    }
+}
+
+<script id="templateConNominee" type="text/html">
+    <table class="table table-bordered table-striped table-hover" id="ConTableNominee">
+        <thead>
+        <th class="collapse">CompanyID</th>
+        <th class="collapse">Nominee ID</th>
+        <th>SL.</th>
+        <th>Nominee Type</th>
+        <th>Nominee Name</th>
+        <th>Nominee Share</th>
+
+        </thead>
+        <tbody>
+            {{#Model}}
+            <tr>
+                <td class="collapse"> {{CompanyID}}</td>
+                <td class="collapse"> {{NomineeID}}</td>
+                <td> {{GridSL}} </td>
+                <td> {{NomineeTypeSetup.NomineeTypeName}}</td>
+                <td> {{NomineeName}}</td>
+                <td> {{NomineeShare}}</td>
+            </tr>
+
+            {{/Model}}
+        </tbody>
+    </table>
+</script>
+
+<script id="templateConTraining" type="text/html">
+    <table class="table table-bordered table-striped table-hover" id="ConTableTraining">
+        <thead>
+        <th class="collapse">CompanyID</th>
+        <th class="collapse">SLNo</th>
+        <th>SL.</th>
+        <th>Training</th>
+        <th>From Date</th>
+        <th>To Date</th>
+        <th>Duration</th>
+        <th>Remarks</th>
+
+        </thead>
+        <tbody>
+            {{#ModelTraining}}
+            <tr>
+                <td class="collapse"> {{CompanyID}}</td>
+                <td class="collapse"> {{SLNo}}</td>
+                <td> {{GridSL}} </td>
+                <td> {{TrainingName}}</td>
+                <td> {{FromDate}}</td>
+                <td> {{ToDate}}</td>
+                <td> {{Duration}}</td>
+                <td> {{Remarks}}</td>
+            </tr>
+
+            {{/ModelTraining}}
+        </tbody>
+    </table>
+</script>
+
+<script id="templateConPromotion" type="text/html">
+    <table class="table table-bordered table-striped table-hover" id="ConTablePromotion">
+        <thead>
+        <th class="collapse">Company ID</th>
+        <th class="collapse">Promotion ID</th>
+        @*<th>Is Branch Changed</th>
+            <th>Is Division Changed</th>
+            <th>Is Department Changed</th>
+            <th>Is Unit Changed</th>*@
+        <th>Job Status</th>
+        <th>Job Base</th>
+        <th>Job Level</th>
+        <th>Job Grade</th>
+        <th>Designation</th>
+        <th>Functional Designation</th>
+        <th>Effective Date</th>
+
+        </thead>
+        <tbody>
+            {{#Model}}
+            <tr>
+                <td class="collapse"> {{CompanyID}}</td>
+                <td class="collapse"> {{PromotionID}}</td>
+                <td> {{JobStatusID}} : {{JobStatus.JobStatusDescription}}</td>
+                <td> {{JobBaseID}} : {{JobBase.JobBaseName}}</td>
+                <td> {{JobLevel.JobLevelName}}</td>
+                <td> {{JobGrade.JobGradeName}}</td>
+                <td> {{Designation.DesignationName}}</td>
+                <td> {{FunctionalDesignation.FunctionalDesignationName}}</td>
+                <td> {{EffectiveDate}}</td>
+
+            </tr>
+
+            {{/Model}}
+        </tbody>
+    </table>
+</script>
+
+<script id="templateConTransfer" type="text/html">
+    <table class="table table-bordered table-striped table-hover" id="ConTable">
+        <thead>
+        <th class="collapse">Company ID</th>
+        <th class="collapse">Transfer ID</th>
+        @*<th>Is Branch Changed</th>
+            <th>Is Division Changed</th>
+            <th>Is Department Changed</th>
+            <th>Is Unit Changed</th>*@
+        <th>Branch</th>
+        <th>Sub Branch</th>
+        <th>Division</th>
+        <th>Department</th>
+        <th>Unit</th>
+        <th>Section</th>
+        <th>Order Date</th>
+        <th>Release Date</th>
+        <th>Joining Date</th>
+        <th>Effective Date</th>
+
+        </thead>
+        <tbody>
+            {{#Model}}
+            <tr>
+                <td class="collapse"> {{CompanyID}}</td>
+                <td class="collapse"> {{TransferID}}</td>
+                <td> {{Area.AreaName}}</td>
+                <td> {{SubBranch.SubBranchName}}</td>
+                <td> {{Division.DivisionName}}</td>
+                <td> {{Project.DepartmentName}}</td>
+                <td> {{Unit.UnitName}}</td>
+                <td> {{Section.SectionName}}</td>
+                <td> {{OrderDate}}</td>
+                <td> {{ReleaseDate}}</td>
+                <td> {{JoiningDate}}</td>
+                <td> {{TransferEDate}}</td>
+
+            </tr>
+
+            {{/Model}}
+        </tbody>
+    </table>
+</script>
+
+<script id="templateEmployeeEducation" type="text/html">
+    <table class="table table-bordered table-striped table-hover" id="EmployeeEducationDataTable">
+        <thead>
+        <th class="collapse">CompanyID</th>
+        <th class="collapse">EmployeeID</th>
+        <th>SL.</th>
+        <th>Education Level</th>
+        <th>Education</th>
+        <th>Passed Year</th>
+        <th>Institute</th>
+
+
+        </thead>
+        <tbody>
+            {{#EmployeeEducation}}
+
+            <tr>
+                <td class="collapse"> {{CompanyID}}</td>
+                <td class="collapse"> {{EmployeeID}}</td>
+                <td> {{SLNo}}</td>
+                <td> {{Level.LevelName}}</td>
+                <td> {{Exam.ExamName}}</td>
+                <td> {{PassedYear}}</td>
+                <td> {{EducationInstitute.InstituteName}}</td>
+
+            </tr>
+
+            {{/EmployeeEducation}}
+        </tbody>
+    </table>
+</script>
+
+<script id="templateEmployeeEmergencyContact" type="text/html">
+    <table class="table table-bordered table-striped table-hover" id="EmployeeEmergencyContactDataTable">
+        <thead>
+        <th class="collapse">CompanyID</th>
+        <th class="collapse">EmployeeID</th>
+        <th>SL</th>
+        <th>Name</th>
+        <th>Address</th>
+        <th>Relationship</th>
+        <th>Contact No</th>
+        <th>Phone No</th>
+        <th>Email</th>
+        </thead>
+        <tbody>
+            {{#EmployeeEmergencyContact}}
+
+            <tr>
+                <td class="collapse"> {{CompanyID}}</td>
+                <td class="collapse"> {{EmployeeID}}</td>
+                <td> {{SLNo}}</td>
+                <td> {{Name}}</td>
+                <td> {{Address}}</td>
+                <td> {{Relationship.RelationShipName}}</td>
+                <td> {{ContactNo}}</td>
+                <td> {{PhoneNo}}</td>
+                <td> {{Email}}</td>
+            </tr>
+
+            {{/EmployeeEmergencyContact}}
+        </tbody>
+    </table>
+</script>
+
+<script id="templateConNomineeModal" type="text/html">
+    <table class="table table-bordered table-striped table-hover" id="ConTableNomineeModal">
+        <thead>
+        <th class="collapse">CompanyID</th>
+        <th class="collapse">Nominee ID</th>
+        <th>SL.</th>
+        <th>Nominee Type</th>
+        <th>Nominee Name</th>
+        <th>Nominee Share</th>
+        <th>Action</th>
+        <th>Action</th>
+
+        </thead>
+        <tbody>
+            {{#Model}}
+            <tr>
+                <td class="collapse"> {{CompanyID}}</td>
+                <td class="collapse"> {{NomineeID}}</td>
+                <td> {{GridSL}} </td>
+                <td> {{NomineeTypeSetup.NomineeTypeName}}</td>
+                <td> {{NomineeName}}</td>
+                <td> {{NomineeShare}}</td>
+                <td class="action-sm">
+                    <a class="btn btn-primary btn-xs" onclick="UserProfile.OnEditForNominee('{{CompanyID}}', '{{NomineeID}}')"><i class="fa fa-edit"></i> Edit</a>
+                </td>
+                <td class="action-sm">
+                    <a class="btn btn-danger btn-xs" onclick="UserProfile.OnDeleteForNominee('{{CompanyID}}', '{{NomineeID}}')"><i class="fa fa-trash-o"></i> Delete</a>
+                </td>
+
+            </tr>
+
+            {{/Model}}
+        </tbody>
+    </table>
+</script>
+
+<script id="templateEmployeeEmergencyContactModal" type="text/html">
+    <table class="table table-bordered table-striped table-hover" id="EmployeeEmergencyContactDataTableModal">
+        <thead>
+        <th class="collapse">CompanyID</th>
+        <th class="collapse">EmployeeID</th>
+        <th>SL</th>
+        <th>Name</th>
+        <th>Address</th>
+        <th>Relationship</th>
+        <th>Contact No</th>
+        <th>Phone No</th>
+        <th>Email</th>
+        <th>Action</th>
+        <th>Action</th>
+        </thead>
+        <tbody>
+            {{#Model}}
+
+            <tr>
+                <td class="collapse"> {{CompanyID}}</td>
+                <td class="collapse"> {{EmployeeID}}</td>
+                <td> {{SLNo}}</td>
+                <td> {{Name}}</td>
+                <td> {{Address}}</td>
+                <td> {{Relationship.RelationShipName}}</td>
+                <td> {{ContactNo}}</td>
+                <td> {{PhoneNo}}</td>
+                <td> {{Email}}</td>
+                <td class="action-sm">
+                    <a class="btn btn-primary btn-xs" onclick="UserProfile.OnEditForEmergencyContact('{{CompanyID}}', '{{EmployeeID}}', '{{SLNo}}')"><i class="fa fa-edit"></i> Edit</a>
+                </td>
+                <td class="action-sm">
+                    <a class="btn btn-danger btn-xs" onclick="UserProfile.OnDeleteForEmergencyContact('{{CompanyID}}', '{{EmployeeID}}', '{{SLNo}}')"><i class="fa fa-trash-o"></i> Delete</a>
+                </td>
+            </tr>
+
+            {{/Model}}
+        </tbody>
+    </table>
+</script>
+
+<script id="templateEmployeeCertificate" type="text/html">
+    <table class="table table-bordered table-striped table-hover" id="EmployeeCertificateDataTable">
+        <thead>
+        <th class="collapse">CompanyID</th>
+        <th class="collapse">EmployeeID</th>
+        <th>SL.</th>
+        <th>Category</th>
+        <th>Type</th>
+        <th>Certificate</th>
+        <th>Passing Year</th>
+        <th>Result</th>
+        <th>Institute</th>
+        <th>Remarks</th>
+        </thead>
+        <tbody>
+            {{#EmployeeCertificate}}
+
+            <tr>
+                <td class="collapse"> {{CompanyID}}</td>
+                <td class="collapse"> {{EmployeeID}}</td>
+                <td> {{SLNo}}</td>
+                <td> {{CertificateCategoryName}}</td>
+                <td> {{CertificateTypeName}}</td>
+                <td> {{CertificateName}}</td>
+                <td> {{PassingYear}}</td>
+                <td> {{Result}}</td>
+                <td> {{InstituteName}}</td>
+                <td> {{Remarks}}</td>
+            </tr>
+
+            {{/EmployeeCertificate}}
+        </tbody>
+    </table>
+</script>
+
+<script id="templateConJD" type="text/html">
+    <table class="table table-bordered table-striped table-hover" id="ConTableJD">
+        <thead>
+        <th class="collapse">CompanyID</th>
+        <th class="collapse">SlNo</th>
+        <th class="collapse">Employee ID</th>
+        <th>Place of Posting</th>
+        <th>Job Description</th>
+        <th>From Date</th>
+        <th>To Date</th>
+        <th>Remarks</th>
+        <th>Status</th>
+        <th class="collapse">Recommender ID</th>
+        <th>Recommender</th>
+
+        </thead>
+        <tbody>
+            {{#ModelJD}}
+            <tr>
+                <td class="collapse"> {{CompanyID}}</td>
+                <td class="collapse"> {{SlNo}}</td>
+                <td class="collapse"> {{EmployeeID}}</td>
+                <td> {{AreaName}}</td>
+                <td> {{JobDescriptionName}}</td>
+                <td> {{FromDate}}</td>
+                <td> {{ToDate}}</td>
+                <td> {{Remarks}}</td>
+                <td> {{ApplicationStatus}}</td>
+                <td class="collapse"> {{ApproverID}}</td>
+                <td> {{ApproverName}}</td>
+
+                {{/ModelJD}}
+        </tbody>
+    </table>
+</script>
+
+<div class="page-content">
+    <div class="row">
+        <div class="col-md-12">
+            @*<h2 id="EmployeeHeader">Profile: @Model.EmployeeName, ID: @Model.EmployeeID</h2>*@
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <div class="text-center mbl">
+                            <img id="EmployeeImage" class="img-responsive thumbnail" style="height:260px;width:235px" src="data:image;base64,@Convert.ToBase64String(@Model.EmployeePicture)" alt="" />
+                        </div>
+                        <button id="ChangePicture" class="btn btn-green btn-block"><span style="font-size:large">Change Picture</span> </button>
+                        <button id="ChangePictureRS" class="btn btn-orange btn-block collapse"><span style="font-size:large">Change Request Pending</span> </button>
+                    </div>
+
+                    <table class="table table-striped table-hover">
+                        <tbody>
+                            <tr>
+                                <td>Designation</td>
+                                <td id="Designation"></td>
+                            </tr>
+                            <tr>
+                                <td>Place of Posting</td>
+                                <td id="PlaceOfPosting"></td>
+                            </tr>
+                            <tr>
+                                <td>Joining Date (Present Place)</td>
+                                <td id="LastTransferDate"></td>
+                            </tr>
+                            <tr>
+                                <td>Latest Education</td>
+                                <td id="LatestEducation"></td>
+                            </tr>
+                            <tr>
+                                <td>PF Account No</td>
+                                <td id="PFAccountNo"></td>
+                            </tr>
+                            <tr>
+                                <td>Email</td>
+                                <td id="PersonalEmail"></td>
+                            </tr>
+                            <tr>
+                                <td>Joining Date In Bank</td>
+                                <td id="JoiningDate"></td>
+                            </tr>
+                            <tr>
+                                <td>Date of Confirmation</td>
+                                <td id="DateOfConfirmation"></td>
+                            </tr>
+                            <tr>
+                                <td>Last Promotion Date</td>
+                                <td id="LastPromotionDate"></td>
+                            </tr>
+                            <tr>
+                                <td>Date of Birth</td>
+                                <td id="DateOfBirth"></td>
+                            </tr>
+                            <tr>
+                                <td>Father's Name</td>
+                                <td id="FathersName"></td>
+                            </tr>
+                            <tr>
+                                <td>Mother's Name</td>
+                                <td id="MothersName"></td>
+                            </tr>
+                            <tr>
+                                <td>Marital Status</td>
+                                <td id="MaritalStatus"></td>
+                            </tr>
+                            <tr>
+                                <td>Spouse Name</td>
+                                <td id="SpouseName"></td>
+                            </tr>
+                            <tr>
+                                <td>Religion</td>
+                                <td id="Religion"></td>
+                            </tr>
+                            <tr>
+                                <td>Home District</td>
+                                <td id="HomeDistrict"></td>
+                            </tr>
+                            <tr>
+                                <td>NID</td>
+                                <td id="EmployeeNID"></td>
+                            </tr>
+                            <tr>
+                                <td>ETIN</td>
+                                <td id="TIN"></td>
+                            </tr>
+                            <tr>
+                                <td>Blood Group</td>
+                                <td id="BloodGroup"></td>
+                            </tr>
+                            <tr class="collapse">
+                                <td>Employment Type</td>
+                                <td id="EmploymentType"></td>
+                            </tr>
+                            <tr class="collapse">
+                                <td>Job Level</td>
+                                <td id="JobLevel"></td>
+                            </tr>
+                            <tr class="collapse">
+                                <td>Gender</td>
+                                <td id="EmployeeSex"></td>
+                            </tr>
+                            
+                            <tr class="collapse">
+                                <td>Service In Current Grade</td>
+                                <td id="ServiceInThisGrade"></td>
+                            </tr>
+                            <tr class="collapse">
+                                <td>Service In Current Posting</td>
+                                <td id="LengthInCurrentPosting"></td>
+                            </tr>
+                            <tr class="collapse">
+                                <td>Years In Bank</td>
+                                <td id="YearsInBank"></td>
+                            </tr>
+                            
+                            <tr class="collapse">
+                                <td>Age</td>
+                                <td id="Age"></td>
+                            </tr>
+                            <tr class="collapse">
+                                <td>Remaining Period of Service</td>
+                                <td id="RemainingPeriodOfService"></td>
+                            </tr>
+                            
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-md-9">
+                    <div id="generalTabContent" class="tab-content">
+                        <div id="tab-edit" class="tab-pane fade in active">
+                            <form action="#" class="form-horizontal">
+                                @Html.Partial("_CompanyCode")
+                                <div class="row">
+                                    <div class="col-md-8">
+                                        <h3 id="EmployeeHeader" style="color:green">Profile: @Model.EmployeeName, ID: @Model.EmployeeID</h3>
+                                    </div>
+                                    <div class="col-md-4 collapse" id="divEmployee">
+                                        <div class="form-group">
+                                            <div class="col-md-12 validation">
+                                                <div class="input-group">
+                                                    <input type="text" id="EmployeeID" name="EmployeeID" class="form-control form-element" value=@Model.EmployeeID />
+                                                    <span class="input-group-btn">
+                                                        <button class="btn btn-blue" type="button" id="EmployeeSearch"> <i class="fa fa-search"></i> </button>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button class="btn btn-green btn-block" id="btnNomineeLabel"><span style="font-size:large">Nominee Information</span><span style="font-size:medium;font-weight:700;float:right" onclick="UserProfile.UpdateNominee()"><i class="fa fa-bookmark">&nbsp;</i><u>Update</u></span> </button>
+                                <button class="btn btn-orange btn-block collapse" id="btnNomineeSubmittedLabel"><span style="font-size:large">Nominee Information (Change Request Pending)</span><span style="font-size:medium;font-weight:700;float:right" onclick="UserProfile.UpdateNominee()"><i class="fa fa-bookmark">&nbsp;</i><u>Update</u></span> </button>
+                                <br />
+                                <div class="col-md-12">
+                                    <div class="portlet box portlet-blue">
+
+                                        <div class="portlet-body">
+                                            <div class="table-responsive" id="div-list-nominee">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button class="btn btn-green btn-block" id="btnEmergencyContactLabel"><span style="font-size:large">Emergency Contact Information</span><span style="font-size:medium;font-weight:700;float:right" onclick="UserProfile.UpdateEmergencyContact()"><i class="fa fa-bookmark">&nbsp;</i><u>Update</u></span> </button>
+                                <button class="btn btn-orange btn-block collapse" id="btnEmergencyContactSubmittedLabel"><span style="font-size:large">Emergency Contact Information (Change Request Pending)</span> </button>
+                                <br />
+
+                                <div class="col-md-12">
+                                    <div class="portlet box portlet-blue">
+
+                                        <div class="portlet-body">
+                                            <div class="table-responsive" id="div-EmergencyContact-Information">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button class="btn btn-green btn-block"><span style="font-size:large">Employee Information</span> </button>
+                                <br />
+                                <div class="row">
+                                    <div id="form-group">
+                                        <div class="col-md-3 control-label">
+                                            Current Desk
+                                        </div>
+                                        <div class="col-md-7">
+                                            <select class="form-control" id="DeskID" name="DeskID" disabled></select>
+                                        </div>
+                                        <div class="col-md-2" id="divChangeDesk">
+                                            <button class="btn btn-green" type="button" id="BtnChangeDesk" style="width:100px">Change</button>
+                                        </div>
+                                        <div class="col-md-2 collapse" id="divUpdateDesk">
+                                            <button class="btn btn-blue" type="button" id="BtnUpdateDesk" style="width:100px">Submit</button>
+                                        </div>
+                                        <div class="col-md-2 collapse" id="divSubmittedDesk">
+                                            <button class="btn btn-orange" type="button" id="BtnSubmittedDesk" style="width:100px">Submitted</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <br />
+                                <div class="row">
+                                    <div id="form-group">
+                                        <div class="col-md-3 control-label">
+                                            Contact No
+                                        </div>
+                                        <div class="col-md-7">
+                                            <textarea class="form-control" id="MobileNo" name="MobileNo" readonly="readonly"></textarea>
+                                        </div>
+                                        <div class="col-md-2" id="divChangeMobileNo">
+                                            <button class="btn btn-green" type="button" id="BtnChangeMobileNo" style="width:100px">Change</button>
+                                        </div>
+                                        <div class="col-md-2 collapse" id="divUpdateMobileNo">
+                                            <button class="btn btn-blue" type="button" id="BtnUpdateMobileNo" style="width:100px">Submit</button>
+                                        </div>
+                                        <div class="col-md-2 collapse" id="divSubmittedMobileNo">
+                                            <button class="btn btn-orange" type="button" id="BtnSubmittedMobileNo" style="width:100px">Submitted</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <br />
+                                <div class="row">
+                                    <div id="form-group">
+                                        <div class="col-md-3 control-label">
+                                            Present Address
+                                        </div>
+                                        <div class="col-md-7">
+                                            <textarea class="form-control" id="PresentAddress" name="PresentAddress" readonly="readonly"></textarea>
+                                        </div>
+                                        <div class="col-md-2" id="divChangePresentAddress">
+                                            <button class="btn btn-green" type="button" id="BtnChangePresentAddress" style="width:100px">Change</button>
+                                        </div>
+                                        <div class="col-md-2 collapse" id="divUpdatePresentAddress">
+                                            <button class="btn btn-blue" type="button" id="BtnUpdatePresentAddress" style="width:100px">Submit</button>
+                                        </div>
+                                        <div class="col-md-2 collapse" id="divSubmittedPresentAddress">
+                                            <button class="btn btn-orange" type="button" id="BtnSubmittedPresentAddress" style="width:100px">Submitted</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <br />
+                                <div class="row">
+                                    <div id="form-group">
+                                        <div class="col-md-3 control-label">
+                                            Permanent Address
+                                        </div>
+                                        <div class="col-md-7">
+                                            <textarea class="form-control" id="PermanentAddress" name="PermanentAddress" readonly="readonly"></textarea>
+                                        </div>
+                                        <div class="col-md-2" id="divChangePermanentAddress">
+                                            <button class="btn btn-green" type="button" id="BtnChangePermanentAddress" style="width:100px">Change</button>
+                                        </div>
+                                        <div class="col-md-2 collapse" id="divUpdatePermanentAddress">
+                                            <button class="btn btn-blue" type="button" id="BtnUpdatePermanentAddress" style="width:100px">Submit</button>
+                                        </div>
+                                        <div class="col-md-2 collapse" id="divSubmittedPermanentAddress">
+                                            <button class="btn btn-orange" type="button" id="BtnSubmittedPermanentAddress" style="width:100px">Submitted</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <br />
+                                <button class="btn btn-green btn-block"><span style="font-size:large">Training Information</span> </button>
+                                <br />
+
+                                <div class="col-md-12">
+                                    <div class="portlet box portlet-blue">
+
+                                        <div class="portlet-body">
+                                            <div class="table-responsive" id="div-list-training">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div id="divDetailsDiv" class="collapse">
+
+                                    <button class="btn btn-green btn-block"><span style="font-size:large">Posting History</span> </button>
+                                    <br />
+
+                                    <div class="col-md-12">
+                                        <div class="portlet box portlet-blue">
+
+                                            <div class="portlet-body">
+                                                <div class="table-responsive" id="div-list-transfer">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <button class="btn btn-green btn-block"><span style="font-size:large">Job History</span> </button>
+                                    <br />
+
+                                    <div class="col-md-12">
+                                        <div class="portlet box portlet-blue">
+
+                                            <div class="portlet-body">
+                                                <div class="table-responsive" id="div-list-promotion">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <button class="btn btn-green btn-block"><span style="font-size:large">Job Description</span><span style="font-size:medium;font-weight:700;float:right"><u>Update</u></span> </button>
+                                    <br />
+
+                                    <div class="col-md-12">
+                                        <div class="portlet box portlet-blue">
+
+                                            <div class="portlet-body">
+                                                <div class="table-responsive" id="div-list-JD">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <button class="btn btn-green btn-block"><span style="font-size:large">Education Information</span> </button>
+                                    <br />
+
+                                    <div class="col-md-12">
+                                        <div class="portlet box portlet-blue">
+
+                                            <div class="portlet-body">
+                                                <div class="table-responsive" id="div-list-education">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button class="btn btn-green btn-block"><span style="font-size:large">Professional Certificate Information</span> </button>
+                                <br />
+
+                                <div class="col-md-12">
+                                    <div class="portlet box portlet-blue">
+
+                                        <div class="portlet-body">
+                                            <div class="table-responsive" id="div-Certificate-Information">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                        </div>
+
+                        
+                        <br />
+                        <button class="btn btn-green btn-block"><span style="font-size:large"></span> </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div id="PictureModal" role="dialog" class="modal fade">
+    <div class="row">
+
+        <div class="col-md-offset-2 col-lg-7">
+            <div class="portlet box portlet-blue">
+                <div class="portlet-header">
+                    <div class="caption">Picture Change Request</div>
+                    <button class="close" data-dismiss="modal" style="color:white">x</button>
+                </div>
+
+                <div class="portlet-body">
+                    <div class="form-horizontal">
+                        <form name="ApprovalDetails" id="ApprovalDetails" action="javascript:;">
+                            <div class="panel-body" style="border: 1px solid; border-color: lightgray; border-radius: 5px;">
+                                <div class="form-group">
+                                    <div class="col-md-offset-1 col-md-11">
+                                        <div id="imgPreview" class="thumbnail" style="height:160px; width:140px">
+                                            <img class="img-responsive" id="targetImg" height="160" width="140" />
+                                        </div>
+                                        <div class="btn btn-primary">
+                                            <input type="file" id="imageBrowes" accept="image/x-png,image/gif,image/jpeg" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="col-md-offset-1 col-md-11">
+                                        <button class="btn btn-orange" id="BtnChangePicture" type="button"><i class="fa fa-paper-plane"></i>&nbsp; Submit Change Request</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="NomineeModal" role="dialog" class="modal fade">
+    <div class="row">
+
+        <div class="col-md-offset-1 col-lg-10">
+            <div class="portlet box portlet-blue">
+                <div class="portlet-header">
+                    <div class="caption">Nominee Change Request</div>
+                    <button class="close" data-dismiss="modal" style="color:white">x</button>
+                </div>
+
+                <div class="portlet-body">
+                    <div class="form-horizontal collapse" id="divUpdateNominee">
+                        <form name="frmNomineeSetup" id="frmNomineeSetup" action="javascript:;">
+                            
+                            <div class="form-group">
+                                <label class="col-md-2 control-label" for="ItemID">
+                                    Nominee ID
+                                    <span class="require">*</span>
+                                </label>
+                                <div class="col-md-4">
+                                    <div class="row">
+                                        <div class="col-md-6 validation">
+                                            <input type="text" name="NomineeID_NS" id="NomineeID_NS" class="form-control form-element" onkeypress="return integer(event,this)" />
+                                        </div>
+                                        <div class="col-md-4">
+                                            <button class="btn btn-blue" type="button" id="BtnGetNewNomineeId"> <i class="fa fa-edit"></i> Get New ID</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-2 control-label">
+                                    Nominee Type
+                                    <span class="require">*</span>
+                                </div>
+                                <div class="col-md-4 validation">
+                                    <select class="form-control form-element" id="NomineeTypeID_NS" name="NomineeTypeID_NS"></select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="col-md-2 control-label">
+                                    Nominee Name
+                                </label>
+                                <div class="col-md-4">
+                                    <input type="text" id="NomineeName_NS" name="NomineeName_NS" class="form-control form-element" maxlength="60" />
+                                </div>
+                                <label class="col-md-2 control-label">
+                                    Nominee Share
+                                </label>
+                                <div class="col-md-4">
+                                    <input type="text" id="NomineeShare_NS" name="NomineeShare_NS" class="form-control form-element" />
+                                </div>
+                            </div>
+
+
+                            <div class="form-group">
+                                <label class="col-md-2 control-label">
+                                    Address
+                                </label>
+                                <div class="col-md-4">
+                                    <textarea class="form-control form-element" id="Address_NS"></textarea>
+                                </div>
+                                <label class="col-md-2 control-label">
+                                    Phone No
+                                </label>
+                                <div class="col-md-4">
+                                    <input type="text" id="PhoneNo_NS" name="PhoneNo_NS" class="form-control form-element" />
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="col-md-2 control-label">
+                                    Email ID
+                                </label>
+                                <div class="col-md-4">
+                                    <input type="text" id="EmailID_NS" name="EmailID_NS" class="form-control form-element" />
+                                </div>
+                                <div class="col-md-2 control-label">
+                                    Relationship
+                                    <span class="require">*</span>
+                                </div>
+                                <div class="col-md-4 validation">
+                                    <select class="form-control form-element" id="Relationship_NS" name="Relationship_NS"></select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="col-md-2 control-label">
+                                    NID/ Birth Certificate No
+                                </label>
+                                <div class="col-md-4">
+                                    <input type="text" id="NID_NS" name="NID_NS" class="form-control form-element" />
+                                </div>
+                                <label class="col-md-2 control-label">
+                                    Nominee Profession
+                                </label>
+                                <div class="col-md-4">
+                                    <input type="text" id="NomineeProfession_NS" name="NomineeProfession_NS" class="form-control form-element" />
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <div class="col-md-2 control-label">
+                                    Date of Birth
+                                    <span class="require">*</span>
+                                </div>
+                                <div class="col-md-4 validation">
+                                    <div class="input-group">
+                                        <input type="text" class="form-control form-element datepicker-allow-futuredate" id="DateOfBirth_NS" name="DateOfBirth_NS" />
+                                        <div class="input-group-addon">
+                                            <i class="fa fa-calendar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="divGuardian" class="collapse">
+
+                                <div class="form-group">
+                                    <label class="col-md-2 control-label">
+                                        Guardian Name
+                                    </label>
+                                    <div class="col-md-4">
+                                        <input type="text" id="GuardianName_NS" name="GuardianName_NS" class="form-control form-element" />
+                                    </div>
+                                    <label class="col-md-2 control-label">
+                                        Guardian's NID
+                                    </label>
+                                    <div class="col-md-4">
+                                        <input type="text" id="GuardianNID_NS" name="GuardianNID_NS" class="form-control form-element" />
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="col-md-2 control-label">
+                                        Guardian's Address
+                                    </label>
+                                    <div class="col-md-4">
+                                        <textarea id="GuardiansAddress_NS" name="GuardiansAddress_NS" class="form-control form-element"></textarea>
+                                    </div>
+                                    <label class="col-md-2 control-label">
+                                        Guardian's Contact No
+                                    </label>
+                                    <div class="col-md-4">
+                                        <input type="text" id="GuardiansContactNo_NS" name="GuardiansContactNo_NS" class="form-control form-element" />
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="form-group">
+                                <div class="col-md-offset-2 col-md-9">
+                                    <button id="BtnSave_NS" class="btn btn-primary ladda-button" data-style="expand-left" type="button"> <i class="fa fa-save"></i>&nbsp;Update List</button>
+                                    <button id="BtnReset_NS" class="btn btn-green" type="button"><i class="fa fa-refresh"></i>&nbsp;Clear</button>
+                                </div>
+                            </div>
+                        </form>
+
+                    </div>
+                    <br />
+                    <div class="row">
+                        <div class="col-md-9">
+                            <div class="portlet box portlet-blue">
+                                <div class="portlet-header">
+                                    <div class="caption">
+                                        Nominee List
+                                    </div>
+                                    <div class="tools">
+                                        <i class="fa fa-chevron-up"></i>
+                                    </div>
+                                </div>
+                                <div class="portlet-body">
+                                    <div class="table-responsive" id="div-list-nominee-modal">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                                <div class="form-group">
+                                    <button id="BtnSubmit_NS" class="btn btn-warning ladda-button" data-style="expand-left" type="button" style="width:220px"> <i class="fa fa-paper-plane-o"></i>&nbsp;Submit Nominee Information</button>
+                                    
+                                </div>
+                            <div class="form-group">
+                                <button id="BtnAddNewNominee" class="btn btn-blue ladda-button" data-style="expand-left" type="button" style="width:220px"> <i class="fa fa-plus"></i>&nbsp;Add New Nominee</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+                </div>
+
+                
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="EmergencyContactModal" role="dialog" class="modal fade">
+    <div class="row">
+
+        <div class="col-md-offset-1 col-lg-10">
+            <div class="portlet box portlet-blue">
+                <div class="portlet-header">
+                    <div class="caption">Emergency Contact Change Request</div>
+                    <button class="close" data-dismiss="modal" style="color:white">x</button>
+                </div>
+
+                <div class="portlet-body">
+                    <div class="form-horizontal collapse" id="divUpdateEmergencyContact">
+                        <form name="EmployeeEmergencyContact" id="EmployeeEmergencyContact" action="javascript:;">
+
+                            <div class="form-group collapse">
+                                <label class="col-md-3 control-label" for="SLNo_EECI">
+                                    SLNo
+                                </label>
+                                <div class="col-md-6">
+                                    <input type="text" class="form-control" id="SLNo_EECI" name="SLNo_EECI" />
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="col-md-2 control-label" for="Name_EECI">
+                                    Contact Person Name
+                                    <span class="require">*</span>
+                                </label>
+                                <div class="col-md-4 validation">
+                                    <input type="text" class="form-control" id="Name_EECI" name="Name_EECI" maxlength="60" />
+                                </div>
+                                <label class="col-md-2 control-label" for="Relationship_EECI">
+                                    Relationship
+                                </label>
+                                <div class="col-md-4">
+                                    <select class="form-control" id="Relationship_EECI" name="Relationship_EECI"></select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="col-md-2 control-label" for="ContactNo_EECI">
+                                    Mobile No
+                                    <span class="require">*</span>
+                                </label>
+                                <div class="col-md-4 validation">
+                                    <input type="text" class="form-control" id="ContactNo_EECI" name="ContactNo_EECI" />
+                                </div>
+
+                                <label class="col-md-2 control-label" for="PhoneNo_EECI">
+                                    Phone No
+                                </label>
+                                <div class="col-md-4">
+                                    <input type="text" class="form-control" id="PhoneNo_EECI" name="PhoneNo_EECI" />
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="col-md-2 control-label" for="Email_EECI">
+                                    Email Address
+                                </label>
+                                <div class="col-md-4">
+                                    <input type="text" class="form-control" id="Email_EECI" name="Email_EECI" />
+                                </div>
+                                <label class="col-md-2 control-label" for="Gender_EECI">
+                                    Gender
+                                </label>
+                                <div class="col-md-4">
+                                    <select class="form-control" id="Gender_EECI" name="Gender_EECI"></select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="col-md-2 control-label" for="Address_EECI">
+                                    Contact Address
+                                </label>
+                                <div class="col-md-4">
+                                    <textarea class="form-control" id="Address_EECI" name="Address_EECI" maxlength="200"></textarea>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <div class="col-md-offset-3 col-md-9">
+                                    <button class="btn btn-primary ladda-button" data-style="expand-left" id="BtnSave_EECI" type="button"><i class="fa fa-save"></i>&nbsp; Update List</button>
+                                    <button id="BtnReset_EECI" class="btn btn-green" type="button"><i class="fa fa-refresh"></i>&nbsp;Clear</button>
+                                </div>
+                            </div>
+                        </form>
+
+                    </div>
+                    <br />
+                    <div class="row">
+                        <div class="col-md-9">
+                            <div class="portlet box portlet-blue">
+                                <div class="portlet-header">
+                                    <div class="caption">
+                                        Emergency Contact Information
+                                    </div>
+                                    <div class="tools">
+                                        <i class="fa fa-chevron-up"></i>
+                                    </div>
+                                </div>
+                                <div class="portlet-body">
+                                    <div class="table-responsive" id="div-EmergencyContact-Information-modal">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <button id="BtnSubmit_EECI" class="btn btn-warning ladda-button" data-style="expand-left" type="button" style="width:220px"> <i class="fa fa-paper-plane-o"></i>&nbsp;Submit Contact Information</button>
+
+                            </div>
+                            <div class="form-group">
+                                <button id="BtnAddNewEmergencyContact" class="btn btn-blue ladda-button" data-style="expand-left" type="button" style="width:220px"> <i class="fa fa-plus"></i>&nbsp;Add New Contact</button>
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+
+
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section scripts{
+    <script type="text/javascript" src="~/Scripts/UserProfile.js"></script>
+    <script>
+        $(document).ready(function () {
+            UserProfile.init();
+        });
+    </script>
+
+}

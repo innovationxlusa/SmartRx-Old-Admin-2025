@@ -1,0 +1,121 @@
+﻿@using Project.Core.Models.Security
+@using Utility.Models
+@{
+    var session = Session["Session"] as AppSession;
+    var permission = TempData["ScreenPermission"] as ScreenPermission;
+
+    var collapse = "collapse";
+
+    if (session.UserAccessLevelType == UserAccessLevelTypes.Application)
+    {
+        collapse = "";
+    }
+}
+
+<div class="page-content">
+    @if (session.UserAccessLevelType == UserAccessLevelTypes.Application || permission.CanView)
+    {
+        <div class="row">
+            <div class="col-md-12">
+                <div class="portlet box portlet-blue">
+                    <div class="portlet-header">
+                        <div class="caption">
+                            Role wise screen permission
+                        </div>
+                        <div class="tools">
+                            <i class="fa fa-chevron-up"></i>
+                        </div>
+                    </div>
+                    <div class="portlet-body">
+                        <div class="form-horizontal form-separated">
+                            <form method="post" id="frm-Screen" data-bv-feedbackicons-valid="glyphicon glyphicon-ok" data-bv-feedbackicons-invalid="glyphicon glyphicon-remove" data-bv-feedbackicons-validating="glyphicon glyphicon-refresh">
+                                <div class="form-body">
+                                    <div class="form-group @collapse">
+                                        @*<div class="col-md-1"></div>*@
+                                        <div class="col-md-2 control-label">
+                                            <label>
+                                                Select Company
+                                            </label>
+                                        </div>
+                                        <div class="col-md-3">
+                                            @Html.DropDownList(" ", ViewBag.Companies as IEnumerable<SelectListItem>, new { @class = "form-control", @name = "IdentityCode", @id = "IdentityCode" })
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-2 control-label">
+                                            Role
+                                        </div>
+                                        <div class="col-md-4">
+                                            @Html.DropDownList("RoleId", ViewBag.Roles as IEnumerable<SelectListItem>, new {@class = "form-control"})
+                                        </div>
+                                  
+                                    </div>
+                                
+                                    <div class="row">
+                                        <div class="form-actions">
+                                            <div class="col-md-offset-3 col-md-9">
+                                                <button class="btn btn-primary " id="BtnSearch" type="button"><i class="fa fa-search"></i>&nbsp; Preview</button>
+                                                <button class="btn btn-blue " id="BtnExport" type="button"><i class="fa fa-cloud-download"></i>&nbsp; Export</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="col-md-3 control-label" for="ExportType">
+                                            Export Format
+                                        </label>
+                                        <div class="col-md-3">
+                                            <select class="form-control" id="ExportType" name="ExportType"></select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+            
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@section scripts{
+
+<script type="text/javascript" src="~/Scripts/site.all.combo.js"></script>
+  
+    <script>
+
+        $(document).ready(function () {
+            Load();
+            var vmMsg = @Html.Raw(Json.Encode(ViewBag.Message))
+            ShowNotification(vmMsg.MessageType, vmMsg.CurrentMessage, vmMsg.MessageList, vmMsg.RedirectUrl);
+            $('#BtnSearch').click(function () {
+
+                var roleId = $('#RoleId').val();
+                var roleName = $('#RoleId option:selected').text();
+                var identityCode = $('#IdentityCode').val();
+                var url = '@Url.Action("ShowRoleWiseScreenPermission", "SecurityReport")' + '?roleId=' + roleId + '&roleName=' + roleName + '&identityCode=' + identityCode;
+                window.open(url,'_blank');
+
+            });
+
+            $('#BtnExport').click(function () {
+
+                var roleId = $('#RoleId').val();
+                var roleName = $('#RoleId option:selected').text();
+                var exportType = $('#ExportType').val();
+                var identityCode = $('#IdentityCode').val();
+                var url = '@Url.Action("ExportRoleWiseScreenPermission", "SecurityReport")' + '?roleId=' + roleId + '&roleName=' + roleName + '&identityCode=' + identityCode + '&ExportTypeId=' + exportType;
+                window.open(url, '_blank');
+
+            });
+
+        })
+
+        function Load() {
+            var identityCode = $('#IdentityCode').val();
+            GetAllExportType("ExportType", identityCode, false);
+        }
+
+    </script>
+
+}

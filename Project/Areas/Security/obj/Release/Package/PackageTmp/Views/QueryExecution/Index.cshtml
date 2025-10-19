@@ -1,0 +1,80 @@
+﻿@using Project.Core.Models.Security
+@using Utility.Models
+@{
+    var session = Session["Session"] as AppSession;
+    var permission = TempData["ScreenPermission"] as ScreenPermission;
+}
+
+<style type="text/css">
+    .test {
+        color: red;
+    }
+
+    .shadow-textarea textarea.form-control {
+        padding-left: 0.8rem;
+    }
+</style>
+
+<div class="page-content">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="portlet box portlet-blue">
+                <div class="portlet-header">
+                    <div class="caption">Query Execution</div>
+                    <div class="tools">
+                        <i class="fa fa-chevron-up"></i>
+                    </div>
+                </div>
+                <div class="portlet-body">
+                    <div class="form-horizontal">
+                        <form name="frmQueryExecution" id="frmQueryExecution" action="javascript:;">
+                            @Html.Partial("_CompanyCode")
+
+                            <div class="form-group">
+                                <label class="col-md-2 control-label">
+                                    Query
+                                    <span class="require">*</span>
+                                </label>
+                                <div class="col-md-8 validation">
+                                    <textarea id="Query" name="Query" class="form-control" rows="10"></textarea>
+                                </div>
+                            </div>
+
+                            @if (session.UserAccessLevelType == UserAccessLevelTypes.Application || permission.CanAdd || permission.CanModify)
+                            {
+                                <div class="form-group">
+                                    <div class="col-md-offset-2 col-md-9">
+                                        <button id="BtnExecute" class="btn btn-primary ladda-button" data-style="expand-left" type="button"> <i class="fa fa-save"></i>&nbsp;Execute</button>
+                                        <button id="BtnDownload" class="btn btn-violet ladda-button" data-style="expand-left" type="button"> <i class="fa fa-download"></i>&nbsp;Download Data</button>
+                                        <button id="BtnReset" class="btn btn-green" type="button"><i class="fa fa-refresh"></i>&nbsp;Clear</button>
+                                    </div>
+                                </div>
+
+                            }
+
+                        </form>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section scripts{
+    <script type="text/javascript" src="~/Areas/Security/Scripts/QueryExecution.js"></script>
+    <script>
+        $(document).ready(function () {
+            QueryExecution.init();
+        });
+    </script>
+
+}
+
+
+
+
+
+

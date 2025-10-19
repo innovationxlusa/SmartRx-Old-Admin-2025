@@ -1,0 +1,219 @@
+﻿@using Project.Core.Models.Security
+@using Utility.Models
+@{
+    var session = Session["Session"] as AppSession;
+    var permission = TempData["ScreenPermission"] as ScreenPermission;
+}
+
+
+<div class="page-content">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="portlet box">
+                <div class="portlet-header" style="background: linear-gradient(to bottom,#8185E1 0%, #00022C 100%); color: white">
+                    <div class="caption" style="color: white;">Medicine Product Management</div>
+                    <div class="tools">
+                        <i class="fa fa-chevron-up"></i>
+                    </div>
+                </div>
+                <div class="portlet-body">
+                    <div class="form-horizontal">
+                        <form name="frmMedicineProductManagement" id="frmMedicineProductManagement" action="javascript:;">
+                            <div class="panel-body pan" style="margin: 10px 10px 0 0">
+                                @Html.Partial("_CompanyCode")
+                            </div>
+                            <br />
+                            <div class="row" id="detailsinfo">
+
+                                <div class="col-md-12">
+                                    <ul class="nav nav-tabs ul-edit nav-tabs hidden-xs hidden-sm" id="myTab">
+                                        <li id="tab-firsttab" class="tabli">
+                                            <a class="active" data-toggle="tab" data-target="#firsttab">Home</a>
+                                        </li>
+                                        <li id="tab-medicinesetup" class="tabli">
+
+                                            <a class="" data-toggle="tab" data-target="#medicinesetup">
+
+                                                <button class="close closeTab mlm" type="button">x</button> Medicine
+                                            </a>
+                                        </li>
+                                        <li id="tab-manufacturarsetup" class="tabli">
+
+                                            <a class="" data-toggle="tab" data-target="#manufacturarsetup">
+
+                                                <button class="close closeTab mlm" type="button">x</button> Manufacturar
+                                            </a>
+                                        </li>
+                                        <li id="tab-genericsetup" class="tabli">
+
+                                            <a class="" data-toggle="tab" data-target="#genericsetup">
+                                                <button class="close closeTab mlm" type="button">x</button> Generic
+                                            </a>
+                                        </li>
+
+                                    </ul>
+                                    <div class="tab-content">
+                                        <div class="tab-pane active" id="firsttab">
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <ul class="list-group">
+                                                        <li class="list-group-item">
+                                                            <img src="~/Images/Icon for pms/medicine.png">
+                                                            <a class="" data-toggle="tab" style="color: #264d73;font-weight: bold;margin-left:10px" data-target="#medicinesetup" onclick="$('.tabli,.tab-pane').removeClass('active'); $('#tab-medicinesetup').addClass('active');
+                                                                    $('.tab-pane').attr('style', ''); $('#tab-medicinesetup,#medicinesetup').show(800);">Medicine</a>
+                                                        </li>
+                                                        <li class="list-group-item">
+                                                            <img src="~/Images/Icon for pms/manufacturar.png">
+                                                            <a class="" data-toggle="tab" style="color: #264d73;font-weight: bold;margin-left:10px" data-target="#manufacturarsetup" onclick="$('.tabli,.tab-pane').removeClass('active'); $('#tab-manufacturarsetup').addClass('active');
+                                                                    $('.tab-pane').attr('style', ''); $('#tab-manufacturarsetup,#manufacturarsetup').show(800);">Manufacturar</a>
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <ul class="list-group">
+                                                        <li class="list-group-item">
+                                                            <img src="~/Images/Icon for pms/generic.png">
+                                                            <a class="" data-toggle="tab" style="color: #264d73;font-weight: bold;margin-left:10px" data-target="#genericsetup" onclick="$('.tabli,.tab-pane').removeClass('active'); $('#tab-genericsetup').addClass('active');
+                                                                    $('.tab-pane').attr('style', ''); $('#tab-genericsetup,#genericsetup').show(800);">Generic</a>
+                                                        </li>
+                                                    </ul>
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+                                        <div class="tab-pane" id="medicinesetup">
+                                            @Html.Partial("Medicine")
+                                        </div>
+                                        <div class="tab-pane" id="manufacturarsetup">
+                                            @Html.Partial("Manufacturar")
+                                        </div>
+                                        <div class="tab-pane" id="genericsetup">
+                                            @Html.Partial("Generic")
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<style>
+    .basicinfotable tr td:first-child + td {
+        word-break: break-all;
+    }
+
+    #myTab > li.active {
+        font-weight: bold;
+        color: maroon !important;
+    }
+
+    .tab-content {
+        border: 1px solid #9933ff !important;
+        border-bottom-left-radius: 4px !important;
+        border-bottom-right-radius: 4px !important;
+    }
+
+    .list-group .list-group-item.active {
+        background: white !important;
+        border-color: #e5e5e5 !important;
+    }
+
+    .tabli a:hover {
+        color: maroon !important;
+    }
+
+    .list-group-item:hover {
+        cursor: pointer;
+    }
+
+    .tabli a:hover {
+        cursor: pointer;
+    }
+    /* Added By Mamun Start*/
+    .list-group-item a:hover {
+        color: maroon !important;
+        font-weight: bold;
+    }
+
+    .list-group-item > img {
+        width: 9%;
+    }
+
+    ul.nav.nav-tabs.ul-edit li.active a {
+        background: none repeat scroll 0 0 #9933ff !important;
+    }
+
+    ul.nav.nav-tabs.ul-edit {
+        border-bottom: 5px solid #9933ff !important;
+    }
+
+    .fa.fa-check {
+        color: #008000 !important;
+    }
+</style>
+<script type="text/javascript">
+    var regrexEmail = /\w+([-+.']\w+)*@@\w+([-.]\w+)*\.\w+([-.]\w+)*/;
+</script>
+
+<script type="text/javascript" src="~/Areas/Prescription/Scripts/Medicine.js"></script>
+<script type="text/javascript">
+
+    $(function () {
+        $('#detailsinfo').hide();
+        $('#myTab a:first').tab('show');
+        $('.tab-pane').attr('style', '');
+        $('.tabli').not('#tab-firsttab').hide();
+
+        $('#detailsinfo').show();
+        Medicine.init();
+
+
+        $('.closeTab').click(function (e) {
+            var previousLiId = "";
+            var currentLiId = $('ul#myTab li.active').prop('id');// get the currently active li id
+            $('#' + currentLiId).removeClass('active');
+            $(this).closest('li').hide();
+            $('#' + currentLiId.split('-')[1]).removeClass('active');
+            var reversedLi = $('ul#myTab li').get().reverse();
+
+            $.each(reversedLi, function (index, item) {
+                if (item.style.display == "block") {
+                    previousLiId = $(this).prop('id');
+                    return false;
+                }
+            });
+            if (!previousLiId) {
+                previousLiId = 'tab-firsttab';
+            }
+            $('#' + previousLiId).addClass('active');
+            $('#' + previousLiId.split('-')[1]).addClass('active');
+            $('.tab-pane').attr('style', '');
+            return false;
+        });
+
+        $('.tabli').click(function () {
+            setTimeout(function () {
+                $('.tab-pane').attr('style', '');
+            }, 800);
+        });
+
+        //$('#tab-firsttab').click(function () {
+        //    $('.tab-pane').attr('style', '');
+        //    var CompanyID = $('#CompanyID').val();
+        //    var employeeId = $('#EmployeeID').val();
+        //    CheckExistingSetup(companyId, employeeId);
+        //});
+
+
+    });
+
+</script>

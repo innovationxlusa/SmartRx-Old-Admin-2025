@@ -1,0 +1,331 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{6D502803-E8B9-408A-A123-0262366D64C3}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Project.Core</RootNamespace>
+    <AssemblyName>Project.Core</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>
+    </SccProjectName>
+    <SccLocalPath>
+    </SccLocalPath>
+    <SccAuxPath>
+    </SccAuxPath>
+    <SccProvider>
+    </SccProvider>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BitMiracle.Docotic.Pdf, Version=4.6.6879.0, Culture=neutral, PublicKeyToken=221650e173990c07, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Common\BitMiracle.Docotic.Pdf.dll</HintPath>
+    </Reference>
+    <Reference Include="CrystalDecisions.Shared, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="DnsClient, Version=1.0.7.0, Culture=neutral, PublicKeyToken=4574bb5573c51424, processorArchitecture=MSIL">
+      <HintPath>..\packages\DnsClient.1.0.7\lib\net45\DnsClient.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="ExcelDataReader, Version=3.6.0.0, Culture=neutral, PublicKeyToken=93517dbe6a4012fa, processorArchitecture=MSIL">
+      <HintPath>..\packages\ExcelDataReader.3.6.0\lib\net45\ExcelDataReader.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="ExcelDataReader.DataSet, Version=3.6.0.0, Culture=neutral, PublicKeyToken=93517dbe6a4012fa, processorArchitecture=MSIL">
+      <HintPath>..\packages\ExcelDataReader.DataSet.3.6.0\lib\net35\ExcelDataReader.DataSet.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Ionic.Zip, Version=1.9.1.5, Culture=neutral, PublicKeyToken=edbe51ad942a3f5c, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Common\Ionic.Zip.dll</HintPath>
+    </Reference>
+    <Reference Include="LinqToExcel, Version=1.11.0.0, Culture=neutral, PublicKeyToken=9c8ea65a58f03f1f, processorArchitecture=MSIL">
+      <HintPath>..\packages\LinqToExcel.1.11.0\lib\LinqToExcel.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Office.Interop.Excel, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+      <HintPath>..\packages\Microsoft.Office.Interop.Excel.15.0.4795.1000\lib\net20\Microsoft.Office.Interop.Excel.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="MongoDB.Bson, Version=2.7.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\MongoDB.Bson.2.7.0\lib\net45\MongoDB.Bson.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="MongoDB.Driver, Version=2.7.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\MongoDB.Driver.2.7.0\lib\net45\MongoDB.Driver.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="MongoDB.Driver.Core, Version=2.7.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\MongoDB.Driver.Core.2.7.0\lib\net45\MongoDB.Driver.Core.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Remotion, Version=1.13.52.2, Culture=neutral, PublicKeyToken=0669cf0452175907, processorArchitecture=MSIL">
+      <HintPath>..\packages\LinqToExcel.1.11.0\lib\Remotion.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Remotion.Data.Linq, Version=1.13.52.2, Culture=neutral, PublicKeyToken=0669cf0452175907, processorArchitecture=MSIL">
+      <HintPath>..\packages\LinqToExcel.1.11.0\lib\Remotion.Data.Linq.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Remotion.Interfaces, Version=1.13.52.2, Culture=neutral, PublicKeyToken=0669cf0452175907, processorArchitecture=MSIL">
+      <HintPath>..\packages\LinqToExcel.1.11.0\lib\Remotion.Interfaces.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Buffers, Version=4.0.1.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.3.0\lib\netstandard1.1\System.Buffers.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.Runtime.InteropServices.RuntimeInformation, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.InteropServices.RuntimeInformation.4.0.0\lib\net45\System.Runtime.InteropServices.RuntimeInformation.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Mvc, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.0.0\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Utility">
+      <HintPath>..\Utility\bin\Debug\Utility.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="BLL\Common\Interfaces\ICommonManager.cs" />
+    <Compile Include="BLL\Common\Interfaces\IDashboardManager.cs" />
+    <Compile Include="BLL\Common\Manager\CommonManager.cs" />
+    <Compile Include="BLL\Common\Manager\DashboardManager.cs" />
+    <Compile Include="BLL\Prescription\Interfaces\IChemberManager.cs" />
+    <Compile Include="BLL\Prescription\Interfaces\IDiagonosticTestManager.cs" />
+    <Compile Include="BLL\Prescription\Interfaces\IDoctorManager.cs" />
+    <Compile Include="BLL\Prescription\Interfaces\IFAQSetupManager.cs" />
+    <Compile Include="BLL\Prescription\Interfaces\IFileManagementManager.cs" />
+    <Compile Include="BLL\Prescription\Interfaces\IMedicineManager.cs" />
+    <Compile Include="BLL\Prescription\Interfaces\IPrescriptionListManager.cs" />
+    <Compile Include="BLL\Prescription\Interfaces\IPrescriptionManagementManager.cs" />
+    <Compile Include="BLL\Prescription\Interfaces\ISmartRXApprovalManager.cs" />
+    <Compile Include="BLL\Prescription\Interfaces\ISmartRXManager.cs" />
+    <Compile Include="BLL\Prescription\Interfaces\ISmartRXRecommendationManager.cs" />
+    <Compile Include="BLL\Prescription\Manager\ChemberManager.cs" />
+    <Compile Include="BLL\Prescription\Manager\DiagonosticTestManager.cs" />
+    <Compile Include="BLL\Prescription\Manager\DoctorManager.cs" />
+    <Compile Include="BLL\Prescription\Manager\FAQSetupManager.cs" />
+    <Compile Include="BLL\Prescription\Manager\FileManagementManager.cs" />
+    <Compile Include="BLL\Prescription\Manager\MedicineManager.cs" />
+    <Compile Include="BLL\Prescription\Manager\PrescriptionListManager.cs" />
+    <Compile Include="BLL\Prescription\Manager\PrescriptionManagementManager.cs" />
+    <Compile Include="BLL\Prescription\Manager\SmartRXApprovalManager.cs" />
+    <Compile Include="BLL\Prescription\Manager\SmartRXManager.cs" />
+    <Compile Include="BLL\Prescription\Manager\SmartRXRecommendationManager.cs" />
+    <Compile Include="BLL\Security\Interfaces\IApplicationClientWiseProcessManager.cs" />
+    <Compile Include="BLL\Security\Interfaces\IApplicationPolicyManager.cs" />
+    <Compile Include="BLL\Security\Interfaces\IClientCompanyManager.cs" />
+    <Compile Include="BLL\Security\Interfaces\IQueryExecutionManager.cs" />
+    <Compile Include="BLL\Security\Interfaces\ISecurityCommonReportManager.cs" />
+    <Compile Include="BLL\Security\Interfaces\IModuleManager.cs" />
+    <Compile Include="BLL\Security\Interfaces\ISecurityPolicyManager.cs" />
+    <Compile Include="BLL\Security\Interfaces\ISubModuleManager.cs" />
+    <Compile Include="BLL\Security\Interfaces\IUserLogManager.cs" />
+    <Compile Include="BLL\Security\Interfaces\IUserManager.cs" />
+    <Compile Include="BLL\Security\Interfaces\IUserRoleManager.cs" />
+    <Compile Include="BLL\Security\Manager\ApplicationClientWiseProcessManager.cs" />
+    <Compile Include="BLL\Security\Manager\ApplicationPolicyManager.cs" />
+    <Compile Include="BLL\Security\Manager\ClientCompanyManager.cs" />
+    <Compile Include="BLL\Security\Manager\QueryExecutionManager.cs" />
+    <Compile Include="BLL\Security\Manager\SecurityCommonReportManager.cs" />
+    <Compile Include="BLL\Security\Manager\ModuleManager.cs" />
+    <Compile Include="BLL\Security\Manager\ScreenManager.cs" />
+    <Compile Include="BLL\Security\Manager\SecurityPolicyManager.cs" />
+    <Compile Include="BLL\Security\Manager\SubModuleManager.cs" />
+    <Compile Include="BLL\Security\Manager\UserLogManager.cs" />
+    <Compile Include="BLL\Security\Manager\UserManager.cs" />
+    <Compile Include="BLL\Utilities\CrystalReportParameters.cs" />
+    <Compile Include="BLL\Utilities\CustomException.cs" />
+    <Compile Include="BLL\Utilities\Email\Interfaces\IEmailKeywordManager.cs" />
+    <Compile Include="BLL\Utilities\Email\Interfaces\IEmailManager.cs" />
+    <Compile Include="BLL\Utilities\Email\Interfaces\IEmailTemplateManager.cs" />
+    <Compile Include="BLL\Utilities\Email\Interfaces\ISmtpManager.cs" />
+    <Compile Include="BLL\Utilities\Email\Manager\EmailKeywordManager.cs" />
+    <Compile Include="BLL\Utilities\Email\Manager\EmailManager.cs" />
+    <Compile Include="BLL\Utilities\Email\Manager\EmailTemplateManager.cs" />
+    <Compile Include="BLL\Utilities\Email\Manager\SmtpManager.cs" />
+    <Compile Include="BLL\Utilities\Others\Interfaces\INoticeManager.cs" />
+    <Compile Include="BLL\Utilities\Others\Manager\NoticeManager.cs" />
+    <Compile Include="Data\Common\Interfaces\ICommonRepository.cs" />
+    <Compile Include="Data\Common\Interfaces\IDashboardRepository.cs" />
+    <Compile Include="Data\Common\Repositories\CommonRepository.cs" />
+    <Compile Include="Data\Common\Repositories\DashboardRepository.cs" />
+    <Compile Include="Data\Prescription\Interfaces\IChemberRepository.cs" />
+    <Compile Include="Data\Prescription\Interfaces\IDiagonosticTestRepository.cs" />
+    <Compile Include="Data\Prescription\Interfaces\IDoctorRepository.cs" />
+    <Compile Include="Data\Prescription\Interfaces\IFAQSetupRepository.cs" />
+    <Compile Include="Data\Prescription\Interfaces\IFileManagementRepository.cs" />
+    <Compile Include="Data\Prescription\Interfaces\IMedicineRepository.cs" />
+    <Compile Include="Data\Prescription\Interfaces\IMongoDBRepository.cs" />
+    <Compile Include="Data\Prescription\Interfaces\IPrescriptionListRepository.cs" />
+    <Compile Include="Data\Prescription\Interfaces\IPrescriptionManagementRepository.cs" />
+    <Compile Include="Data\Prescription\Interfaces\ISmartRXApprovalRepository.cs" />
+    <Compile Include="Data\Prescription\Interfaces\ISmartRXRecommendationRepository.cs" />
+    <Compile Include="Data\Prescription\Interfaces\ISmartRXRepository.cs" />
+    <Compile Include="Data\Prescription\Repositories\ChemberRepository.cs" />
+    <Compile Include="Data\Prescription\Repositories\DiagonosticTestRepository.cs" />
+    <Compile Include="Data\Prescription\Repositories\DoctorRepository.cs" />
+    <Compile Include="Data\Prescription\Repositories\FAQSetupRepository.cs" />
+    <Compile Include="Data\Prescription\Repositories\FileManagementRepository.cs" />
+    <Compile Include="Data\Prescription\Repositories\MedicineRepository.cs" />
+    <Compile Include="Data\Prescription\Repositories\MongoDBRepository.cs" />
+    <Compile Include="Data\Prescription\Repositories\PrescriptionListRepository.cs" />
+    <Compile Include="Data\Prescription\Repositories\PrescriptionManagementRepository.cs" />
+    <Compile Include="Data\Prescription\Repositories\SmartRXApprovalRepository.cs" />
+    <Compile Include="Data\Prescription\Repositories\SmartRXRecommendationRepository.cs" />
+    <Compile Include="Data\Prescription\Repositories\SmartRXRepository.cs" />
+    <Compile Include="Data\Security\Interfaces\IQueryExecutionRepository.cs" />
+    <Compile Include="Data\Security\Repositories\QueryExecutionRepository.cs" />
+    <Compile Include="Data\Security\Interfaces\IApplicationClientWiseProcessRepository.cs" />
+    <Compile Include="Data\Security\Interfaces\IApplicationPolicyRepository.cs" />
+    <Compile Include="Data\Security\Interfaces\IClientCompanyRepository.cs" />
+    <Compile Include="Data\Security\Interfaces\ICommonRepository.cs" />
+    <Compile Include="Data\Security\Interfaces\ICommonReportRepository.cs" />
+    <Compile Include="Data\Security\Interfaces\IModuleRepository.cs" />
+    <Compile Include="BLL\Security\Interfaces\IScreenManager.cs" />
+    <Compile Include="Data\Security\Interfaces\IScreenRepository.cs" />
+    <Compile Include="Data\Security\Interfaces\ISecurityPolicyRepository.cs" />
+    <Compile Include="Data\Security\Interfaces\ISubModuleRepository.cs" />
+    <Compile Include="Data\Security\Interfaces\IUserDetailsRepository.cs" />
+    <Compile Include="Data\Security\Interfaces\IUserLogRepository.cs" />
+    <Compile Include="Data\Security\Interfaces\IUserRepository.cs" />
+    <Compile Include="Data\Security\Interfaces\IUserRoleRepository.cs" />
+    <Compile Include="Data\Security\Repositories\ApplicationClientWiseProcessRepository.cs" />
+    <Compile Include="Data\Security\Repositories\ApplicationPolicyRepository.cs" />
+    <Compile Include="Data\Security\Repositories\ClientCompanyRepository.cs" />
+    <Compile Include="BLL\Security\Manager\UserRoleManager.cs" />
+    <Compile Include="Data\Security\Repositories\CommonReportRepository.cs" />
+    <Compile Include="Data\Security\Repositories\ModuleRepository.cs" />
+    <Compile Include="Data\Security\Repositories\ScreenRepository.cs" />
+    <Compile Include="Data\Security\Repositories\SecurityPolicyRepository.cs" />
+    <Compile Include="Data\Security\Repositories\SubModuleRepository.cs" />
+    <Compile Include="Data\Security\Repositories\UserDetailsRepository.cs" />
+    <Compile Include="Data\Security\Repositories\UserLogRepository.cs" />
+    <Compile Include="Data\Security\Repositories\UserRepository.cs" />
+    <Compile Include="Data\Security\Repositories\UserRoleRepository.cs" />
+    <Compile Include="Data\Utilities\Email\Interfaces\IEmailKeywordRepository.cs" />
+    <Compile Include="Data\Utilities\Email\Interfaces\IEmailTemplateRepository.cs" />
+    <Compile Include="Data\Utilities\Email\Interfaces\ISmtpRepository.cs" />
+    <Compile Include="Data\Utilities\Email\Repositories\EmailKeywordRepository.cs" />
+    <Compile Include="Data\Utilities\Email\Repositories\EmailTemplateRepository.cs" />
+    <Compile Include="Data\Utilities\Email\Repositories\SmtpRepository.cs" />
+    <Compile Include="Data\Utilities\Others\Interfaces\INoticeRepository.cs" />
+    <Compile Include="Data\Utilities\Others\Repositories\NoticeRepository.cs" />
+    <Compile Include="Models\Common\CommonSearch.cs" />
+    <Compile Include="Models\Common\CrystalReportExportFormat.cs" />
+    <Compile Include="Models\Common\DashboardChart.cs" />
+    <Compile Include="Models\Common\DashboardData.cs" />
+    <Compile Include="Models\Common\DaysInMonth.cs" />
+    <Compile Include="Models\Common\District.cs" />
+    <Compile Include="Models\Common\DocumentAttachmentUrl.cs" />
+    <Compile Include="Models\Common\EmailSendModel.cs" />
+    <Compile Include="Models\Common\EmployeeDashboard.cs" />
+    <Compile Include="Models\Common\ReportCommonModel.cs" />
+    <Compile Include="Models\Common\ReportExportType.cs" />
+    <Compile Include="Models\Common\ReportGroupBy.cs" />
+    <Compile Include="Models\Common\SmtpServerType.cs" />
+    <Compile Include="Models\Common\Status.cs" />
+    <Compile Include="Models\Common\TemplateFile.cs" />
+    <Compile Include="Models\Common\Thana.cs" />
+    <Compile Include="Models\Common\UploadedPrescriptions.cs" />
+    <Compile Include="Models\Prescription\Chember.cs" />
+    <Compile Include="Models\Prescription\Diagonostic.cs" />
+    <Compile Include="Models\Prescription\Doctor.cs" />
+    <Compile Include="Models\Prescription\FAQ.cs" />
+    <Compile Include="Models\Prescription\FileManagement.cs" />
+    <Compile Include="Models\Prescription\Generic.cs" />
+    <Compile Include="Models\Prescription\Medicine.cs" />
+    <Compile Include="Models\Prescription\Manufacturar.cs" />
+    <Compile Include="Models\Prescription\MedicineCategory.cs" />
+    <Compile Include="Models\Prescription\PrescriptionList.cs" />
+    <Compile Include="Models\Prescription\PrescriptionManagement.cs" />
+    <Compile Include="Models\Prescription\SmartRX.cs" />
+    <Compile Include="Models\Prescription\SmartRXLab.cs" />
+    <Compile Include="Models\Prescription\SmartRXMedicines.cs" />
+    <Compile Include="Models\Prescription\Vitals.cs" />
+    <Compile Include="Models\Security\ApplicationClientWiseProcess.cs" />
+    <Compile Include="Models\Security\ApplicationClientWiseScreen.cs" />
+    <Compile Include="Models\Security\ApplicationLiscencePolicy.cs" />
+    <Compile Include="Models\Security\ApplicationPolicy.cs" />
+    <Compile Include="Models\Security\ApproverClass.cs" />
+    <Compile Include="Models\Security\ApproverClassUser.cs" />
+    <Compile Include="Models\Security\ClientCompany.cs" />
+    <Compile Include="Models\Security\LoggedInUserInformation.cs" />
+    <Compile Include="Models\Security\Login.cs" />
+    <Compile Include="Models\Security\Module.cs" />
+    <Compile Include="Models\Security\RoleWiseScreenPermission.cs" />
+    <Compile Include="Models\Security\Screen.cs" />
+    <Compile Include="Models\Security\ScreenList.cs" />
+    <Compile Include="Models\Security\ScreenPermission.cs" />
+    <Compile Include="Models\Security\SecurityPolicy.cs" />
+    <Compile Include="Models\Security\SubModule.cs" />
+    <Compile Include="Models\Security\User.cs" />
+    <Compile Include="Models\Security\UserDetails.cs" />
+    <Compile Include="Models\Security\UserLog.cs" />
+    <Compile Include="Models\Security\UserLoginInformation.cs" />
+    <Compile Include="Models\Security\UserRole.cs" />
+    <Compile Include="Models\Security\VmScreenPermission.cs" />
+    <Compile Include="Models\Security\WrongLoginInformation.cs" />
+    <Compile Include="Models\Utilities\ActionFilters\ScreenPermissionAttribute.cs" />
+    <Compile Include="Models\Utilities\Email\EmailKeyword.cs" />
+    <Compile Include="Models\Utilities\Email\EmailTemplate.cs" />
+    <Compile Include="Models\Utilities\Email\Smtp.cs" />
+    <Compile Include="Models\Utilities\Email\TemplateType.cs" />
+    <Compile Include="Models\Utilities\Liscense\LicenseInformation.cs" />
+    <Compile Include="Models\Utilities\Others\Notice.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <Content Include="bin\Debug\HRMS.Core.dll" />
+    <Content Include="bin\Debug\HRMS.Core.pdb" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

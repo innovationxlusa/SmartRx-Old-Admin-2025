@@ -1,0 +1,47 @@
+﻿@using Project.Core.Models.Security
+@{
+    var screens = Session["Menu"] as IEnumerable<RoleWiseScreenPermission>;
+}
+
+
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Epsilon</title>
+        
+        <link href="~/Plugins/madmin/vendors/jquery-ui-1.10.4.custom/css/ui-lightness/jquery-ui-1.10.4.custom.min.css" rel="stylesheet" />
+        <link href="~/Plugins/madmin/vendors/font-awesome/css/font-awesome.min.css" rel="stylesheet" />
+        <link href="~/Plugins/bootstrap-3.2.0/css/bootstrap.min.css" rel="stylesheet" />
+        <link rel="shortcut icon" href="~/Images/
+              " />
+
+        
+        <style type="text/css">
+            body {
+               background: radial-gradient(circle farthest-corner at center top , #9DE098, #488943 80%) repeat fixed 0 0 #99CE8E;
+               /*background-color:#fdfdfd;*/
+            }
+        </style>
+
+    </head>
+
+    
+
+<body>
+    <a href="#" id="totop" style="display: none;"><i class="fa fa-angle-up"></i></a>
+    <div >
+            @RenderBody()
+    </div>
+    <div id="footer">
+        <div class="copyright" style="text-align: center;color:#ddd;">2017 &copy; Epsilon Technologies Limited</div>
+    </div>
+
+    <script src="~/Plugins/madmin/js/jquery-1.10.2.min.js"></script>
+    <script src="~/Plugins/bootstrap-3.2.0/js/bootstrap.min.js"></script>
+    @RenderSection("scripts",false)
+
+</body>
+</html>

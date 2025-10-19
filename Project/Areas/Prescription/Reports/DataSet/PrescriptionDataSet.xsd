@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="PrescriptionDataSet" targetNamespace="http://tempuri.org/PrescriptionDataSet.xsd" xmlns:mstns="http://tempuri.org/PrescriptionDataSet.xsd" xmlns="http://tempuri.org/PrescriptionDataSet.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="PrescriptionDataSet" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="PrescriptionDataSet" msprop:Generator_UserDSName="PrescriptionDataSet">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="ManpowerShortageAndExcessReport" msprop:Generator_TableClassName="ManpowerShortageAndExcessReportDataTable" msprop:Generator_TableVarName="tableManpowerShortageAndExcessReport" msprop:Generator_RowChangedName="ManpowerShortageAndExcessReportRowChanged" msprop:Generator_TablePropName="ManpowerShortageAndExcessReport" msprop:Generator_RowDeletingName="ManpowerShortageAndExcessReportRowDeleting" msprop:Generator_RowChangingName="ManpowerShortageAndExcessReportRowChanging" msprop:Generator_RowEvHandlerName="ManpowerShortageAndExcessReportRowChangeEventHandler" msprop:Generator_RowDeletedName="ManpowerShortageAndExcessReportRowDeleted" msprop:Generator_RowClassName="ManpowerShortageAndExcessReportRow" msprop:Generator_UserTableName="ManpowerShortageAndExcessReport" msprop:Generator_RowEvArgName="ManpowerShortageAndExcessReportRowChangeEvent">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="CompanyID" msprop:Generator_ColumnVarNameInTable="columnCompanyID" msprop:Generator_ColumnPropNameInRow="CompanyID" msprop:Generator_ColumnPropNameInTable="CompanyIDColumn" msprop:Generator_UserColumnName="CompanyID" type="xs:string" minOccurs="0" />
+              <xs:element name="AreaID" msprop:Generator_ColumnVarNameInTable="columnAreaID" msprop:Generator_ColumnPropNameInRow="AreaID" msprop:Generator_ColumnPropNameInTable="AreaIDColumn" msprop:Generator_UserColumnName="AreaID" type="xs:string" minOccurs="0" />
+              <xs:element name="AreaName" msprop:Generator_ColumnVarNameInTable="columnAreaName" msprop:Generator_ColumnPropNameInRow="AreaName" msprop:Generator_ColumnPropNameInTable="AreaNameColumn" msprop:Generator_UserColumnName="AreaName" type="xs:string" minOccurs="0" />
+              <xs:element name="JobLevelID" msprop:Generator_ColumnVarNameInTable="columnJobLevelID" msprop:Generator_ColumnPropNameInRow="JobLevelID" msprop:Generator_ColumnPropNameInTable="JobLevelIDColumn" msprop:Generator_UserColumnName="JobLevelID" type="xs:string" minOccurs="0" />
+              <xs:element name="JobLevelName" msprop:Generator_ColumnVarNameInTable="columnJobLevelName" msprop:Generator_ColumnPropNameInRow="JobLevelName" msprop:Generator_ColumnPropNameInTable="JobLevelNameColumn" msprop:Generator_UserColumnName="JobLevelName" type="xs:string" minOccurs="0" />
+              <xs:element name="JobGradeID" msprop:Generator_ColumnVarNameInTable="columnJobGradeID" msprop:Generator_ColumnPropNameInRow="JobGradeID" msprop:Generator_ColumnPropNameInTable="JobGradeIDColumn" msprop:Generator_UserColumnName="JobGradeID" type="xs:string" minOccurs="0" />
+              <xs:element name="JobGradeName" msprop:Generator_ColumnVarNameInTable="columnJobGradeName" msprop:Generator_ColumnPropNameInRow="JobGradeName" msprop:Generator_ColumnPropNameInTable="JobGradeNameColumn" msprop:Generator_UserColumnName="JobGradeName" type="xs:string" minOccurs="0" />
+              <xs:element name="NumberOfEmployee" msprop:Generator_ColumnVarNameInTable="columnNumberOfEmployee" msprop:Generator_ColumnPropNameInRow="NumberOfEmployee" msprop:Generator_ColumnPropNameInTable="NumberOfEmployeeColumn" msprop:Generator_UserColumnName="NumberOfEmployee" type="xs:int" minOccurs="0" />
+              <xs:element name="CurrentEmployeeCount" msprop:Generator_ColumnVarNameInTable="columnCurrentEmployeeCount" msprop:Generator_ColumnPropNameInRow="CurrentEmployeeCount" msprop:Generator_ColumnPropNameInTable="CurrentEmployeeCountColumn" msprop:Generator_UserColumnName="CurrentEmployeeCount" type="xs:int" minOccurs="0" />
+              <xs:element name="Shortage" msprop:Generator_ColumnVarNameInTable="columnShortage" msprop:Generator_ColumnPropNameInRow="Shortage" msprop:Generator_ColumnPropNameInTable="ShortageColumn" msprop:Generator_UserColumnName="Shortage" type="xs:int" minOccurs="0" />
+              <xs:element name="Excess" msprop:Generator_ColumnVarNameInTable="columnExcess" msprop:Generator_ColumnPropNameInRow="Excess" msprop:Generator_ColumnPropNameInTable="ExcessColumn" msprop:Generator_UserColumnName="Excess" type="xs:int" minOccurs="0" />
+              <xs:element name="UpToDate" msprop:Generator_ColumnVarNameInTable="columnUpToDate" msprop:Generator_ColumnPropNameInRow="UpToDate" msprop:Generator_ColumnPropNameInTable="UpToDateColumn" msprop:Generator_UserColumnName="UpToDate" type="xs:dateTime" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

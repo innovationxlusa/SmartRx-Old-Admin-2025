@@ -1,0 +1,2737 @@
+﻿@using Project.Core.Models.Security
+@using Utility.Models
+
+@{
+    Layout = "~/Views/Shared/_LayoutWithoutLeftBar.cshtml";
+    var session = Session["Session"] as AppSession;
+
+    //var UserID = session.UserId;
+    //var PrescriptionID = session.UserID;
+
+    var permission = TempData["ScreenPermission"] as ScreenPermission;
+
+    var collapse = "collapse";
+
+    if (session.UserAccessLevelType == UserAccessLevelTypes.Application)
+    {
+        collapse = "";
+    }
+}
+
+<script src="~/Areas/Prescription/Scripts/jquery.Jcrop.js"></script>
+<script src="~/Areas/Prescription/Scripts/jquery.Jcrop.min.js"></script>
+
+@*<script src="http://localhost:9153/Scripts/jquery.Jcrop.js"></script>
+    <script src="http://localhost:9153/Scripts/jquery.Jcrop.min.js"></script>*@
+
+<style>
+    .container {
+        position: relative;
+        /*overflow: scroll;*/
+        overflow: hidden;
+        width: 100%;
+        height: 900px;
+        /*padding-top: 56.25%;*/ /* 16:9 Aspect Ratio (divide 9 by 16 = 0.5625) */
+        background-color: #ffffff;
+    }
+
+    /* Then style the iframe to fit in the container div with full height and width */
+    .responsive-iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        right: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+    #iframepdf {
+          -ms-zoom: 1;
+        -moz-transform: scale(1);
+        -moz-transform-origin: 0 0;
+        -o-transform: scale(1);
+        -o-transform-origin: 0 0;
+        -webkit-transform: scale(1);
+        -webkit-transform-origin: 0 0;
+}
+
+    legend {
+        font-size: large;
+    }
+</style>
+
+<body>
+    <div class="page-content">
+
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="portlet box portlet-blue">
+                    <div class="portlet-header">
+                        <div class="caption">Prescription</div>
+                        <div class="tools">
+                            <i class="fa fa-chevron-up"></i>
+                        </div>
+                    </div>
+
+                    <div class="portlet-body">
+                        <div class="form-horizontal">
+                            <form name="frmDoctorsInvestigation" id="frmDoctorsInvestigation" action="javascript:;">
+                                @Html.Partial("_CompanyCode")
+
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label class="col-md-3 control-label">
+                                                        Prescription ID
+                                                    </label>
+                                                    <div class="col-md-9">
+                                                        <input type="number" style="color:green" id="PrescriptionID" name="PrescriptionID" value="@(ViewBag.PrescriptionID)" class="form-control form-element" readonly="readonly" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row collapse">
+                                            <div class="col-md-6">
+                                                <div class="form-group" id="DivPatientID">
+                                                    <label class="col-md-3 control-label">
+                                                        Patient ID
+                                                        <span class="require">*</span>
+                                                    </label>
+                                                    <div class="col-md-9">
+                                                        <input type="number" id="UserID" name="UserID" value="@(ViewBag.UserID)" class="form-control form-element" readonly="readonly" />
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+                                        </div>
+
+                                        <div class="row collapse">
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label class="col-md-3 control-label">
+                                                        File Path
+                                                    </label>
+                                                    <div class="col-md-9">
+                                                        <input type="tel" id="FilePath" name="FilePath" value="@(ViewBag.FilePath)" class="form-control form-element" readonly="readonly" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <fieldset>
+                                                    <div class="row collapse">
+                                                        <button type="button" onclick="zoom(1)">- ZOOM OUT</button>
+                                                        <button type="button" onclick="zoom(-1)">+ ZOOM IN</button>
+                                                    </div>
+                                                    @*<div class="jcrop-holder">
+                                                            <img src="@ViewBag.FilePath" id="iframepdf"/>
+                                                        </div>*@
+                                                    <div class="row">
+                                                        <div class="container">
+                                                            <iframe class="responsive-iframe" id="iframepdf" src="@ViewBag.FilePath" frameborder="0"></iframe>
+                                                        </div>
+
+                                                    </div>
+
+                                                </fieldset>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <fieldset>
+                                                    <legend><label style="float:left">Chembar Information</label>&nbsp;&nbsp;<i id="chemberIcon" class="fa fa-exclamation-circle fa-lg" style="color:red;"></i><button style="float:right; width:30px;background:#FFF;border:none;font-size:larger;font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;color:green" id="labelChember" onclick="showHidePrescription('Chember')"><b>+</b></button></legend>
+                                                    <div id="divChember" style="display:none">
+                                                        <div class="row">
+                                                            <div class="col-md-6">
+                                                                <div class="form-group">
+                                                                    <div class="col-md-3">
+                                                                        <label>Chembar Name</label>
+                                                                    </div>
+                                                                    <div class="col-md-9">
+                                                                        <input type="text" id="ChemberName" name="ChemberName" placeholder="" class="form-control" list="json-datalist-chember" oninput="loadDataByChemberName()" onchange="DataEntry('chemberIcon')" />
+                                                                        <datalist id="json-datalist-chember"></datalist>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="col-md-6">
+                                                                <div class="form-group">
+                                                                    <div class="col-md-3">
+                                                                        <label>Contact No</label>
+                                                                    </div>
+                                                                    <div class="col-md-9">
+                                                                        <input type="text" id="ContactNo" name="ContactNo" placeholder="" class="form-control form-element" />
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="row">
+                                                            <div class="col-md-6">
+                                                                <div class="form-group">
+                                                                    <div class="col-md-3">
+                                                                        <label>Address Line 1</label>
+                                                                    </div>
+                                                                    <div class="col-md-9">
+                                                                        <input type="text" id="Address1" name="Address1" placeholder="" class="form-control" />
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <div class="form-group">
+                                                                    <div class="col-md-3">
+                                                                        <label>Address Line 2</label>
+                                                                    </div>
+                                                                    <div class="col-md-9">
+                                                                        <input type="text" id="Address2" name="Address2" placeholder="" class="form-control" />
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="row">
+                                                            <div class="col-md-6">
+                                                                <div class="form-group">
+                                                                    <div class="col-md-3">
+                                                                        <label>District</label>
+                                                                    </div>
+                                                                    <div class="col-md-9">
+                                                                        <select class="form-element" id="District" name="District" style="width:100%"></select>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <div class="form-group">
+                                                                    <div class="col-md-3">
+                                                                        <label>Area</label>
+                                                                    </div>
+                                                                    <div class="col-md-9">
+                                                                        <select class="form-element" style="width:100%" id="Area" name="Area"></select>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-md-6">
+                                                                <div class="form-group">
+                                                                    <div class="col-md-3">
+                                                                        <label>Postal Code</label>
+                                                                    </div>
+                                                                    <div class="col-md-9">
+                                                                        <input type="text" id="PostalCode" name="PostalCode" class="form-control" />
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-md-6">
+                                                                <div class="form-group">
+                                                                    <div class="col-md-3">
+                                                                        <label>Visiting Hours</label>
+                                                                    </div>
+                                                                    <div class="col-md-9">
+                                                                        <textarea id="VisitingHours" name="VisitingHours" placeholder="" class="form-control form-element"></textarea>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <div class="form-group">
+                                                                    <div class="col-md-3">
+                                                                        <label>Remarks</label>
+                                                                    </div>
+                                                                    <div class="col-md-9">
+                                                                        <textarea id="ChemberRemarks" placeholder="" name="ChemberRemarks" class="form-control form-element"></textarea>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row" id="DivCropChemberPosition">
+                                                            <div class="col-md-6">
+                                                                <div class="form-actions">
+                                                                    <button class="btn btn-blue" id="BtnChemberPosition" onclick="initiateJcrop('Chember')">Crop</button>
+                                                                    <button class="btn btn-warning" id="BtnDoneChemberPosition" onclick="commpleteCoordination('Chember')">Select Co-ordination</button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row" id="divChemberCoordination">
+                                                            <div class="col-md-12">
+                                                                <div class="form-group">
+                                                                    <label>X1 <input type="text" class="form-control" name="xC" id="xC" size="4" /></label>
+                                                                    <label>Y1 <input type="text" class="form-control" name="yC" id="yC" size="4" /></label>
+                                                                    <label>X2 <input type="text" class="form-control" name="x2C" id="x2C" size="4" /></label>
+                                                                    <label>Y2 <input type="text" class="form-control" name="y2C" id="y2C" size="4" /></label>
+                                                                    <label>W <input type="text" class="form-control" name="wC" id="wC" size="4" /></label>
+                                                                    <label>H <input type="text" class="form-control" name="hC" id="hC" size="4" /></label>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-12">
+                                                                <div class="form-group">
+                                                                    <label>Co-ordination <input type="text" class="form-control" name="ChemberCoordination" id="ChemberCoordination" /></label>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </fieldset>
+
+                                                <fieldset>
+                                                    <legend><label style="float:left">Doctor's Information</label>&nbsp;&nbsp;<i id="doctorIcon" class="fa fa-exclamation-circle fa-lg" style="color:red;"></i><button style="float:right; width:30px;background:#FFF;border:none;font-size:larger;font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;color:green" id="labelDoctor" onclick="showHidePrescription('Doctor')"><b>+</b></button></legend>
+                                                    <div id="divDoctor" style="display:none">
+                                                        <div class="row">
+                                                            <div class="col-md-6">
+                                                                <div class="form-group" id="DivPatientID">
+                                                                    <div class="col-md-3">
+                                                                        <label>Doctor's Department</label>
+                                                                    </div>
+                                                                    <div class="col-md-9">
+                                                                        <select class="form-element" id="DepartmentID" name="DepartmentID" style="width:100%"></select>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="col-md-6">
+                                                                <div class="form-group" id="DivPatientID">
+                                                                    <div class="col-md-3">
+                                                                        <label>Department Section</label>
+                                                                    </div>
+                                                                    <div class="col-md-9">
+                                                                        <select class="form-element" id="SectionID" name="SectionID" style="width:100%" multiple></select>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-md-6">
+                                                                <div class="form-group" id="DivPatientID">
+                                                                    <div class="col-md-3">
+                                                                        <label>Doctor's Name</label>
+                                                                    </div>
+                                                                    <div class="col-md-9">
+                                                                        <input type="text" id="DoctorName" name="DoctorName" class="form-control" list="json-datalist-doctor" oninput="loadDataByDoctorsName()" onchange="DataEntry('doctorIcon')" />
+                                                                        <datalist id="json-datalist-doctor"></datalist>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="col-md-6">
+                                                                <div class="form-group">
+                                                                    <div class="col-md-3">
+                                                                        <label>Specialization</label>
+                                                                    </div>
+                                                                    <div class="col-md-9">
+                                                                        <input type="text" id="DoctorSpecialization" name="DoctorSpecialization" placeholder="" class="form-control form-element" />
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="row">
+                                                            <div class="col-md-6">
+                                                                <div class="form-group">
+                                                                    <div class="col-md-3">
+                                                                        <label>Department</label>
+                                                                    </div>
+                                                                    <div class="col-md-9">
+                                                                        <input type="text" id="DoctorDepartment" name="DoctorDepartment" placeholder="" class="form-control form-element" />
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <div class="form-group" id="DivPatientID">
+                                                                    <div class="col-md-3">
+                                                                        <label>Designation</label>
+                                                                    </div>
+                                                                    <div class="col-md-9">
+                                                                        <input type="text" id="DoctorDesignation" name="DoctorDesignation" placeholder="" class="form-control form-element" />
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="row">
+                                                            <div class="col-md-6">
+                                                                <div class="form-group">
+                                                                    <div class="col-md-3">
+                                                                        <label>BMDC Reg. No.</label>
+                                                                    </div>
+                                                                    <div class="col-md-9">
+                                                                        <input type="text" id="BMDCRegistrationNo" name="BMDCRegistrationNo" placeholder="" class="form-control form-element" />
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <div class="form-group" id="DivPatientID">
+                                                                    <div class="col-md-3">
+                                                                        <label>Remarks</label>
+                                                                    </div>
+                                                                    <div class="col-md-9">
+                                                                        <input type="text" id="DoctorRemarks" name="DoctorRemarks" placeholder="" class="form-control form-element" />
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-md-6">
+                                                                <div class="form-group">
+                                                                    <div class="col-md-12">
+                                                                        <button class="btn btn-violet" data-style="expand-left" id="BtnAddDoctor" type="button"><i class="fa fa-plus"></i>&nbsp; Add More Doctor</button>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="row" id="DivCropDoctorPosition">
+                                                            <div class="col-md-6">
+                                                                <div class="form-actions">
+                                                                    <button class="btn btn-blue" id="BtnDoctorPosition" onclick="initiateJcrop('Doctor')">Crop</button>
+                                                                    <button class="btn btn-warning" id="BtnDoneDoctorPosition" onclick="commpleteCoordination('Doctor')">Select Co-ordination</button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row" id="divDoctorCoordination">
+                                                            <div class="col-md-12">
+                                                                <div class="form-group">
+                                                                    <label>X1 <input type="text" class="form-control" name="xD" id="xD" size="4" /></label>
+                                                                    <label>Y1 <input type="text" class="form-control" name="yD" id="yD" size="4" /></label>
+                                                                    <label>X2 <input type="text" class="form-control" name="x2D" id="x2D" size="4" /></label>
+                                                                    <label>Y2 <input type="text" class="form-control" name="y2D" id="y2D" size="4" /></label>
+                                                                    <label>W <input type="text" class="form-control" name="wD" id="wD" size="4" /></label>
+                                                                    <label>H <input type="text" class="form-control" name="hD" id="hD" size="4" /></label>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-12">
+                                                                <div class="form-group">
+                                                                    <label>Co-ordination <input type="text" class="form-control" name="DoctorCoordination" id="DoctorCoordination" /></label>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                </fieldset>
+
+                                                <fieldset>
+                                                    <legend><label style="float:left">Patient Info</label>&nbsp;&nbsp;<i id="patientIcon" class="fa fa-exclamation-circle fa-lg" style="color:red"></i><button style="float:right; width:30px;background:#FFF;border:none;font-size:larger;font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;color:green" id="labelPatient" onclick="showHidePrescription('Patient')"><b>+</b></button></legend>
+                                                    <div id="divPatient" style="display:none">
+                                                        <div class="row">
+                                                            <div class="col-md-6">
+                                                                <div class="form-group" id="DivPatientID">
+                                                                    <div class="col-md-3">
+                                                                        <label>Patient's Name</label>
+                                                                    </div>
+                                                                    <div class="col-md-9">
+                                                                        <input type="text" id="PatientName" name="PatientName" placeholder="" class="form-control form-element" onchange="DataEntry('patientIcon')" />
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="col-md-6">
+                                                                <div class="form-group">
+                                                                    <div class="col-md-3">
+                                                                        <label>Age</label>
+                                                                    </div>
+                                                                    <div class="col-md-9">
+                                                                        <input type="text" id="Age" name="Age" placeholder="" class="form-control form-element" />
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="row">
+                                                            <div class="col-md-6">
+                                                                <div class="form-group">
+                                                                    <div class="col-md-3">
+                                                                        <label>Gender</label>
+                                                                    </div>
+                                                                    <div class="col-md-9">
+                                                                        <select class="form-control form-element" id="Gender" name="Gender">
+                                                                            <option value="">----- Select -----</option>
+                                                                            <option value="Male">Male</option>
+                                                                            <option value="Female">Female</option>
+                                                                            <option value="Others">Others</option>
+                                                                        </select>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <div class="form-group">
+                                                                    <div class="col-md-3">
+                                                                        <label>Blood Group</label>
+                                                                    </div>
+                                                                    <div class="col-md-9">
+                                                                        <input type="text" id="BloodGroup" name="BloodGroup" placeholder="" class="form-control form-element" />
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="row">
+                                                            <div class="col-md-6">
+                                                                <div class="form-group">
+                                                                    <div class="col-md-3">
+                                                                        <label>Address</label>
+                                                                    </div>
+                                                                    <div class="col-md-9">
+                                                                        <input type="text" id="PatientAddress" name="PatientAddress" placeholder="" class="form-control form-element" />
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <div class="form-group">
+                                                                    <div class="col-md-3">
+                                                                        <label>Contact No</label>
+                                                                    </div>
+                                                                    <div class="col-md-9">
+                                                                        <input type="text" id="PatientContactNo" name="PatientContactNo" placeholder="" class="form-control form-element" />
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="row">
+                                                            <div class="col-md-6">
+                                                                <div class="form-actions">
+                                                                    <button class="btn btn-blue" id="BtnPatientInfoPosition" onclick="initiateJcrop('PatientInfo')">Crop</button>
+                                                                    <button class="btn btn-warning" id="BtnDonePatientInfoPosition" onclick="commpleteCoordination('PatientInfo')">Select Co-ordination</button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row" id="divPatientInfoCoordination">
+                                                            <div class="col-md-12">
+                                                                <div class="form-group">
+                                                                    <label>X1 <input type="text" class="form-control" name="xPI" id="xPI" size="4" /></label>
+                                                                    <label>Y1 <input type="text" class="form-control" name="yPI" id="yPI" size="4" /></label>
+                                                                    <label>X2 <input type="text" class="form-control" name="x2PI" id="x2PI" size="4" /></label>
+                                                                    <label>Y2 <input type="text" class="form-control" name="y2PI" id="y2PI" size="4" /></label>
+                                                                    <label>W <input type="text" class="form-control" name="wPI" id="wPI" size="4" /></label>
+                                                                    <label>H <input type="text" class="form-control" name="hPI" id="hPI" size="4" /></label>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-12">
+                                                                <div class="form-group">
+                                                                    <label>Co-ordination <input type="text" class="form-control" name="PatientInfoCoordination" id="PatientInfoCoordination" /></label>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </fieldset>
+
+                                                <fieldset>
+                                                    <legend><label style="float:left">Patient History</label>&nbsp;&nbsp;<i id="patientHistoryIcon" class="fa fa-exclamation-circle fa-lg" style="color:red"></i><button style="float:right; width:30px;background:#FFF;border:none;font-size:larger;font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;color:green" id="labelPatientHistory" onclick="showHidePrescription('PatientHistory')"><b>+</b></button></legend>
+                                                    <div id="divPatientHistory" style="display:none">
+
+                                                        <div class="row">
+                                                            <div class="col-md-6">
+                                                                <div class="form-group">
+                                                                    <div class="col-md-3">
+                                                                        <label>Chief Complaint</label>
+                                                                    </div>
+                                                                    <div class="col-md-9">
+                                                                        <textarea class="form-control form-element" id="ChiefComplaint" placeholder="" name="ChiefComplaint" onchange="DataEntry('patientHistoryIcon')"></textarea>
+                                                                    </div>
+                                                                </div>
+
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <div class="form-group">
+                                                                    <div class="col-md-3">
+                                                                        <label>H/O Present Illness</label>
+                                                                    </div>
+                                                                    <div class="col-md-9">
+                                                                        <textarea class="form-control form-element" id="PresentIllness" name="PresentIllness" placeholder="" onchange="DataEntry('patientHistoryIcon')"></textarea>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="row">
+                                                            <div class="col-md-6">
+                                                                <div class="form-group">
+                                                                    <div class="col-md-3">
+                                                                        <label>H/O Past Illness</label>
+                                                                    </div>
+                                                                    <div class="col-md-9">
+                                                                        <textarea class="form-control form-element" id="PastIllness" name="PastIllness" placeholder="" onchange="DataEntry('patientHistoryIcon')"></textarea>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-6">
+
+                                                                <div class="form-group">
+                                                                    <div class="col-md-3">
+                                                                        <label>Drug History</label>
+                                                                    </div>
+                                                                    <div class="col-md-9">
+                                                                        <textarea class="form-control form-element" id="MedicineHistory" placeholder="" onchange="DataEntry('patientHistoryIcon')"></textarea>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="row">
+                                                            <div class="col-md-6">
+                                                                <div class="form-group">
+                                                                    <div class="col-md-3">
+                                                                        <label>Past Investigation Records</label>
+                                                                    </div>
+                                                                    <div class="col-md-9">
+                                                                        <textarea class="form-control form-element" id="PastInvestigationRecord" name="PastInvestigationRecord" placeholder="" onchange="DataEntry('patientHistoryIcon')"></textarea>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <div class="form-group">
+                                                                    <div class="col-md-3">
+                                                                        <label>Remarks</label>
+                                                                    </div>
+                                                                    <div class="col-md-9">
+                                                                        <textarea class="form-control form-element" id="PatientHistoryRemarks" placeholder=""></textarea>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="row">
+                                                            <div class="col-md-6">
+                                                                <div class="form-group">
+                                                                    <div class="col-md-3">
+                                                                        <label>Weight</label>
+                                                                    </div>
+                                                                    <div class="col-md-9">
+                                                                        <input type="text" id="PatientWeight" name="PatientWeight" placeholder="" class="form-control form-element" onchange="DataEntry('patientHistoryIcon')" />
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <div class="form-group">
+                                                                    <div class="col-md-3">
+                                                                        <label>Blood Pressure</label>
+                                                                    </div>
+                                                                    <div class="col-md-9">
+                                                                        <input type="text" id="PatientBloodPressure" name="PatientBloodPressure" placeholder="" class="form-control form-element" onchange="DataEntry('patientHistoryIcon')" />
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="row" id="DivCropPatientInfoPosition">
+                                                            <div class="col-md-6">
+                                                                <div class="form-actions">
+                                                                    <button class="btn btn-blue" id="BtnPatientInfoPosition" onclick="initiateJcrop('PatientHistory')">Crop</button>
+                                                                    <button class="btn btn-warning" id="BtnDonePatientInfoPosition" onclick="commpleteCoordination('PatientHistory')">Select Co-ordination</button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row" id="divPatientHistoryCoordination">
+                                                            <div class="col-md-12">
+                                                                <div class="form-group">
+                                                                    <label>X1 <input type="text" class="form-control" name="xPH" id="xPH" size="4" /></label>
+                                                                    <label>Y1 <input type="text" class="form-control" name="yPH" id="yPH" size="4" /></label>
+                                                                    <label>X2 <input type="text" class="form-control" name="x2PH" id="x2PH" size="4" /></label>
+                                                                    <label>Y2 <input type="text" class="form-control" name="y2PH" id="y2PH" size="4" /></label>
+                                                                    <label>W <input type="text" class="form-control" name="wPH" id="wPH" size="4" /></label>
+                                                                    <label>H <input type="text" class="form-control" name="hPH" id="hPH" size="4" /></label>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-12">
+                                                                <div class="form-group">
+                                                                    <label>Co-ordination <input type="text" class="form-control" name="PatientHistoryCoordination" id="PatientHistoryCoordination" /></label>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </fieldset>
+
+                                                <fieldset>
+                                                    <legend><label style="float:left">Diagonosis</label>&nbsp;&nbsp;<i id="diagonosisIcon" class="fa fa-exclamation-circle fa-lg" style="color:red"></i><button style="float:right; width:30px;background:#FFF;border:none;font-size:larger;font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;color:green" id="labelDiagonosis" onclick="showHidePrescription('Diagonosis')"><b>+</b></button></legend>
+                                                    <div id="divDiagonosis" style="display:none">
+                                                        <div class="row">
+                                                            <div class="col-md-6">
+                                                                <div class="form-group">
+                                                                    <div class="col-md-3">
+                                                                        <label>General Examination</label>
+                                                                    </div>
+                                                                    <div class="col-md-9">
+                                                                        <textarea id="GeneralExamination" name="GeneralExamination" class="form-control form-element" placeholder="" onchange="DataEntry('diagonosisIcon')"></textarea>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <div class="form-group">
+                                                                    <div class="col-md-3">
+                                                                        <label>Systemic Examination</label>
+                                                                    </div>
+                                                                    <div class="col-md-9">
+                                                                        <textarea id="SystemicExamination" name="SystemicExamination" class="form-control form-element" placeholder="" onchange="DataEntry('diagonosisIcon')"></textarea>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-md-6">
+                                                                <div class="form-group">
+                                                                    <div class="col-md-3">
+                                                                        <label>Diagonosis</label>
+                                                                    </div>
+                                                                    <div class="col-md-9">
+                                                                        <textarea id="Diagonosis" name="Diagonosis" class="form-control form-element" placeholder="" onchange="DataEntry('diagonosisIcon')"></textarea>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <div class="form-group">
+                                                                    <div class="col-md-3">
+                                                                        <label>Remarks</label>
+                                                                    </div>
+                                                                    <div class="col-md-9">
+                                                                        <textarea id="DiagonosisRemarks" name="DiagonosisRemarks" class="form-control form-element" placeholder=""></textarea>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="row" id="DivCropDiagonosisPosition">
+                                                            <div class="col-md-6">
+                                                                <div class="form-actions">
+                                                                    <button class="btn btn-blue" id="BtnPatientInfoPosition" onclick="initiateJcrop('Diagonosis')">Crop</button>
+                                                                    <button class="btn btn-warning" id="BtnDonePatientInfoPosition" onclick="commpleteCoordination('Diagonosis')">Select Co-ordination</button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row" id="divDiagonosisCoordination">
+                                                            <div class="col-md-12">
+                                                                <div class="form-group">
+                                                                    <label>X1 <input type="text" class="form-control" name="xDI" id="xDI" size="4" /></label>
+                                                                    <label>Y1 <input type="text" class="form-control" name="yDI" id="yDI" size="4" /></label>
+                                                                    <label>X2 <input type="text" class="form-control" name="x2DI" id="x2DI" size="4" /></label>
+                                                                    <label>Y2 <input type="text" class="form-control" name="y2DI" id="y2DI" size="4" /></label>
+                                                                    <label>W <input type="text" class="form-control" name="wDI" id="wDI" size="4" /></label>
+                                                                    <label>H <input type="text" class="form-control" name="hDI" id="hDI" size="4" /></label>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-12">
+                                                                <div class="form-group">
+                                                                    <label>Co-ordination <input type="text" class="form-control" name="DiagonosisCoordination" id="DiagonosisCoordination" /></label>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                </fieldset>
+
+                                                <fieldset>
+                                                    <legend><label style="float:left">Medicines</label>&nbsp;&nbsp;<i id="medicineIcon" class="fa fa-exclamation-circle fa-lg" style="color:red"></i><button style="float:right; width:30px;background:#FFF;border:none;font-size:larger;font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;color:green" id="labelMedicines" onclick="showHidePrescription('Medicines')"><b>+</b></button></legend>
+                                                    <div id="divMedicines" style="display:none">
+                                                        <div class="row">
+                                                            <div class="col-md-4 collapse">
+                                                                <div class="form-group">
+                                                                    <div class="col-md-4 control-label">
+                                                                        Category
+                                                                    </div>
+                                                                    <div class="col-md-8 validation">
+                                                                        <select class="form-element" id="MedicineCategoryID" name="MedicineCategoryID" style="width: 100%"></select>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="col-md-6">
+                                                                <div class="form-group">
+                                                                    <div class="col-md-9 validation">
+                                                                        <input type="text" id="MedicineName" class="form-control" list="json-datalist" placeholder="Type Medicine Name" oninput="loadDataByMedicineName()">
+                                                                        <datalist id="json-datalist"></datalist>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-6 collapse">
+                                                                <div class="form-group">
+                                                                    <div class="col-md-3 control-label">
+                                                                        Instruction
+                                                                    </div>
+                                                                    <div class="col-md-9">
+                                                                        <input type="text" id="Instruction" class="form-control" oninput="loadDataForInstruction()" list="json-datalistNotes" placeholder="Type Instruction">
+                                                                        <datalist id="json-datalistNotes"></datalist>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <button class="btn btn-blue" data-style="expand-left" id="BtnAddMedicine" type="button"><i class="fa fa-plus"></i>&nbsp; Add To List</button>
+                                                                <button class="btn btn-danger" data-style="expand-left" id="BtnRemoveMedicine" type="button"><i class="fa fa-times"></i>&nbsp; Remove</button>
+                                                            </div>
+                                                        </div>
+
+
+                                                        <br />
+
+                                                        <div class="col-md-13">
+                                                            <fieldset>
+                                                                <div class="table-responsive" style="overflow:auto">
+                                                                    <table class="table table-striped medicine-list" id="medicineTable" style="overflow:scroll">
+                                                                        <tr style="color: #336699; text-align: center">
+                                                                            <td class="collapse"><b>Sl No</b></td>
+                                                                            <td style="width:100px"><b>Medicine</b></td>
+                                                                            <td class="collapse" style="width:100px"><b>MedicineID</b></td>
+                                                                            <td style="width:100px"><b>Strength</b></td>
+                                                                            <td style="width:100px"><b>Frequency</b></td>
+                                                                            <td style="width:100px"><b>No of Medicine</b></td>
+                                                                            <td style="width:100px"><b>No of Days</b></td>
+                                                                            <td style="width:100px"><b>Duration</b></td>
+                                                                            <td style="width:100px"><b>Duration (In Days)</b></td>
+                                                                            <td class="collapse"><b>Quantity</b></td>
+                                                                            <td style="width:100px"><b>Instruction</b></td>
+                                                                        </tr>
+
+                                                                    </table>
+
+                                                                </div>
+                                                            </fieldset>
+                                                        </div>
+
+                                                        <div class="row">
+                                                            <div class="col-md-6">
+                                                                <div class="form-actions">
+                                                                    <button class="btn btn-blue" id="BtnPatientInfoPosition" onclick="initiateJcrop('Medicines')">Crop</button>
+                                                                    <button class="btn btn-warning" id="BtnDonePatientInfoPosition" onclick="commpleteCoordination('Medicines')">Select Co-ordination</button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row" id="divMedicinesCoordination">
+                                                            <div class="col-md-12">
+                                                                <div class="form-group">
+                                                                    <label>X1 <input type="text" class="form-control" name="xM" id="xM" size="4" /></label>
+                                                                    <label>Y1 <input type="text" class="form-control" name="yM" id="yM" size="4" /></label>
+                                                                    <label>X2 <input type="text" class="form-control" name="x2M" id="x2M" size="4" /></label>
+                                                                    <label>Y2 <input type="text" class="form-control" name="y2M" id="y2M" size="4" /></label>
+                                                                    <label>W <input type="text" class="form-control" name="wM" id="wM" size="4" /></label>
+                                                                    <label>H <input type="text" class="form-control" name="hM" id="hM" size="4" /></label>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-12">
+                                                                <div class="form-group">
+                                                                    <label>Co-ordination <input type="text" class="form-control" name="MedicinesCoordination" id="MedicinesCoordination" /></label>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </fieldset>
+
+                                                <fieldset>
+                                                    <legend><label style="float:left">Lab Investigation</label>&nbsp;&nbsp;<i id="labIcon" class="fa fa-exclamation-circle fa-lg" style="color:red"></i><button style="float:right; width:30px;background:#FFF;border:none;font-size:larger;font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;color:green" id="labelLab" onclick="showHidePrescription('Lab')"><b>+</b></button></legend>
+                                                    <div id="divLab" style="display:none">
+                                                        <div class="row">
+                                                            <div class="form-group">
+                                                                <div class="col-md-4 control-label">
+                                                                    Recemmended Test Center
+                                                                </div>
+                                                                <div class="col-md-8">
+                                                                    <select id="RecommendedTestCenterID" class="form-control"></select>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-md-6">
+                                                                <div class="form-group">
+                                                                    <div class="col-md-9 validation">
+                                                                        <input type="text" id="TestName" class="form-control" list="json-datalistLabInvestigation" placeholder="Type Investigation Name" oninput="loadDataByLabInvestigationName()">
+                                                                        <datalist id="json-datalistLabInvestigation"></datalist>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <button class="btn btn-blue" data-style="expand-left" id="BtnAddLabInvestigation" type="button"><i class="fa fa-plus"></i>&nbsp; Add To List</button>
+                                                                <button class="btn btn-danger" data-style="expand-left" id="BtnRemoveLabInvestigation" type="button"><i class="fa fa-times"></i>&nbsp; Remove</button>
+                                                            </div>
+                                                        </div>
+
+
+                                                        <div class="col-md-13">
+                                                            <fieldset>
+                                                                <div class="table-responsive">
+                                                                    <table class="table table-striped LabInvestigation-list" id="LabInvestigationTable">
+                                                                        <tr style="color: #336699; text-align: center">
+                                                                            <td class="collapse"><b>Sl No</b></td>
+                                                                            <td><b>Investigation</b></td>
+                                                                            <td class="collapse"><b>Test ID</b></td>
+                                                                            <td><b>Instruction</b></td>
+                                                                        </tr>
+                                                                    </table>
+                                                                </div>
+                                                            </fieldset>
+                                                        </div>
+
+                                                        <div class="row">
+                                                            <div class="col-md-6">
+                                                                <div class="form-actions">
+                                                                    <button class="btn btn-blue" id="BtnPatientInfoPosition" onclick="initiateJcrop('Lab')">Crop</button>
+                                                                    <button class="btn btn-warning" id="BtnDonePatientInfoPosition" onclick="commpleteCoordination('Lab')">Select Co-ordination</button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row" id="divLabCoordination">
+                                                            <div class="col-md-12">
+                                                                <div class="form-group">
+                                                                    <label>X1 <input type="text" class="form-control" name="xL" id="xL" size="4" /></label>
+                                                                    <label>Y1 <input type="text" class="form-control" name="yL" id="yL" size="4" /></label>
+                                                                    <label>X2 <input type="text" class="form-control" name="x2L" id="x2L" size="4" /></label>
+                                                                    <label>Y2 <input type="text" class="form-control" name="y2L" id="y2L" size="4" /></label>
+                                                                    <label>W <input type="text" class="form-control" name="wL" id="wL" size="4" /></label>
+                                                                    <label>H <input type="text" class="form-control" name="hL" id="hL" size="4" /></label>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-12">
+                                                                <div class="form-group">
+                                                                    <label>Co-ordination <input type="text" class="form-control" name="LabCoordination" id="LabCoordination" /></label>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                    </div>
+                                                </fieldset>
+
+                                                <fieldset>
+                                                    <legend><label style="float:left">Others</label>&nbsp;&nbsp;<i id="othersIcon" class="fa fa-exclamation-circle fa-lg" style="color:red"></i><button style="float:right; width:30px;background:#FFF;border:none;font-size:larger;font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;color:green" id="labelOthers" onclick="showHidePrescription('Others')"><b>+</b></button></legend>
+                                                    <div id="divOthers" style="display:none">
+                                                        <div class="row">
+                                                            <div class="col-md-6">
+                                                                <div class="form-group">
+                                                                    <div class="col-md-3">
+                                                                        <label>Restrictions</label>
+                                                                    </div>
+                                                                    <div class="col-md-9">
+                                                                        <textarea id="Restrictions" class="form-control" placeholder="" onchange="DataEntry('othersIcon')"></textarea>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <div class="form-group">
+                                                                    <div class="col-md-3">
+                                                                        <label>Advice</label>
+                                                                    </div>
+                                                                    <div class="col-md-9">
+                                                                        <textarea id="AdviceSelection" class="form-control" list="json-datalistAdviceSelection" placeholder="" @*oninput="loadAdvice()"*@ onchange="DataEntry('othersIcon')"></textarea>
+                                                                        @*<datalist id="json-datalistAdviceSelection"></datalist>*@
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="row">
+                                                            <div class="col-md-6">
+                                                                <div class="form-group">
+                                                                    <div class="col-md-3">
+                                                                        <label>Discount (Medicine)</label>
+                                                                    </div>
+                                                                    <div class="col-md-9">
+                                                                        <input type="text" id="DiscountMedicine" name="DiscountMedicine" class="form-control form-element" placeholder="" onkeypress="return decimal(event, this)" />
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="col-md-6">
+                                                                <div class="form-group">
+                                                                    <div class="col-md-3">
+                                                                        <label>Discount (Lab)</label>
+                                                                    </div>
+                                                                    <div class="col-md-9">
+                                                                        <input type="text" id="DiscountLab" name="DiscountLab" class="form-control form-element" placeholder="" onkeypress="return decimal(event, this)" />
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-md-6">
+                                                                <div class="form-group">
+                                                                    <div class="col-md-3">
+                                                                        <label>Prescription Date</label>
+                                                                    </div>
+                                                                    <div class="col-md-9 validation">
+                                                                        <div class="input-group">
+                                                                            <input type="text" id="PrescriptionDate" name="PrescriptionDate" class="form-control datepicker-allow-futuredate form-element" placeholder="" readonly="readonly" onchange="DataEntry('othersIcon')" />
+                                                                            <div class="input-group-addon">
+                                                                                <i class="fa fa-calendar"></i>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <div class="form-group">
+                                                                    <div class="col-md-3">
+                                                                        <label>Next Appointment Date</label>
+                                                                    </div>
+                                                                    <div class="col-md-9 validation">
+                                                                        <div class="input-group">
+                                                                            <input type="text" id="NextAppointmentDate" name="NextAppointmentDate" class="form-control datepicker-allow-futuredate form-element" placeholder="" readonly="readonly" onchange="DataEntry('othersIcon')" />
+                                                                            <div class="input-group-addon">
+                                                                                <i class="fa fa-calendar"></i>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-md-6">
+                                                                <div class="form-group">
+                                                                    <div class="col-md-3">
+                                                                        <label>Remarks</label>
+                                                                    </div>
+                                                                    <div class="col-md-9">
+                                                                        <textarea id="Remarks" class="form-control" placeholder=""></textarea>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <div class="form-group">
+                                                                    <div class="col-md-3">
+                                                                        <label>Next Appointment Time</label>
+                                                                    </div>
+                                                                    <div class="col-md-9">
+                                                                        <div class="input-group bootstrap-timepicker">
+                                                                            <input type="text" id="NextAppointmentTime" name="NextAppointmentTime" class="form-control timepicker-default" />
+                                                                            <span class="input-group-addon"><i class="fa fa-clock-o "></i></span>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        @*<div class="col-md-3">
+                                                                <div class="form-group">
+                                                                    <div class="col-md-12 validation">
+                                                                        <div class="input-group">
+                                                                            <input type="text" id="NextAppointmentTime" name="NextAppointmentTime" class="form-control" placeholder="Appointment Time" readonly="readonly" />
+
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>*@
+
+                                                        <div class="row">
+                                                            <div class="col-md-6">
+                                                                <div class="form-actions">
+                                                                    <button class="btn btn-blue" id="BtnPatientInfoPosition" onclick="initiateJcrop('Others')">Crop</button>
+                                                                    <button class="btn btn-warning" id="BtnDonePatientInfoPosition" onclick="commpleteCoordination('Others')">Select Co-ordination</button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row" id="divOthersCoordination">
+                                                            <div class="col-md-12">
+                                                                <div class="form-group">
+                                                                    <label>X1 <input type="text" class="form-control" name="xO" id="xO" size="4" /></label>
+                                                                    <label>Y1 <input type="text" class="form-control" name="yO" id="yO" size="4" /></label>
+                                                                    <label>X2 <input type="text" class="form-control" name="x2O" id="x2O" size="4" /></label>
+                                                                    <label>Y2 <input type="text" class="form-control" name="y2O" id="y2O" size="4" /></label>
+                                                                    <label>W <input type="text" class="form-control" name="wO" id="wO" size="4" /></label>
+                                                                    <label>H <input type="text" class="form-control" name="hO" id="hO" size="4" /></label>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-12">
+                                                                <div class="form-group">
+                                                                    <label>Co-ordination <input type="text" class="form-control" name="OthersCoordination" id="OthersCoordination" /></label>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                    </div>
+                                                </fieldset>
+
+                                                <fieldset>
+                                                    <legend><label style="float:left">Referral Information</label>&nbsp;&nbsp;<i id="referredIcon" class="fa fa-exclamation-circle fa-lg" style="color:red"></i><button style="float:right; width:30px;background:#FFF;border:none;font-size:larger;font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;color:green" id="labelReferral" onclick="showHidePrescription('Referral')"><b>+</b></button></legend>
+                                                    <div id="divReferral" style="display:none">
+                                                        <div class="row">
+                                                            <div class="col-md-6">
+                                                                <div class="form-group">
+                                                                    <div class="col-md-3">
+                                                                        <label>Consultant Name</label>
+                                                                    </div>
+                                                                    <div class="col-md-9">
+                                                                        <input type="text" id="ReferredConsultentName" name="ReferredConsultentName" placeholder="" class="form-control form-element" onchange="DataEntry('referredIcon')" />
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <div class="form-group">
+                                                                    <div class="col-md-3">
+                                                                        <label>Specialization</label>
+                                                                    </div>
+                                                                    <div class="col-md-9">
+                                                                        <input type="text" id="ReferredConsultentSpecialization" name="ReferredConsultentSpecialization" class="form-control form-element" placeholder="" />
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="row">
+                                                            <div class="col-md-6">
+                                                                <div class="form-group">
+                                                                    <div class="col-md-3">
+                                                                        <label>Chembar Address</label>
+                                                                    </div>
+                                                                    <div class="col-md-9">
+                                                                        <textarea id="ReferredConsultentChember" name="ReferredConsultentChember" placeholder="" class="form-control form-element"></textarea>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <div class="form-group">
+                                                                    <div class="col-md-3">
+                                                                        <label>Notes</label>
+                                                                    </div>
+                                                                    <div class="col-md-9">
+                                                                        <textarea id="ReferredConsultentNotes" name="ReferredConsultentNotes" placeholder="" class="form-control form-element"></textarea>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="row">
+                                                            <div class="col-md-6">
+                                                                <div class="form-actions">
+                                                                    <button class="btn btn-blue" id="BtnPatientInfoPosition" onclick="initiateJcrop('Referral')">Crop</button>
+                                                                    <button class="btn btn-warning" id="BtnDonePatientInfoPosition" onclick="commpleteCoordination('Referral')">Select Co-ordination</button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row" id="divReferralCoordination">
+                                                            <div class="col-md-12">
+                                                                <div class="form-group">
+                                                                    <label>X1 <input type="text" class="form-control" name="xR" id="xR" size="4" /></label>
+                                                                    <label>Y1 <input type="text" class="form-control" name="yR" id="yR" size="4" /></label>
+                                                                    <label>X2 <input type="text" class="form-control" name="x2R" id="x2R" size="4" /></label>
+                                                                    <label>Y2 <input type="text" class="form-control" name="y2R" id="y2R" size="4" /></label>
+                                                                    <label>W <input type="text" class="form-control" name="wR" id="wR" size="4" /></label>
+                                                                    <label>H <input type="text" class="form-control" name="hR" id="hR" size="4" /></label>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-12">
+                                                                <div class="form-group">
+                                                                    <label>Co-ordination <input type="text" class="form-control" name="ReferralCoordination" id="ReferralCoordination" /></label>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </fieldset>
+
+
+                                                <div class="form-actions">
+                                                    <div class="col-md-6">
+                                                        <button class="btn btn-orange" data-style="expand-left" id="BtnSkipRX" type="button"><i class="fa fa-fast-forward"></i>&nbsp; Skip</button>
+                                                        <button class="btn btn-primary" data-style="expand-left" id="BtnSaveRX" type="button"><i class="fa fa-save"></i>&nbsp; Update</button>
+                                                        <button class="btn btn-green" type="button" onclick="reset()"><i class="fa fa-refresh"></i>&nbsp;Clear</button>
+                                                    </div>
+                                                </div>
+                                                <br />
+                                            </div>
+                                        </div>
+                                        <br />
+
+
+
+
+
+                                    </div>
+                                </div>
+
+
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</body>
+
+
+<div id="DoctorModal" role="dialog" class="modal fade">
+
+    <div class="row">
+
+        <div class="col-md-6" style="float:right">
+            <div class="portlet box portlet-blue">
+                <div class="portlet-header">
+                    <div class="caption">Add Doctor's Inforation</div>
+                    <button class="close" data-dismiss="modal" style="color:#FFF;">x</button>
+                </div>
+
+                <div class="portlet-body">
+                    <div class="form-horizontal">
+                        <form name="frmDoctorModal" id="frmDoctorModal" action="javascript:;">
+                            <div class="form-group">
+                                <label class="col-md-2 control-label" for="ChemberName_Modal">
+                                    Doctor's Name
+                                </label>
+                                <div class="col-md-4 validation">
+                                    <input type="text" class="form-control" id="DoctorsName_Modal" name="DoctorsName_Modal" maxlength="500" />
+                                </div>
+                                <label class="col-md-2 control-label" for="Relationship_EECI">
+                                    Specialization
+                                </label>
+                                <div class="col-md-4">
+                                    <input type="text" class="form-control" id="Specialization_Modal" name="Specialization_Modal" />
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="col-md-2 control-label" for="ChemberName_Modal">
+                                    Designation
+                                </label>
+                                <div class="col-md-4 validation">
+                                    <input type="text" class="form-control" id="Designation_Modal" name="Designation_Modal" maxlength="50" />
+                                </div>
+                                <label class="col-md-2 control-label" for="Relationship_EECI">
+                                    BMDC Reg No
+                                </label>
+                                <div class="col-md-4">
+                                    <input type="text" class="form-control" id="BMDCRegNo_Modal" name="BMDCRegNo_Modal" />
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="col-md-2 control-label" for="ChemberName_Modal">
+                                    Chembar Name
+                                </label>
+                                <div class="col-md-4 validation">
+                                    <textarea type="text" class="form-control" id="ChemberName_Modal" name="ChemberName_Modal" maxlength="500"></textarea>
+                                </div>
+                                <label class="col-md-2 control-label" for="Relationship_EECI">
+                                    Address
+                                </label>
+                                <div class="col-md-4">
+                                    <textarea type="text" class="form-control" id="Address1_Modal" name="Address1_Modal"></textarea>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="col-md-2 control-label" for="ChemberName_Modal">
+                                    Contact No
+                                </label>
+                                <div class="col-md-4 validation">
+                                    <textarea type="text" class="form-control" id="ContactNo_Modal" name="ContactNo_Modal" maxlength="50"></textarea>
+                                </div>
+                                <label class="col-md-2 control-label" for="Relationship_EECI">
+                                    Visiting Hours
+                                </label>
+                                <div class="col-md-4">
+                                    <textarea type="text" class="form-control" id="VisitingHours_Modal" name="VisitingHours_Modal"></textarea>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <div class="col-md-offset-2 col-md-9">
+                                    <button class="btn btn-primary ladda-button" data-style="expand-left" id="BtnSaveDoctor_Modal" type="button"><i class="fa fa-save"></i>&nbsp; Save</button>
+                                    <button id="BtnReset_Modal" class="btn btn-green" type="button" onclick="resetModal()"><i class="fa fa-refresh"></i>&nbsp;Clear</button>
+                                </div>
+                            </div>
+
+
+                            <br />
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="panel-body" style="border: 1px solid; border-color: lightgray; border-radius: 5px;">
+                                        <div class="portlet box portlet-blue">
+                                            <div class="portlet-header">
+                                                <div class="caption">
+                                                    List of Doctors Againest This Prescription
+                                                </div>
+                                                <div class="tools">
+                                                    <i class="fa fa-chevron-up"></i>
+                                                </div>
+                                            </div>
+                                            <div class="portlet-body">
+                                                <div class="table-responsive" id="div-doctor-modal">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div id="ReportModal" role="dialog" class="modal fade">
+
+    <div class="row">
+
+        <div class="col-md-6" style="float:right">
+            <div class="portlet box portlet-blue">
+                <div class="portlet-header">
+                    <div class="caption">Report Rx</div>
+                    <button class="close" data-dismiss="modal" style="color:#FFF;">x</button>
+                </div>
+
+                <div class="portlet-body">
+                    <div class="form-horizontal">
+                        <form name="frmReportModal" id="frmReportModal" action="javascript:;">
+                            <div class="form-group">
+                                <label class="col-md-2 control-label" for="Relationship_EECI">
+                                    Reason
+                                </label>
+                                <div class="col-md-4">
+                                    <select class="form-control" id="ReportReason" name="ReportReason">
+                                        <option value="Poor Image Quality">Poor Image Quality</option>
+                                        <option value="Unclear Handwriting">Unclear Handwriting</option>
+                                        <option value="Invalid Rx">Invalid Rx</option>
+                                        <option value="Poor Angle">Poor Angle</option>
+                                        <option value="System Error">System Error</option>
+                                        <option value="Others">Others</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="col-md-2 control-label" for="ChemberName_Modal">
+                                    Remarks
+                                </label>
+                                <div class="col-md-10 validation">
+                                    <textarea class="form-control" id="ReportRemarks" name="ReportRemarks"></textarea>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <div class="col-md-offset-2 col-md-9">
+                                    <button class="btn btn-primary ladda-button" data-style="expand-left" id="BtnReport_Modal" type="button"><i class="fa fa-paper-plane"></i>&nbsp; Report</button>
+                                    <button id="BtnResetReport_Modal" class="btn btn-green" type="button" onclick="resetReportModal()"><i class="fa fa-refresh"></i>&nbsp;Close</button>
+                                </div>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@*@section scripts{
+        <script type="text/javascript" src="~/Areas/Prescription/Scripts/SmartRX.js"></script>
+        <script>
+            $(document).ready(function () {
+                SmartRX.init();
+            });
+        </script>
+    }*@
+
+<script>
+
+    var prescriptionList = [];
+    var labInvestigationList = [];
+    var currentSection = '';
+
+    $(document).ready(function () {
+
+        $('#BtnSkipRX').click(skip);
+        $('#BtnSaveRX').click(save);
+        $('#BtnReset').click(reset);
+        $('#BtnAddAdvice').click(addAdvice);
+        $('#BtnAddInstruction').click(addInstruction);
+        $('#BtnReport_Modal').click(reportRx);
+        $('#District').select2({
+            width: 'resolve'
+        });
+        $('#Area').select2({
+            width: 'resolve'
+        });
+        LoadDistrict();
+        LoadThana();
+        loadCombo();
+
+        $('#DepartmentID').select2({
+            width: 'resolve'
+        });
+
+        $('#SectionID').select2({
+            width: 'resolve'
+        });
+
+        $('#DepartmentID').change(function () {
+            var companyId = $('#CompanyID').val();
+            var departmentId = $('#DepartmentID').val();
+            if (departmentId) {
+                GetSections('SectionID', companyId, departmentId, true);
+            } else {
+                GetSections('SectionID', companyId, '%', true);
+            }
+        });
+
+        $('#District').change(function () {
+            LoadThana();
+        });
+
+        $('.timepicker-24hr').timepicker({
+            autoclose: true,
+            minuteStep: 1,
+            showSeconds: true,
+            showMeridian: false
+        });
+
+        $('.timepicker-default').timepicker();
+
+        $('#NextAppointmentTime').val('');
+        loadPrescription();
+    });
+
+    function loadCombo() {
+        var companyId = $('#CompanyID').val();
+        GetDepartments('DepartmentID', companyId, true);
+        GetSections('SectionID', companyId, '%', true);
+    };
+
+    function initiateJcrop(section) {
+        currentSection = '';
+        currentSection = section;
+        $('#iframepdf').Jcrop({ // we linking Jcrop to our image with id=cropbox1
+            // start off with jcrop-light class
+            bgOpacity: 0.5,
+            keySupport: false,
+            bgColor: 'white',
+            //minSize:[240,320],
+            //maxSize:[480,640],
+            onChange: updateCoords,
+            onSelect: updateCoords,
+            //height:160,
+            //width:120,
+            addClass: 'jcrop-normal'
+        }, function () {
+            api = this;
+            api.setSelect([0, 0, 0, 0]);
+            api.setOptions({ bgFade: true });
+            api.ui.selection.addClass('jcrop-selection');
+        });
+    };
+
+    function destroyJcrop() {
+        $('#iframepdf').data('Jcrop').destroy();
+        var url = $('#FilePath').val();
+        var site = url + '?toolbar=0&amp;navpanes=0&amp;scrollbar=0';
+        document.getElementById('iframepdf').src = site;
+    };
+
+    function commpleteCoordination(section) {
+        if (section == 'Chember') {
+            x = $('#xC').val();
+            y = $('#yC').val();
+            w = $('#wC').val();
+            h = $('#hC').val();
+            x2 = $('#x2C').val();
+            y2 = $('#y2C').val();
+
+            $('#ChemberCoordination').val(x + ',' + y + ',' + x2 + ',' + y2 + ',' + w + ',' + h);
+        } else if (section == 'Doctor') {
+            x = $('#xD').val();
+            y = $('#yD').val();
+            w = $('#wD').val();
+            h = $('#hD').val();
+            x2 = $('#x2D').val();
+            y2 = $('#y2D').val();
+
+            $('#DoctorCoordination').val(x + ',' + y + ',' + x2 + ',' + y2 + ',' + w + ',' + h);
+        } else if (section == 'PatientInfo') {
+            x = $('#xPI').val();
+            y = $('#yPI').val();
+            w = $('#wPI').val();
+            h = $('#hPI').val();
+            x2 = $('#x2PI').val();
+            y2 = $('#y2PI').val();
+
+            $('#PatientInfoCoordination').val(x + ',' + y + ',' + x2 + ',' + y2 + ',' + w + ',' + h);
+        } else if (section == 'PatientHistory') {
+            x = $('#xPH').val();
+            y = $('#yPH').val();
+            w = $('#wPH').val();
+            h = $('#hPH').val();
+            x2 = $('#x2PH').val();
+            y2 = $('#y2PH').val();
+
+            $('#PatientHistoryCoordination').val(x + ',' + y + ',' + x2 + ',' + y2 + ',' + w + ',' + h);
+        } else if (section == 'Diagonosis') {
+            x = $('#xDI').val();
+            y = $('#yDI').val();
+            w = $('#wDI').val();
+            h = $('#hDI').val();
+            x2 = $('#x2DI').val();
+            y2 = $('#y2DI').val();
+
+            $('#DiagonosisCoordination').val(x + ',' + y + ',' + x2 + ',' + y2 + ',' + w + ',' + h);
+        } else if (section == 'Medicines') {
+            x = $('#xM').val();
+            y = $('#yM').val();
+            w = $('#wM').val();
+            h = $('#hM').val();
+            x2 = $('#x2M').val();
+            y2 = $('#y2M').val();
+
+            $('#MedicinesCoordination').val(x + ',' + y + ',' + x2 + ',' + y2 + ',' + w + ',' + h);
+        } else if (section == 'Lab') {
+            x = $('#xL').val();
+            y = $('#yL').val();
+            w = $('#wL').val();
+            h = $('#hL').val();
+            x2 = $('#x2L').val();
+            y2 = $('#y2L').val();
+
+            $('#LabCoordination').val(x + ',' + y + ',' + x2 + ',' + y2 + ',' + w + ',' + h);
+        } else if (section == 'Others') {
+            x = $('#xO').val();
+            y = $('#yO').val();
+            w = $('#wO').val();
+            h = $('#hO').val();
+            x2 = $('#x2O').val();
+            y2 = $('#y2O').val();
+
+            $('#OthersCoordination').val(x + ',' + y + ',' + x2 + ',' + y2 + ',' + w + ',' + h);
+        } else if (section == 'Referral') {
+            x = $('#xR').val();
+            y = $('#yR').val();
+            w = $('#wR').val();
+            h = $('#hR').val();
+            x2 = $('#x2R').val();
+            y2 = $('#y2R').val();
+
+            $('#ReferralCoordination').val(x + ',' + y + ',' + x2 + ',' + y2 + ',' + w + ',' + h);
+        }
+    }
+
+    function updateCoords(c) {
+        if (currentSection == 'Chember') {
+            $('#divChemberCoordination').show();
+            $('#xC').val(c.x);
+            $('#yC').val(c.y);
+            $('#wC').val(c.w);
+            $('#hC').val(c.h);
+            $('#x2C').val(c.x2);
+            $('#y2C').val(c.y2);
+
+        } else if (currentSection == 'Doctor') {
+            $('#divDoctorCoordination').show();
+            $('#xD').val(c.x);
+            $('#yD').val(c.y);
+            $('#wD').val(c.w);
+            $('#hD').val(c.h);
+            $('#x2D').val(c.x2);
+            $('#y2D').val(c.y2);
+        } else if (currentSection == 'PatientInfo') {
+            $('#divPatientInfoCoordination').show();
+            $('#xPI').val(c.x);
+            $('#yPI').val(c.y);
+            $('#wPI').val(c.w);
+            $('#hPI').val(c.h);
+            $('#x2PI').val(c.x2);
+            $('#y2PI').val(c.y2);
+        } else if (currentSection == 'PatientHistory') {
+            $('#divPatientHistoryCoordination').show();
+            $('#xPH').val(c.x);
+            $('#yPH').val(c.y);
+            $('#wPH').val(c.w);
+            $('#hPH').val(c.h);
+            $('#x2PH').val(c.x2);
+            $('#y2PH').val(c.y2);
+        } else if (currentSection == 'Diagonosis') {
+            $('#divDiagonosisCoordination').show();
+            $('#xDI').val(c.x);
+            $('#yDI').val(c.y);
+            $('#wDI').val(c.w);
+            $('#hDI').val(c.h);
+            $('#x2DI').val(c.x2);
+            $('#y2DI').val(c.y2);
+        } else if (currentSection == 'Medicines') {
+            $('#divMedicinesCoordination').show();
+            $('#xM').val(c.x);
+            $('#yM').val(c.y);
+            $('#wM').val(c.w);
+            $('#hM').val(c.h);
+            $('#x2M').val(c.x2);
+            $('#y2M').val(c.y2);
+        } else if (currentSection == 'Lab') {
+            $('#divLabCoordination').show();
+            $('#xL').val(c.x);
+            $('#yL').val(c.y);
+            $('#wL').val(c.w);
+            $('#hL').val(c.h);
+            $('#x2L').val(c.x2);
+            $('#y2L').val(c.y2);
+        } else if (currentSection == 'Others') {
+            $('#divOthersCoordination').show();
+            $('#xO').val(c.x);
+            $('#yO').val(c.y);
+            $('#wO').val(c.w);
+            $('#hO').val(c.h);
+            $('#x2O').val(c.x2);
+            $('#y2O').val(c.y2);
+        } else if (currentSection == 'Referral') {
+            $('#divReferralCoordination').show();
+            $('#xR').val(c.x);
+            $('#yR').val(c.y);
+            $('#wR').val(c.w);
+            $('#hR').val(c.h);
+            $('#x2R').val(c.x2);
+            $('#y2R').val(c.y2);
+        }
+    };
+
+    function DataEntry(iconName) {
+        $("#" + iconName).attr('class', 'fa fa-check-square fa-lg');
+        $("#" + iconName).css('color', 'green');
+    };
+
+    function LoadDistrict() {
+        var data = {
+            companyId: $('#CompanyID').val()
+        }
+        $.ajax({
+            url: '/SmartRX/GetAllDistrict',
+            type: 'get',
+            async: false,
+            data: data,
+            success: function (res) {
+                var data = res;
+
+                $("#District").empty();
+                $("#District").get(0).options.length = 0;
+                $("#District").get(0).options[0] = new Option("---- Select -----", "");
+                if (data != null) {
+                    $.each(data, function (index, item) {
+                        $("#District").get(0).options[$("#District").get(0).options.length] = new Option(item.Text, item.Value);
+                    });
+                }
+            },
+            error: function () {
+            }
+        });
+    }
+
+    function zoom(x) {
+        var w = $(window).width();
+        var h = $(window).height();
+        var scale = 1;
+        if (x === -1) {
+            scale = scale * 1.1;
+            w = w * 0.9;
+            h = h * 0.9;
+            $("#iframepdf").width(w + "px");
+            $("#iframepdf").height(h + "px")
+        } else {
+            scale = scale * 0.9;
+            w = w * 1.1;
+            h = h * 1.1;
+            $("#iframepdf").width(w + "px");
+            $("#iframepdf").height(h + "px")
+        }
+
+        $('#iframepdf').css('transform', `scale(${scale})`);
+    }
+
+    function LoadThana() {
+        var data = {
+            companyId: $('#CompanyID').val(),
+            districtId: $('#District').val()
+        }
+        $.ajax({
+            url: '/SmartRX/GetAllThana',
+            type: 'get',
+            async: false,
+            data: data,
+            success: function (res) {
+                var data = res;
+
+                $("#Area").empty();
+                $("#Area").get(0).options.length = 0;
+                $("#Area").get(0).options[0] = new Option("----- Select -----", "");
+                if (data != null) {
+                    $.each(data, function (index, item) {
+                        $("#Area").get(0).options[$("#Area").get(0).options.length] = new Option(item.Text, item.Value);
+                    });
+                }
+            },
+            error: function () {
+            }
+        });
+    }
+
+    function showHidePrescription(text) {
+        var x = document.getElementById("div" + text);
+        if (x.style.display === "none") {
+            document.getElementById("divChember").style.display = "none";
+            document.getElementById('labelChember').innerHTML = '+';
+
+            document.getElementById("divDoctor").style.display = "none";
+            document.getElementById('labelDoctor').innerHTML = '+';
+
+            document.getElementById("divPatient").style.display = "none";
+            document.getElementById('labelPatient').innerHTML = '+';
+
+            document.getElementById("divPatientHistory").style.display = "none";
+            document.getElementById('labelPatientHistory').innerHTML = '+';
+
+            document.getElementById("divDiagonosis").style.display = "none";
+            document.getElementById('labelDiagonosis').innerHTML = '+';
+
+            document.getElementById("divMedicines").style.display = "none";
+            document.getElementById('labelMedicines').innerHTML = '+';
+
+            document.getElementById("divLab").style.display = "none";
+            document.getElementById('labelLab').innerHTML = '+';
+
+            document.getElementById("divOthers").style.display = "none";
+            document.getElementById('labelOthers').innerHTML = '+';
+
+            document.getElementById("divReferral").style.display = "none";
+            document.getElementById('labelReferral').innerHTML = '+';
+            x.style.display = "block";
+            document.getElementById('label' + text).innerHTML = '-';
+        } else {
+            x.style.display = "none";
+            document.getElementById('label' + text).innerHTML = '+';
+        }
+    };
+
+    function addAdvice() {
+        var newAdvice = $('#AdviceSelection').val() + '. ';
+        var oldAdvice = $('#Advice').val();
+        $('#Advice').val('');
+        if (oldAdvice) {
+            $('#Advice').val(oldAdvice + newAdvice);
+        }
+        else {
+            $('#Advice').val(newAdvice);
+        }
+        $('#AdviceSelection').val('');
+    };
+
+    function addInstruction() {
+        instructionCounter++;
+        var newInstruction = $('#Instruction').val();
+        newInstruction = newInstruction + '. ';
+        var oldInstruction = document.getElementsByName('Notes' + counter)[0].value;
+        document.getElementsByName('Notes' + counter)[0].value = '';
+        if (oldInstruction) {
+            document.getElementsByName('Notes' + counter)[0].value = oldInstruction + '#' + newInstruction;
+        } else {
+            document.getElementsByName('Notes' + counter)[0].value = newInstruction;
+        }
+
+        $('#Instruction').val('');
+    };
+
+    $('#BtnAddMedicine').click(function (event) {
+        var counter = 0;
+        var medicineTxt = $('#MedicineName').val();
+
+        if (!medicineTxt) {
+            ShowNotification(2, "Please enter medicine.");
+            $('#MedicineName').focus();
+            return;
+        }
+
+        if (medicineTxt) {
+            //$('#MedicineName').val('');
+            var medicineName = medicineTxt.substring(0, medicineTxt.indexOf("[") - 1);
+            var medicineOthers = ''
+            var medicineStrength = '';
+            var matches = medicineTxt.match(/\[(.*?)\]/);
+
+            if (matches) {
+                var medicineOthers = matches[1];
+            }
+            medicineStrength = medicineOthers.split(',')[0];
+            event.preventDefault();
+            counter++;
+            var newRow = jQuery('<tr><td class="collapse"><input type="text" readonly="readonly" class="form-control" value = "' + counter + '" name="slNo' +
+                counter +
+                '"/><td><input type="text" style="width:100px" class="form-control" id="MedicineName" value="' + medicineName + '" name="MedicineName' +
+                counter +
+                '"/><td class="collapse"><input type="text" style="width:100px" class="form-control" id="MedicineID" value="' + medicineOthers.split(',')[1] + '" name="MedicineID' +
+                counter +
+                '"/><td><input type="text" style="width:100px" id="Dose" class="form-control" value="' + medicineStrength + '" name="Dose' +
+                counter +
+                '"/><td><input type="text" style="width:100px" id="Frequency"  class="form-control" list="json-datalistDose" oninput="loadDataForDose()" name="Frequency' +
+                counter +
+                '"/><datalist id="json-datalistDose"></datalist><td><input type="text" id="DoseNumber" style="width:100px" Placeholder="Medicine" class="form-control" name="DoseNumber' +
+                counter +
+                '"/></td><td><input type="text" style="width:100px" id="DoseType"  class="form-control" onkeypress="return integer(event,this)" Placeholder="Per Days" name="DoseType' +
+                counter +
+                '"/></td><td><input type="text" style="width:100px" id="Duration" class="form-control" list="json-datalistDuration" Placeholder="In RX" oninput="loadDataForDuration()" name="Duration' +
+                counter +
+                '"/></td><td><input type="text" style="width:100px" id="DurationInDays"  class="form-control" onkeypress="return integer(event,this)" Placeholder="In Days" name="DurationInDays' +
+                counter +
+                '"/></td><td class="collapse"><input type="text" class="form-control" onkeypress="return decimal(event,this)" id="Quantity" name="Quantity' +
+                counter +
+                '"/><datalist id="json-datalistDuration"></datalist></td><td><input type="text"  id="Instruction" class="form-control" style="width:100px" list="json-datalistNotes" oninput="loadDataForInstruction()" name="Instruction' +
+                counter +
+                '"/></td></tr>');
+            jQuery('table.medicine-list').append(newRow);
+
+            DataEntry('medicineIcon');
+        } else {
+            ShowNotification(2, "Please enter medicine.");
+        }
+        //$('#MedicineName').val('');
+        //<select id="DoseType"  class="form-control" name="DoseType' +
+        //        counter +
+        //        '"><option value="day">Per Day</option><option value="week">Per Week</option><option value="2week">Per Two Week</option><option value="halfmonth">Per Half Month</option><option value="3week">Per 3 Week</option><option value="month">Per Month</option></select>
+    });
+
+    $('#BtnAddLabInvestigation').click(function (event) {
+        var counter = 0;
+        var TestName = $('#TestName').val();
+
+        if (!TestName) {
+            ShowNotification(2, "Please enter test name.");
+            $('#TestName').focus();
+            return;
+        }
+
+        if (TestName) {
+            var investigationName = TestName.substring(0, TestName.indexOf("[") - 1);
+            var matches = TestName.match(/\[(.*?)\]/);
+            var testId = '';
+            if (matches) {
+                var testId = matches[1];
+            }
+            event.preventDefault();
+            counter++;
+            var newRow = jQuery('<tr><td class="collapse"><input type="text" readonly="readonly" class="form-control" value = "' + counter + '" name="slNo' +
+                counter +
+                '"/><td><input type="text" readonly="readonly" class="form-control" id="TestName" value="' + investigationName + '" name="TestName' +
+                counter +
+                '"/><td class="collapse"><input type="text" readonly="readonly" class="form-control" id="TestID" value="' + testId + '" name="TestID' +
+                counter +
+                '"/><datalist id="json-datalistDuration"></datalist></td><td><input type="text"  id="Instruction" class="form-control"  name="Instruction' +
+                counter +
+                '"/></td></tr>');
+            jQuery('table.LabInvestigation-list').append(newRow);
+
+            DataEntry('labIcon');
+        } else {
+            ShowNotification(2, "Please select test.");
+        }
+        $('#TestName').val('');
+
+    });
+
+    $('#BtnRemoveMedicine').click(function (event) {
+        var table = document.getElementById('medicineTable');
+        var rowCount = table.rows.length;
+        if (rowCount < 2) {
+            ShowNotification(2, "No Row Available.");
+            return false;
+        }
+
+        $('#medicineTable tr:last').remove();
+        if (counter > 0) {
+            counter = counter - 1;
+        }
+    });
+
+    $('#BtnRemoveLabInvestigation').click(function (event) {
+        var table = document.getElementById('LabInvestigationTable');
+        var rowCount = table.rows.length;
+        if (rowCount < 2) {
+            ShowNotification(2, "No Row Available.");
+            return false;
+        }
+
+        $('#LabInvestigationTable tr:last').remove();
+        if (counter > 0) {
+            counter = counter - 1;
+        }
+    });
+
+    $('#BtnRemoveLab').click(function (event) {
+        var table = document.getElementById('labTable');
+        var rowCount = table.rows.length;
+        if (rowCount < 2) {
+            ShowNotification(2, "No Row Available.");
+            return false;
+        }
+
+        $('#labTable tr:last').remove();
+        if (labCounter > 0) {
+            labCounter = labCounter - 1;
+        }
+    });
+
+    $('#ChemberName').change(function () {
+        var companyId = $('#CompanyID').val();
+        var chemberName = $('#ChemberName').val();
+        var chemberId = '';
+        if (chemberName) {
+            if (chemberName.includes('_')) {
+                var array = chemberName.split('_');
+                chemberId = array[1];
+            }
+        } else {
+            return;
+        }
+
+        if (!chemberId) {
+            return;
+        }
+
+        var data = {
+            companyId: companyId,
+            chemberId: chemberId
+        };
+
+        $.ajax({
+            url: '/SmartRX/GetChemberDetails',
+            method: 'get',
+            dataType: 'json',
+            data: data,
+            success: function (res) {
+                if (res) {
+                    $('#Address1').val(res.Address1);
+                    $('#Address2').val(res.Address2);
+                    $('#Area').select2('val', res.Area);
+                    $('#District').select2('val', res.District);
+                    $('#PostalCode').val(res.PostalCode);
+                    $('#ContactNo').val(res.ContactNo);
+                    $('#VisitingHours').val(res.VisitingHours);
+                }
+            },
+            error: function () {
+
+            }
+
+        });
+    });
+
+    $('#DoctorName').change(function () {
+        var companyId = $('#CompanyID').val();
+        var doctorName = $('#DoctorName').val();
+        var doctorId = '';
+        if (doctorName) {
+            if (doctorName.includes('_')) {
+                var array = doctorName.split('_');
+                doctorId = array[1];
+            }
+        } else {
+            return;
+        }
+
+        if (!doctorId) {
+            return;
+        }
+
+        var data = {
+            companyId: companyId,
+            doctorId: doctorId
+        };
+
+        $.ajax({
+            url: '/SmartRX/GetDoctorDetails',
+            method: 'get',
+            dataType: 'json',
+            data: data,
+            success: function (res) {
+                if (res) {
+                    $('#DoctorSpecialization').val(res.Specialization);
+                    $('#DoctorDesignation').val(res.Designation);
+                    $('#BMDCRegistrationNo').val(res.BMDCRegNo);
+                }
+            },
+            error: function () {
+
+            }
+
+        });
+    });
+
+    $('#BtnAddDoctor').click(function () {
+        resetModal();
+        $('#ChemberName_Modal').val($('#ChemberName').val());
+        $('#Address1_Modal').val($('#Address1').val());
+        $('#ContactNo_Modal').val($('#ContactNo').val());
+        $('#VisitingHours_Modal').val($('#VisitingHours').val());
+        $('#DoctorModal').modal('show');
+    });
+
+    function resetModal() {
+        $('#ChemberName_Modal').val('');
+        $('#Address1_Modal').val('');
+        $('#ContactNo_Modal').val('');
+        $('#VisitingHours_Modal').val('');
+    };
+
+    function loadDataByMedicineName() {
+        var dataList = document.getElementById('json-datalist');
+
+        var companyId = $('#CompanyID').val();
+        var text = $('#MedicineName').val();
+
+        var data = {
+            companyId: companyId,
+            text: text
+        };
+        //$('#MedicineName').empty();
+
+        if (text.length > 2) {
+            $.ajax({
+                url: '/SmartRX/GetAllMedicineByText',
+                contentType: 'application/json;charset=utf-8',
+                method: 'get',
+                dataType: 'json',
+                data: data,
+                success: function (res) {
+                    dataList.innerHTML = '';
+                    if (res) {
+                        for (var i = 0; i < res.length; i++) {
+                            var option = document.createElement('option');
+                            option.value = res[i].ProductName;
+                            dataList.appendChild(option);
+                        }
+                    }
+                },
+                error: function () {
+
+                }
+
+            });
+        }
+    };
+
+    function loadDataByLabInvestigationName() {
+        var dataList = document.getElementById('json-datalistLabInvestigation');
+
+        var companyId = $('#CompanyID').val();
+        var text = $('#TestName').val();
+
+        var data = {
+            companyId: companyId,
+            text: text
+        };
+
+        if (text.length > 1) {
+            $.ajax({
+                url: '/SmartRX/GetAllLabInvestigationByText',
+                contentType: 'application/json;charset=utf-8',
+                method: 'get',
+                dataType: 'json',
+                data: data,
+                success: function (res) {
+                    dataList.innerHTML = '';
+                    if (res) {
+                        for (var i = 0; i < res.length; i++) {
+                            var option = document.createElement('option');
+                            option.value = res[i].ProductName;
+                            dataList.appendChild(option);
+                        }
+                    }
+                },
+                error: function () {
+
+                }
+
+            });
+        }
+    };
+
+    function loadAdvice() {
+
+        var dataList = document.getElementById('json-datalistAdviceSelection');
+        var companyId = $('#CompanyID').val();
+        var text = $('#AdviceSelection').val();
+
+        var data = {
+            companyId: companyId,
+            text: text
+        };
+        //$('#MedicineName').empty();
+
+        if (text.length > 1) {
+            $.ajax({
+                url: '/SmartRX/GetAllAdviceByText',
+                contentType: 'application/json;charset=utf-8',
+                method: 'get',
+                dataType: 'json',
+                data: data,
+                success: function (res) {
+                    dataList.innerHTML = '';
+                    if (res) {
+                        for (var i = 0; i < res.length; i++) {
+                            var option = document.createElement('option');
+                            option.value = res[i].Advice;
+                            dataList.appendChild(option);
+                        }
+                    }
+                },
+                error: function () {
+
+                }
+
+            });
+        }
+
+    };
+
+    function loadDataForDose() {
+
+        var dataList = document.getElementById('json-datalistDose');
+        dataList.innerHTML = '';
+
+        var data = {
+            '0+0+1': '0+0+1',
+            '1+0+0': '1+0+0',
+            '0+1+0': '0+1+0',
+            '0+1+1': '0+1+1',
+            '1+0+1': '1+0+1',
+            '1+1+0': '1+1+0',
+            '1+1+1': '1+1+1',
+            '০+০+১': '০+০+১',
+            '১+০+০': '১+০+০',
+            '০+১+০': '০+১+০',
+            '০+১+১': '০+১+১',
+            '১+০+১': '১+০+১',
+            '১+১+০': '১+১+০',
+            '১+১+১': '১+১+১',
+            '১ ফোঁটা করে দিনে ৩ বার দুই নাকে': '১ ফোঁটা করে দিনে ৩ বার দুই নাকে',
+            '১ ফোঁটা করে দিনে ৩ বার দুই চোখে': '১ ফোঁটা করে দিনে ৩ বার দুই চোখে',
+            '১ চামচ করে': '১ চামচ করে'
+        };
+
+        for (i in data) {
+            var option = document.createElement('option');
+            option.value = data[i];
+            dataList.appendChild(option);
+        }
+    };
+
+    function loadDataForDuration() {
+
+        var dataList = document.getElementById('json-datalistDuration');
+        dataList.innerHTML = '';
+
+        var data = {
+            '৩ দিন': '৩ দিন',
+            '৭ দিন': '৭ দিন',
+            '১৪ দিন': '১৪ দিন',
+            '১ মাস': '১ মাস',
+            '২ মাস': '২ মাস',
+            '৩ মাস': '৩ মাস',
+            'চলবে': 'চলবে',
+            '3 Days': '3 Days',
+            '7 Days': '7 Days',
+            '14 Days': '14 Days',
+            '21 Days': '21 Days',
+            '30 Days': '30 Days',
+            '2 Months': '2 Months',
+            '3 Months': '3 Months',
+            'Continue': 'Continue'
+        };
+
+        for (i in data) {
+            var option = document.createElement('option');
+            option.value = data[i];
+            dataList.appendChild(option);
+        }
+    };
+
+    function loadDataForInstruction() {
+
+        var dataList = document.getElementById('json-datalistNotes');
+        dataList.innerHTML = '';
+
+        var data = {
+            'খাবার আগে': 'খাবার আগে',
+            'খাবার পরে': 'খাবার পরে',
+            'খাবার আগে ঝাঁকিয়ে নিবেন': 'খাবার আগে ঝাঁকিয়ে নিবেন',
+        };
+
+        for (i in data) {
+            var option = document.createElement('option');
+            option.value = data[i];
+            dataList.appendChild(option);
+        }
+    };
+
+    function loadDataByChemberName() {
+        var dataList = document.getElementById('json-datalist-chember');
+
+        var companyId = $('#CompanyID').val();
+        var text = $('#ChemberName').val();
+        var data = {
+            companyId: companyId,
+            text: text
+        };
+        //$('#MedicineName').empty();
+
+        if (text.length > 1) {
+            $.ajax({
+                url: '/SmartRX/GetAllChemberByText',
+                contentType: 'application/json;charset=utf-8',
+                method: 'get',
+                dataType: 'json',
+                data: data,
+                success: function (res) {
+                    dataList.innerHTML = '';
+                    if (res) {
+                        for (var i = 0; i < res.length; i++) {
+                            var option = document.createElement('option');
+                            option.value = res[i].ProductName;
+                            dataList.appendChild(option);
+                        }
+                    }
+                },
+                error: function () {
+
+                }
+
+            });
+        }
+    };
+
+    function loadDataByDoctorsName() {
+        var dataList = document.getElementById('json-datalist-doctor');
+
+        var companyId = $('#CompanyID').val();
+        var chemberName = $('#ChemberName').val();
+        var chemberId = '';
+        if (chemberName) {
+            if (chemberName.includes('_')) {
+                var array = chemberName.split('_');
+                chemberId = array[1];
+            }
+        }
+        var text = $('#DoctorName').val();
+
+        var data = {
+            companyId: companyId,
+            chemberId: chemberId,
+            text: text
+        };
+        //$('#MedicineName').empty();
+
+        var textLength = 2;
+
+        if (chemberId) {
+            textLength = 0;
+        }
+
+        if (text.length > textLength) {
+            $.ajax({
+                url: '/SmartRX/GetAllDoctorsByText',
+                contentType: 'application/json;charset=utf-8',
+                method: 'get',
+                dataType: 'json',
+                data: data,
+                success: function (res) {
+                    dataList.innerHTML = '';
+                    if (res) {
+                        for (var i = 0; i < res.length; i++) {
+                            var option = document.createElement('option');
+                            option.value = res[i].ProductName;
+                            dataList.appendChild(option);
+                        }
+                    }
+                },
+                error: function () {
+
+                }
+
+            });
+        }
+    };
+
+    function validationInit() {
+
+        $('#' + frmName).bootstrapValidator({
+            message: 'This value is not valid',
+            feedbackIcons: {
+                //valid: 'glyphicon glyphicon-ok',
+                invalid: 'glyphicon glyphicon-remove',
+                validating: 'glyphicon glyphicon-refresh'
+            },
+            fields: {
+                PatientName: {
+                    group: '.validation',
+                    validators: {
+                        notEmpty: {
+                            message: "This field can't be empty"
+                        }
+                    }
+                }
+            }
+        });
+
+    };
+
+    function resetValidation() {
+        $('#' + frmName).data('bootstrapValidator').resetForm(true);
+    };
+
+    function save() {
+
+        getDataFromDataTable();
+        getDataFromDataTableForLabInvestigation();
+
+        var CompanyID = $('#CompanyID').val();
+        var UserID = $('#UserID').val();
+        var PrescriptionID = $('#PrescriptionID').val();
+        var ChemberName = $('#ChemberName').val();
+        if (ChemberName) {
+            if (ChemberName.includes('_')) {
+                var array = ChemberName.split('_');
+                ChemberName = array[0];
+            }
+        }
+        var FilePath = $('#FilePath').val();
+        if (FilePath) {
+            if (FilePath.includes('#')) {
+                var array = FilePath.split('#');
+                FilePath = array[0];
+            }
+        }
+        var ContactNo = $('#ContactNo').val();
+        var Address1 = $('#Address1').val();
+        var Address2 = $('#Address2').val();
+        var Area = $('#Area').val();
+        var District = $('#District').val();
+        var PostalCode = $('#PostalCode').val();
+        var VisitingHours = $('#VisitingHours').val();
+        var ChemberRemarks = $('#ChemberRemarks').val();
+        var DoctorName = $('#DoctorName').val();
+        if (DoctorName) {
+            if (DoctorName.includes('_')) {
+                var array = DoctorName.split('_');
+                DoctorName = array[0];
+            }
+        }
+        var DoctorSpecialization = $('#DoctorSpecialization').val();
+        var DoctorDepartment = $('#DoctorDepartment').val();
+        var DoctorDesignation = $('#DoctorDesignation').val();
+        var BMDCRegistrationNo = $('#BMDCRegistrationNo').val();
+        var DoctorRemarks = $('#DoctorRemarks').val();
+        var PatientName = $('#PatientName').val();
+        var Age = $('#Age').val();
+        var Gender = $('#Gender').val();
+        var BloodGroup = $('#BloodGroup').val();
+        var PatientAddress = $('#PatientAddress').val();
+        var PatientContactNo = $('#PatientContactNo').val();
+        var PatientWeight = $('#PatientWeight').val();
+        var PatientBloodPressure = $('#PatientBloodPressure').val();
+        var ChiefComplaint = $('#ChiefComplaint').val();
+        var PresentIllness = $('#PresentIllness').val();
+        var PastIllness = $('#PastIllness').val();
+        var MedicineHistory = $('#MedicineHistory').val();
+        var PastInvestigationRecord = $('#PastInvestigationRecord').val();
+        var PatientHistoryRemarks = $('#PatientHistoryRemarks').val();
+        var GeneralExamination = $('#GeneralExamination').val();
+        var SystemicExamination = $('#SystemicExamination').val();
+        var Diagonosis = $('#Diagonosis').val();
+        var DiagonosisRemarks = $('#DiagonosisRemarks').val();
+        var Remarks = $('#Remarks').val();
+        var Restrictions = $('#Restrictions').val();
+        var Advice = $('#AdviceSelection').val();
+        var DiscountMedicine = $('#DiscountMedicine').val();
+        var DiscountLab = $('#DiscountLab').val();
+        var NextAppointmentDate = $('#NextAppointmentDate').val();
+        var NextAppointmentTime = $('#NextAppointmentTime').val();
+        var PrescriptionDate = $('#PrescriptionDate').val();
+        var ReferredConsultentName = $('#ReferredConsultentName').val();
+        var ReferredConsultentSpecialization = $('#ReferredConsultentSpecialization').val();
+        var ReferredConsultentChember = $('#ReferredConsultentChember').val();
+        var ReferredConsultentNotes = $('#ReferredConsultentNotes').val();
+        var ChemberCoordination = $('#ChemberCoordination').val();
+        var DoctorCoordination = $('#DoctorCoordination').val();
+        var PatientCoordination = $('#PatientCoordination').val();
+        var PatientHistoryCoordination = $('#PatientHistoryCoordination').val();
+        var DiagonosisCoordination = $('#DiagonosisCoordination').val();
+        var MedicineCoordination = $('#MedicineCoordination').val();
+        var LabInvestigationCoordination = $('#LabInvestigationCoordination').val();
+        var OthersCoordination = $('#OthersCoordination').val();
+        var ReferralCoordination = $('#ReferralCoordination').val();
+        var DepartmentID = $('#DepartmentID').select2('val');
+
+        var SectionIDArray = [];
+        var SectionID = '';
+        SectionIDArray = $('#SectionID').val();
+        if (SectionIDArray) {
+            $.each(SectionIDArray, function (index) {
+                SectionID = SectionID + SectionIDArray[index] + ',';
+            });
+        }
+
+        if (SectionID) {
+            SectionID = SectionID.substring(0, SectionID.length - 1);
+        }
+
+        if (!PatientName) {
+            ShowNotification(2, 'Please enter Patient Name.');
+            $('#PatientName').focus();
+            return;
+        }
+
+        var url = 'SmartRXUpdate/Save';
+        var list = JSON.stringify({
+            'CompanyID': CompanyID, 'UserID': UserID, 'PrescriptionID': PrescriptionID, 'FilePath': FilePath, 'ChemberName': ChemberName, 'ContactNo': ContactNo, 'Address1': Address1, 'Address2': Address2, 'Area': Area, 'District': District, 'PostalCode': PostalCode, 'VisitingHours': VisitingHours, 'ChemberRemarks': ChemberRemarks,
+            'DoctorName': DoctorName, 'DoctorSpecialization': DoctorSpecialization, 'DoctorDepartment': DoctorDepartment, 'DoctorDesignation': DoctorDesignation, 'BMDCRegistrationNo': BMDCRegistrationNo, 'DoctorRemarks': DoctorRemarks,
+            'PatientName': PatientName, 'Age': Age, 'Gender': Gender, 'BloodGroup': BloodGroup, 'PatientAddress': PatientAddress, 'PatientContactNo': PatientContactNo, 'PatientWeight': PatientWeight, 'PatientBloodPressure': PatientBloodPressure,
+            'ChiefComplaint': ChiefComplaint, 'PresentIllness': PresentIllness, 'PastIllness': PastIllness, 'MedicineHistory': MedicineHistory, 'PastInvestigationRecord': PastInvestigationRecord, 'PatientHistoryRemarks': PatientHistoryRemarks,
+            'GeneralExamination': GeneralExamination, 'SystemicExamination': SystemicExamination, 'Diagonosis': Diagonosis, 'DiagonosisRemarks': DiagonosisRemarks, 'Remarks': Remarks,
+            'Restrictions': Restrictions, 'Advice': Advice, 'DiscountMedicine': DiscountMedicine, 'DiscountLab': DiscountLab, 'NextAppointmentDate': NextAppointmentDate, 'NextAppointmentTime': NextAppointmentTime,
+            'PrescriptionDate': PrescriptionDate, 'ReferredConsultentName': ReferredConsultentName, 'ReferredConsultentSpecialization': ReferredConsultentSpecialization,
+            'ReferredConsultentChember': ReferredConsultentChember, 'ReferredConsultentNotes': ReferredConsultentNotes, 'details': prescriptionList, 'lab': labInvestigationList,
+            'ChemberCoordination': ChemberCoordination, 'DoctorCoordination': DoctorCoordination, 'PatientCoordination': PatientCoordination, 'PatientHistoryCoordination': PatientHistoryCoordination,
+            'DiagonosisCoordination': DiagonosisCoordination, 'MedicineCoordination': MedicineCoordination, 'LabInvestigationCoordination': LabInvestigationCoordination, 'OthersCoordination': OthersCoordination, 'ReferralCoordination': ReferralCoordination, 'DepartmentID': DepartmentID, 'SectionID': SectionID
+        });
+
+        bootbox.confirm("Do you want to save this prescription?", function (result) {
+            if (result) {
+                $.ajax({
+                    url: url,
+                    contentType: 'application/json;charset=utf-8',
+                    method: 'post',
+                    dataType: 'json',
+                    data: list,
+                    success: function (data) {
+                        var vmMsg = data;
+                        window.ShowNotification(vmMsg.MessageType, vmMsg.CurrentMessage);
+                        window.close();
+                        window.open('@Url.Action("Index", "Dashboard", new { Area = "" })?moduleId=null &subModuleId=null');
+                        //Clear();
+                        //LoadEmployeeList();
+                        //$("#medicineTable").find("tr:gt(0)").remove();
+                        //loadCurrentPatientDetailData();
+                    },
+                    error: function () {
+
+                    }
+
+                });
+                replacedArray = [];
+            }
+        });
+
+    };
+
+    function skip() {
+        $('#ReportModal').modal('show');
+    };
+
+    function resetReportModal() {
+        $('#ReportModal').modal('hide');
+        $('#ReportReason').val('');
+        $('#ReportRemarks').val('');
+    };
+
+    function reportRx() {
+        var companyId = $('#CompanyID').val();
+        var userId = $('#UserID').val();
+        var prescriptionId = $('#PrescriptionID').val();
+        var reportReason = $('#ReportReason').val();
+        var reportDetails = $('#ReportRemarks').val();
+
+        var data = {
+            companyId: companyId,
+            userId: userId,
+            prescriptionId: prescriptionId,
+            reportReason: reportReason,
+            reportDetails: reportDetails
+        };
+
+        var url = '/SmartRX/ReportPrescription';
+
+        bootbox.confirm("Do you want to report this prescription?", function (result) {
+            if (result) {
+                $.ajax({
+                    url: '/SmartRX/ReportPrescription',
+                    method: 'post',
+                    data: data,
+                    success: function (data) {
+                        window.close();
+                        window.open('@Url.Action("Index", "Dashboard", new { Area = "" })?moduleId=null &subModuleId=null');
+
+                    },
+                    error: function () {
+
+                    }
+
+                });
+                replacedArray = [];
+            }
+        });
+    }
+
+    function reset() {
+        $('input[type=text]').val('');
+        $('input[type=hidden]').val('');
+        counter = 0;
+        labCounter = 0;
+        paramedicCounter = 0;
+        $("#medicineTable").find("tr:gt(0)").remove();
+        $("#labTable").find("tr:gt(0)").remove();
+        //resetValidation();
+        $('#PatientID').focus();
+        document.getElementById("divSidebar").style.overflow = "initial";
+        $('#NextAppointmentTime').val('');
+    };
+
+    function resetPrescription() {
+        $('#Rx').val('');
+        $('#Advice').val('');
+        $('#DiscountPercent').val('');
+        $('#MedicineCategoryID')[0].selectedIndex = 0;
+        document.getElementById('IsOperationAdviced').checked = false;
+        counter = 0;
+        labCounter = 0;
+        paramedicCounter = 0;
+        instructionCounter = 0;
+        $("#medicineTable").find("tr:gt(0)").remove();
+        $("#labTable").find("tr:gt(0)").remove();
+        $("#paramedicTable").find("tr:gt(0)").remove();
+        document.getElementById("prescriptionDiv").style.display = "none";
+        //resetValidation();
+        $('#PatientID').focus();
+
+    };
+
+    function getDataFromDataTable() {
+
+        prescriptionList = [];
+
+        var tableData = document.getElementById('medicineTable');
+
+        //var element = tableData.rows.item(row).cells[i];
+
+        var numberOfRows = tableData.rows.length;
+        for (var i = 1; i < numberOfRows; i += 1) {
+            var prescriptionListObj = new Object();
+            var row = tableData.rows[i];
+            for (c = 0; c < row.cells.length; c++) {
+                var element = row.cells[c];
+                if (element.childNodes[0].getAttribute('type') == 'text') {
+                    if (c == 1) {
+                        prescriptionListObj.MedicinName = element.childNodes[0].value;
+                    }
+                    if (c == 2) {
+                        prescriptionListObj.MedicinID = element.childNodes[0].value;
+                    }
+                    if (c == 3) {
+                        prescriptionListObj.Dose = element.childNodes[0].value;
+                    }
+                    if (c == 4) {
+                        prescriptionListObj.Frequency = element.childNodes[0].value;
+                    }
+                    if (c == 5) {
+                        prescriptionListObj.DoseNumber = element.childNodes[0].value;
+                    }
+                    if (c == 6) {
+                        prescriptionListObj.DoseType = element.childNodes[0].value;
+                    }
+                    if (c == 7) {
+                        prescriptionListObj.Duration = element.childNodes[0].value;
+                    }
+                    if (c == 8) {
+                        prescriptionListObj.DurationInDays = element.childNodes[0].value;
+                    }
+                    if (c == 10) {
+                        prescriptionListObj.Notes = element.childNodes[0].value;
+                    }
+                    if (c == 9) {
+                        prescriptionListObj.Quantity = element.childNodes[0].value;
+                    }
+                }
+
+            }
+            prescriptionList.push(prescriptionListObj);
+        }
+    };
+
+    function getDataFromDataTableForLabInvestigation() {
+
+        labInvestigationList = [];
+
+        var tableData = document.getElementById('LabInvestigationTable');
+
+        //var element = tableData.rows.item(row).cells[i];
+
+        var numberOfRows = tableData.rows.length;
+        for (var i = 1; i < numberOfRows; i += 1) {
+            var labListObj = new Object();
+            var row = tableData.rows[i];
+            for (c = 0; c < row.cells.length; c++) {
+                var element = row.cells[c];
+                if (element.childNodes[0].getAttribute('type') == 'text') {
+                    if (c == 1) {
+                        labListObj.Investigation = element.childNodes[0].value;
+                    }
+                    if (c == 2) {
+                        labListObj.TestID = element.childNodes[0].value;
+                    }
+                    if (c == 3) {
+                        labListObj.Instruction = element.childNodes[0].value;
+                    }
+                }
+
+            }
+            labInvestigationList.push(labListObj);
+        }
+    };
+
+    function loadPrescription() {
+        var companyId = $('#CompanyID').val();
+        var userId = $('#UserID').val();
+        var prescriptionId = $('#PrescriptionID').val();
+        var data = {
+            companyId: companyId,
+            userId: userId,
+            prescriptionId: prescriptionId
+        };
+        AjaxRequest('/SmartRXApproval/Get', 'get', data, false, false, function (res) {
+            if (res) {
+                $('#ChemberName').val(res.ChemberName);
+                $('#ContactNo').val(res.ContactNo);
+                $('#Address1').val(res.Address1);
+                $('#Address2').val(res.Address2);
+                $('#Area').select2('val', res.Area);
+                $('#District').select2('val', res.District);
+                $('#PostalCode').val(res.PostalCode);
+                $('#VisitingHours').val(res.VisitingHours);
+                $('#ChemberRemarks').val(res.ChemberRemarks);
+                $('#DoctorName').val(res.DoctorName);
+                $('#DoctorSpecialization').val(res.DoctorSpecialization);
+                $('#DoctorDepartment').val(res.DoctorDepartment);
+                $('#DoctorDesignation').val(res.DoctorDesignation);
+                $('#BMDCRegistrationNo').val(res.BMDCRegistrationNo);
+                $('#DoctorRemarks').val(res.DoctorRemarks);
+                $('#PatientName').val(res.PatientName);
+                $('#Age').val(res.Age);
+                $('#Gender').val(res.Gender);
+                $('#BloodGroup').val(res.BloodGroup);
+                $('#PatientAddress').val(res.PatientAddress);
+                $('#PatientContactNo').val(res.PatientContactNo);
+                $('#PatientWeight').val(res.PatientWeight);
+                $('#PatientBloodPressure').val(res.PatientBloodPressure);
+                $('#ChiefComplaint').val(res.ChiefComplaint);
+                $('#PresentIllness').val(res.PresentIllness);
+                $('#PastIllness').val(res.PastIllness);
+                $('#MedicineHistory').val(res.MedicineHistory);
+                $('#PastInvestigationRecord').val(res.PastInvestigationRecord);
+                $('#PatientHistoryRemarks').val(res.PatientHistoryRemarks);
+                $('#GeneralExamination').val(res.GeneralExamination);
+                $('#SystemicExamination').val(res.SystemicExamination);
+                $('#Diagonosis').val(res.Diagonosis);
+                $('#DiagonosisRemarks').val(res.DiagonosisRemarks);
+                $('#Remarks').val(res.Remarks);
+                $('#Restrictions').val(res.Restrictions);
+                $('#AdviceSelection').val(res.Advice);
+                $('#DiscountMedicine').val(res.DiscountMedicine);
+                $('#DiscountLab').val(res.DiscountLab);
+                $('#NextAppointmentDate').val(res.NextAppointmentDate);
+                $('#NextAppointmentTime').val(res.NextAppointmentTime);
+                $('#PrescriptionDate').val(res.PrescriptionDate);
+                $('#ReferredConsultentName').val(res.ReferredConsultentName);
+                $('#ReferredConsultentSpecialization').val(res.ReferredConsultentSpecialization);
+                $('#ReferredConsultentChember').val(res.ReferredConsultentChember);
+                $('#ReferredConsultentNotes').val(res.ReferredConsultentNotes);
+                $('#ChemberCoordination').val(res.ChemberCoordination);
+                $('#DoctorCoordination').val(res.DoctorCoordination);
+                $('#PatientCoordination').val(res.PatientCoordination);
+                $('#PatientHistoryCoordination').val(res.PatientHistoryCoordination);
+                $('#DiagonosisCoordination').val(res.DiagonosisCoordination);
+                $('#MedicineCoordination').val(res.MedicineCoordination);
+                $('#LabInvestigationCoordination').val(res.LabInvestigationCoordination);
+                $('#OthersCoordination').val(res.OthersCoordination);
+                $('#ReferralCoordination').val(res.ReferralCoordination);
+
+                loadMedicines();
+                loadLab();
+            }
+
+        });
+    };
+
+    function loadMedicines() {
+        var counter = 0;
+        var companyId = $('#CompanyID').val();
+        var userId = $('#UserID').val();
+        var prescriptionId = $('#PrescriptionID').val();
+
+        var data = {
+            companyId: companyId,
+            userId: userId,
+            prescriptionId: prescriptionId
+        };
+        AjaxRequest('/SmartRXApproval/GetMedicines', 'get', data, false, false, function (res) {
+            if (res) {
+                for (var i = 0; i < res.length; i++) {
+                    counter++;
+                    var newRow = jQuery('<tr><td class="collapse"><input type="text" readonly="readonly" class="form-control" value = "' + counter + '" name="slNo' +
+                    counter +
+                    '"/><td><input type="text" readonly="readonly" class="form-control" id="MedicineName" value="' + res[i].MedicinName + '" name="MedicineName' +
+                    counter +
+                    '"/><td class="collapse"><input type="text" readonly="readonly" class="form-control" id="MedicineID" value="' + res[i].MedicinID + '" name="MedicineName' +
+                    counter +
+                    '"/><td ><input type="text" id="Dose" class="form-control" value="' + res[i].Dose + '" name="Dose' +
+                    counter +
+                    '"/><td><input type="text" id="Frequency"  class="form-control" list="json-datalistDose" oninput="SmartRX.loadDataForDose()" value="' + res[i].Frequency + '" name="Frequency' +
+                    counter +
+                    '"/><datalist id="json-datalistDose"></datalist><td><input type="text" id="DoseNumber" style="width:100px" Placeholder="" class="form-control" value="' + res[i].DoseNumber + '" name="DoseNumber' +
+                    counter +
+                '   "/></td><td><input type="text" style="width:100px" id="DoseType"  class="form-control" onkeypress="return integer(event,this)" Placeholder="" value="' + res[i].DoseType + '" name="DoseType' +
+                    counter +
+                    '"/><datalist id="json-datalistDose"></datalist></td><td><input type="text" id="Duration" class="form-control" list="json-datalistDuration" oninput="SmartRX.loadDataForDuration()" value="' + res[i].Duration + '" name="Duration' +
+                    counter +
+                    '"/></td><td><input type="text" style="width:100px" id="DurationInDays"  class="form-control" onkeypress="return integer(event,this)" value="' + res[i].DurationInDays + '" name="DurationInDays' +
+                    counter +
+                    '"/></td><td class="collapse"><input type="text" class="form-control" onkeypress="return decimal(event,this)" id="Quantity" value="' + res[i].Quantity + '" name="Quantity' +
+                    counter +
+                    '"/><datalist id="json-datalistDuration"></datalist></td><td><input type="text"  id="Instruction" class="form-control" list="json-datalistNotes" oninput="SmartRX.loadDataForInstruction()" value="' + res[i].Notes + '" name="Instruction' +
+                    counter +
+                    '"/></td></tr>');
+                    jQuery('table.medicine-list').append(newRow);
+                }
+
+            }
+
+        });
+    };
+
+    function loadLab() {
+        var counter = 0;
+        var companyId = $('#CompanyID').val();
+        var userId = $('#UserID').val();
+        var prescriptionId = $('#PrescriptionID').val();
+
+        var data = {
+            companyId: companyId,
+            userId: userId,
+            prescriptionId: prescriptionId
+        };
+        AjaxRequest('/SmartRXApproval/GetLab', 'get', data, false, false, function (res) {
+            if (res) {
+                for (var i = 0; i < res.length; i++) {
+                    counter++;
+                    var newRow = jQuery('<tr><td class="collapse"><input type="text" readonly="readonly" class="form-control" value = "' + counter + '" name="slNo' +
+                    counter +
+                    '"/><td><input type="text" readonly="readonly" class="form-control" id="TestName" value="' + res[i].Investigation + '" name="TestName' +
+                    counter +
+                    '"/><td class="collapse"><input type="text" readonly="readonly" class="form-control" id="TestID" value="' + res[i].InvestigationID + '" name="TestName' +
+                    counter +
+                    '"/><td class="collapse"><input type="text" readonly="readonly" class="form-control" id="TestID" value="' + res[i].InvestigationID + '" name="TestID' +
+                    counter +
+                    '"/><datalist id="json-datalistDuration"></datalist></td><td><input type="text"  id="Instruction" class="form-control" value="' + res[i].Instruction + '"  name="Instruction' +
+                    counter +
+                    '"/></td></tr>');
+                    jQuery('table.LabInvestigation-list').append(newRow);
+                }
+
+            }
+
+        });
+    };
+
+</script>
+
+

@@ -1,0 +1,229 @@
+﻿@using Project.Core.Models.Security
+@using Utility.Models
+@{
+    var session = Session["Session"] as AppSession;
+    var permission = TempData["ScreenPermission"] as ScreenPermission;
+}
+
+
+<script id="templateCon" type="text/html">
+    <table class="table table-bordered table-striped table-hover" id="ConTable">
+        <thead>
+        <th class="collapse">CompanyID</th>
+        <th class="collapse">Chember ID</th>
+        <th class="collapse">Doctor ID</th>
+        <th>Doctors Name</th>
+        <th>Specialization</th>
+        <th>Designation</th>
+        <th>BMDC Reg No</th>
+        <th>ContactNo</th>
+        <th>Is Active</th>
+        <th>Remarks</th>
+        <th>Action</th>
+        <th>Action</th>
+
+        </thead>
+        <tbody>
+            {{#Model}}
+            <tr>
+                <td class="collapse"> {{CompanyID}}</td>
+                <td class="collapse"> {{ChemberID}}</td>
+                <td class="collapse"> {{DoctorID}}</td>
+                <td> {{DoctorsName}}</td>
+                <td> {{Specialization}}</td>
+                <td> {{Designation}}</td>
+                <td> {{BMDCRegNo}}</td>
+                <td> {{ContactNo}}</td>
+                <td>
+                    {{#IsActive}}
+                    <i style="color:green;" class="fa fa-check-circle"></i>
+                    {{/IsActive}}
+                    {{^IsActive}}
+                    <i class="fa fa-check-circle"></i>
+                    {{/IsActive}}
+                </td>
+                <td> {{Remarks}}</td>
+                @if (session.UserAccessLevelType == UserAccessLevelTypes.Application || permission.CanModify)
+                {
+                    <td class="action-sm">
+                        <a class="btn btn-primary btn-xs" onclick="Chember.OnEdit('{{CompanyID}}', '{{ChemberID}}')"><i class="fa fa-edit"></i> Edit</a>
+                    </td>
+                }
+                else
+                {
+                    <td></td>
+                }
+                @if (session.UserAccessLevelType == UserAccessLevelTypes.Application || permission.CanDelete)
+                {
+                    <td class="action-sm">
+                        <a class="btn btn-danger btn-xs" onclick="Chember.OnDelete('{{CompanyID}}', '{{ChemberID}}')"><i class="fa fa-trash-o"></i> Delete</a>
+                    </td>
+                }
+                else
+                {
+                    <td></td>
+                }
+
+            </tr>
+
+            {{/Model}}
+        </tbody>
+    </table>
+</script>
+
+
+<div class="page-content">
+    <div class="row collapse">
+        <div class="col-lg-12">
+            <div class="portlet box portlet-blue">
+                <div class="portlet-header">
+                    <div class="caption">Chember Setup </div>
+                    <div class="tools">
+                        <i class="fa fa-chevron-up"></i>
+                    </div>
+                </div>
+                <div class="portlet-body">
+                    <div class="form-horizontal">
+                        <form name="frmChemberSetup" id="frmChemberSetup" action="javascript:;">
+                            @Html.Partial("_CompanyCode")
+
+                            <div class="form-group">
+                                <label class="col-md-2 control-label" for="DirectorID">
+                                    Chember ID
+                                    <span class="require">*</span>
+                                </label>
+                                <div class="col-md-4">
+                                    <div class="row">
+                                        <div class="col-md-6 validation">
+                                            <input type="text" name="ChemberID" id="ChemberID" class="form-control form-element" onkeypress="return integer(event,this)" />
+                                        </div>
+                                        <div class="col-md-4">
+                                            <button class="btn btn-blue" type="button" id="BtnGetNewId"> <i class="fa fa-edit"></i> Get New ID</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="form-group">
+                                <label class="col-md-2 control-label">
+                                    Chember Name
+                                    <span class="require">*</span>
+                                </label>
+                                <div class="col-md-4 validation">
+                                    <input type="text" id="ChemberName" name="ChemberName" class="form-control form-element" maxlength="500" />
+                                </div>
+                            </div>
+
+
+                            <div class="form-group">
+                                <label class="col-md-2 control-label">
+                                    Address Line 1
+                                </label>
+                                <div class="col-md-4 validation">
+                                    <textarea id="Address1" name="Address1" class="form-control form-element" maxlength="500"></textarea>
+                                </div>
+                                <label class="col-md-2 control-label">
+                                    Address Line 2
+                                </label>
+                                <div class="col-md-4 validation">
+                                    <textarea id="Address2" name="Address2" class="form-control form-element" maxlength="500"></textarea>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="col-md-2 control-label">
+                                    Postal Code
+                                </label>
+                                <div class="col-md-4 validation">
+                                    <input type="text" id="PostalCode" name="PostalCode" class="form-control form-element" maxlength="500" />
+                                </div>
+                                <label class="col-md-2 control-label">
+                                    Contact No
+                                </label>
+                                <div class="col-md-4 validation">
+                                    <input type="text" id="ContactNo" name="ContactNo" class="form-control form-element" maxlength="500" />
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="col-md-2 control-label">
+                                    Visiting Hours
+                                </label>
+                                <div class="col-md-4 validation">
+                                    <input type="text" id="VisitingHours" name="VisitingHours" class="form-control form-element" maxlength="500" />
+                                </div>
+                                <label class="col-md-2 control-label">
+                                    Remarks
+                                </label>
+                                <div class="col-md-4 validation">
+                                    <input type="text" id="Remarks" name="Remarks" class="form-control form-element" maxlength="500" />
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <div class="col-md-2 control-label">
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="checkbox" id="IsActive" name="IsActive" class="form-element form-element" /> Is Active ?
+                                </div>
+                            </div>
+
+                            @if (session.UserAccessLevelType == UserAccessLevelTypes.Application || permission.CanAdd || permission.CanModify)
+                            {
+                                <div class="form-group">
+                                    <div class="col-md-offset-3 col-md-9">
+                                        <button id="BtnSave" class="btn btn-primary ladda-button" data-style="expand-left" type="button"> <i class="fa fa-save"></i>&nbsp;Save</button>
+                                        <button id="BtnReset" class="btn btn-green" type="button"><i class="fa fa-refresh"></i>&nbsp;Clear</button>
+                                    </div>
+                                </div>
+                            }
+                        </form>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="portlet box portlet-blue">
+                <div class="portlet-header">
+                    <div class="caption">
+                        Chember List
+                    </div>
+                    <div class="tools">
+                        <i class="fa fa-chevron-up"></i>
+                    </div>
+                </div>
+                <div class="portlet-body">
+                    <div class="table-responsive" id="div-list">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section scripts{
+    <script type="text/javascript" src="~/Areas/Prescription/Scripts/Doctor.js"></script>
+    <script>
+        $(document).ready(function () {
+            Doctor.init();
+        });
+    </script>
+
+}
+
+
+
+
+
+
+
+

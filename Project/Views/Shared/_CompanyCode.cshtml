@@ -1,0 +1,9 @@
+﻿<div class="form-group @ViewBag.Collapseable">
+
+    <div class="col-md-3 control-label">
+        Company
+    </div>
+    <div class="col-md-4">
+        @Html.DropDownList("CompanyID", ViewBag.Companies as IEnumerable<SelectListItem>, new { @class = "form-control non-cleared form-element", @name = "CompanyID" })
+    </div>
+</div>

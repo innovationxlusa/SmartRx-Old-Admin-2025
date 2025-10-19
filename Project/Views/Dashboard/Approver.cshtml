@@ -1,0 +1,360 @@
+﻿<style type="text/css">
+
+    .wrapper{
+  display: inline-flex;
+  height: 70px;
+  width: 400px;
+  align-items: center;
+  border-radius: 7px;
+  padding: 12px 10px;
+  font-size:13px;
+}
+.wrapper .option{
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  margin: 0 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  padding: 0 5px;
+  border: 2px solid lightgrey;
+  transition: all 0.3s ease;
+}
+.wrapper .option .dot{
+  height: 15px;
+  width: 15px;
+  background: #d9d9d9;
+  border-radius: 50%;
+  position: relative;
+}
+.wrapper .option .dot::before{
+  position: absolute;
+  content: "";
+  top: 4px;
+  left: 4px;
+  width: 8px;
+  height: 8px;
+  background: #0069d9;
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(1.5);
+  transition: all 0.3s ease;
+}
+input[type="radio"]{
+  display: none;
+}
+#option-1:checked:checked ~ .option-1,
+#option-2:checked:checked ~ .option-2{
+  border-color: #0069d9;
+  background: #0069d9;
+}
+#option-1:checked:checked ~ .option-1 .dot,
+#option-2:checked:checked ~ .option-2 .dot{
+  background: #fff;
+}
+#option-1:checked:checked ~ .option-1 .dot::before,
+#option-2:checked:checked ~ .option-2 .dot::before{
+  opacity: 1;
+  transform: scale(1);
+}
+.wrapper .option span{
+  font-size: 10px;
+  color: #808080;
+}
+#option-1:checked:checked ~ .option-1 span,
+#option-2:checked:checked ~ .option-2 span{
+  color: #fff;
+}
+    div#clock {
+        color: white;
+        margin: 20px auto;
+        overflow: hidden;
+        text-align: center;
+        width: 600px;
+    }
+
+        div#clock p {
+            background: none repeat scroll 0 0 #a52a2a;
+            float: left;
+            height: 96px;
+            width: 96px;
+            border-radius: 50px 50px 50px 50px;
+        }
+
+            div#clock p span {
+                display: block;
+                font-size: 50px;
+                font-weight: bold;
+                padding: 5px 0 0;
+            }
+
+        div#clock div.space {
+            color: #a52a2a;
+            display: block;
+            float: left;
+            font-size: 50px;
+            height: 88px;
+            line-height: 1.7em;
+            width: 30px;
+        }
+
+    div.coupon {
+        color: #ccc !important;
+        font-size: 50px;
+        font-weight: bold;
+    }
+
+    div.multi_clock {
+        border: 1px solid #666;
+        color: #ccc;
+        float: left;
+        margin: 10px;
+        padding: 5px;
+    }
+
+    div.dashbord-tiles {
+        background: #ffffff;
+        float: left;
+        height: 100px;
+        width: 180px;
+        border-radius: 8px 8px 8px 8px;
+        /*border: 2px solid #306062;*/
+        margin-bottom: 20px;
+        border: 1px solid #2d5658;
+    }
+</style>
+
+
+<script id="templateCon" type="text/html">
+    <table class="table table-bordered table-striped table-hover" id="ConTable">
+        <thead>
+        <th class="collapse">User ID</th>
+        <th class="collapse">File Path</th>
+        <th>RX ID</th>
+        <th>Entry Date</th>
+        <th>Patient Name</th>
+        <th>Status</th>
+        <th>Note</th>
+        <th>Action</th>
+
+        </thead>
+        <tbody>
+            {{#Model}}
+            <tr>
+                <td class="collapse"> {{{UserID}}}</td>
+                <td class="collapse"> {{{FilePath}}}</td>
+                <td> {{PrescriptionID}}</td>
+                <td> {{EntryDate}}</td>
+                <td> {{PatientName}}</td>
+                <td>
+                    {{#IsPending}}
+                    <span class="label label-sm label-info"> Pending</span>
+                    {{/IsPending}}
+                    {{^IsPending}}
+                    {{#IsApproved}}
+                    <span class="label label-sm label-success"> Approved</span>
+                    {{/IsApproved}}
+                    {{^IsApproved}}
+                    {{#IsRejected}}
+                    <span class="label label-sm label-danger"> Rejected</span>
+                    {{/IsRejected}}
+                    {{^IsRejected}}
+                    <span class="label label-sm label-info"> Approval Pending </span>
+                    {{/IsRejected}}
+                    {{/IsApproved}}
+                    {{/IsPending}}
+                </td>
+                <td> {{SpecialNotes}}</td>
+                <td class="action-sm">
+                    <a class="btn btn-primary btn-xs" onclick="OpenSmartRX('{{UserID}}','{{{PrescriptionID}}}','{{{FilePath}}}')"><i class="fa fa-edit"></i> Verify RX</a>
+                </td>
+            </tr>
+
+            {{/Model}}
+        </tbody>
+    </table>
+</script>
+
+<div class="page-content">
+
+    <div id="sum_box" class="row mbl">
+        <div class="col-sm-6 col-md-6">
+            <div class="panel income db mbm">
+                <div class="panel-body">
+                    <p class="icon"><i class="icon fa fa-check-circle" style="color: #339966"></i></p><label style="font-size: 20px; font-weight: 600;" id="TotalApproved"></label>
+                    <p class="description">Total Approved</p>
+                    <div class="progress progress-sm mbn">
+                        <div role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" style="width: 100%; background-color: #339966" class="progress-bar progress-bar-striped bg-success"><span class="sr-only">30</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-md-6">
+            <div class="panel visit db mbm">
+                <div class="panel-body">
+                    <p class="icon"><i class="icon fa fa-file" style="color: #ff9933"></i></p><label style="font-size: 15px; font-weight: 600;" id="AvailableForApproval"></label>
+                    <p class="description">Prescriptions Available</p>
+                    <div class="progress progress-sm mbn">
+                        <div role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" style="width: 100%; background-color: #ff9933" class="progress-bar progress-bar-striped bg-warning"><span class="sr-only">70% Complete (success)</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="portlet box portlet-blue">
+                <div class="portlet-header">
+                    <div class="caption">
+                        Prescription List
+                    </div>
+                    <div class="tools">
+                        <i class="fa fa-chevron-up"></i>
+                    </div>
+                </div>
+                <div class="portlet-body">
+                    <div class="row">
+                        <div class="wrapper">
+                            <input type="radio" name="select" value="New" id="option-1" checked>
+                            <input type="radio" name="select" value="Old" id="option-2">
+                            <label for="option-1" class="option option-1">
+                                <div class="dot"></div>
+                                <span>&nbsp;Pending Entry</span>
+                            </label>
+                            <label for="option-2" class="option option-2">
+                                <div class="dot"></div>
+                                <span>&nbsp;Processed Entry</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="table-responsive" id="div-list">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<style type="text/css">
+    .marquee {
+        height: 170px;
+        overflow: hidden;
+    }
+
+    .comment {
+        width: 400px;
+        /*background-color: #f0f0f0;*/
+        margin: 0px;
+    }
+
+    a.moreLink {
+        text-decoration: none;
+        outline: none;
+    }
+
+    .morecontent span {
+        display: none;
+    }
+
+    .officenotice {
+        /*background: #b3e5fc;*/
+        background: #CCFF66;
+        margin-left: 1px;
+        /*border-left: 4px solid #03a9f4;*/
+        border-radius: 2px;
+    }
+
+    .published-date {
+        font-style: italic;
+        color: #708090;
+        font-size: 11px;
+    }
+
+    .activity-date {
+        font-style: italic;
+        color: #5f9ea0;
+        font-size: 11px;
+    }
+</style>
+<script src="~/Scripts/site.common.js"></script>
+@section scripts{
+
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+            loadDashboardData();
+            //ajax for online user count
+            $.ajax({
+                url: '/Dashboard/GetAllPendingRX',
+                method: 'get',
+                success: function (res) {
+                    if (res == null) {
+                        res = [];
+                    }
+                    var templateWithData = Mustache.to_html($("#templateCon").html(), { Model: res });
+                    $("#div-list").empty().html(templateWithData);
+                    var columnsToBeExported = [1, 2];
+                    MakePaginationWithExport('ConTableThana', columnsToBeExported, "Thana List", "", "portrait", "ThanaList");
+                }
+            });
+
+            $('input[type=radio][name=select]').change(function () {
+                $("#div-list").empty();
+                if (this.value == 'New') {
+                    $.ajax({
+                        url: '/Dashboard/GetAllPendingRX',
+                        method: 'get',
+                        success: function (res) {
+                            if (res == null) {
+                                res = [];
+                            }
+                            var templateWithData = Mustache.to_html($("#templateCon").html(), { Model: res });
+                            $("#div-list").empty().html(templateWithData);
+                            var columnsToBeExported = [1, 2];
+                            MakePaginationWithExport('ConTableThana', columnsToBeExported, "Thana List", "", "portrait", "ThanaList");
+                        }
+                    });
+                }
+                else if (this.value == 'Old') {
+                    $.ajax({
+                        url: '/Dashboard/GetAllProcessedRX',
+                        method: 'get',
+                        success: function (res) {
+                            if (res == null) {
+                                res = [];
+                            }
+                            var templateWithData = Mustache.to_html($("#templateCon").html(), { Model: res });
+                            $("#div-list").empty().html(templateWithData);
+                            var columnsToBeExported = [1, 2];
+                            MakePaginationWithExport('ConTableThana', columnsToBeExported, "Thana List", "", "portrait", "ThanaList");
+                        }
+                    });
+                }
+            });
+
+        });
+
+        function OpenSmartRX(userId, prescriptionId, filePath) {
+            window.close();
+            window.open('@Url.Action("Index", "SmartRXApproval", new { Area = "Prescription" })?userId=' + userId + '&prescriptionId=' + prescriptionId + '&filePath=' + filePath);
+        };
+
+        function loadDashboardData() {
+            var data = {};
+            AjaxRequest('/Dashboard/GetDashboardData', 'get', data, false, false, function (res) {
+
+                document.getElementById('TotalApproved').innerHTML = res.TotalApproved;
+                document.getElementById('AvailableForApproval').innerHTML = res.AvailableForApproval;
+            });
+        };
+
+    </script>
+}
+
+
+
+
+

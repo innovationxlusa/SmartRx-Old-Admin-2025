@@ -1,0 +1,6 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<parameters>
+  <parameter name="PMSConnectionString-Web.config Connection String" description="PMSConnectionString Connection String used in web.config by the application to access the database." defaultValue="Data Source=SQL5066.site4now.net;Initial Catalog=DB_A6F4CB_innovationXL;User Id=DB_A6F4CB_innovationXL_admin;Password=El@112233#" tags="SqlConnectionString">
+    <parameterEntry kind="XmlFile" scope="C:\\Rafat\\Project\\PMS_NEW\\Project\\obj\\Release\\Package\\PackageTmp\\Web\.config$" match="/configuration/connectionStrings/add[@name='PMSConnectionString']/@connectionString" />
+  </parameter>
+</parameters>

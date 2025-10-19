@@ -1,0 +1,800 @@
+﻿<style type="text/css">
+    div#clock {
+        color: white;
+        margin: 20px auto;
+        overflow: hidden;
+        text-align: center;
+        width: 600px;
+    }
+
+        div#clock p {
+            background: none repeat scroll 0 0 #a52a2a;
+            float: left;
+            height: 96px;
+            width: 96px;
+            border-radius: 50px 50px 50px 50px;
+        }
+
+            div#clock p span {
+                display: block;
+                font-size: 50px;
+                font-weight: bold;
+                padding: 5px 0 0;
+            }
+
+        div#clock div.space {
+            color: #a52a2a;
+            display: block;
+            float: left;
+            font-size: 50px;
+            height: 88px;
+            line-height: 1.7em;
+            width: 30px;
+        }
+
+    div.coupon {
+        color: #ccc !important;
+        font-size: 50px;
+        font-weight: bold;
+    }
+
+    div.multi_clock {
+        border: 1px solid #666;
+        color: #ccc;
+        float: left;
+        margin: 10px;
+        padding: 5px;
+    }
+
+</style>
+
+
+<div class="page-content">
+    <div class="row">
+
+        <div class="col-md-9">
+            <div class="row">
+                <div class="col-md-4">
+                    <div id="Top-Visited-Screen">
+                        <div class="panel">
+                            <div class="panel-heading" style="background: #2d5986; color:white">
+                                <div class="caption">
+                                    <i style="font-size: 17px; margin-top: 2px; " class="fa fa-bookmark-o"></i>&nbsp; Top Visited Screen
+                                </div>
+                            </div>
+                            <div class="panel-body">
+                                <div class="ul-scroller div-top-visited-screen">
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="col-md-8">
+                    <div class="portlet box">
+                        <div class="portlet-header" style="background: #2d5986; color:white">
+                            <div class="caption" style="color: white;">Leave Type Wise Daily Leave Enjoyed Status</div>
+                            <div class="tools">
+                                <i class="fa fa-chevron-up"></i>
+                            </div>
+                        </div>
+                        <div class="portlet-body">
+                            <div id="line-chart-leave" style="height: 250px"></div>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+
+
+
+            <div class="row">
+                <div class="col-md-4">
+                    <div id="Recent-Visited-Screen">
+                        <div class="panel panel-blue">
+                            <div class="panel-heading" style="background: #2d5986; color:white">
+                                <div class="caption">
+                                    <i style="font-size: 17px; margin-top: 2px; " class="fa fa-bookmark-o"></i>&nbsp; Recently Visited Screen
+                                </div>
+                            </div>
+                            <div class="panel-body">
+                                <div class="ul-scroller div-recent-visited-screen">
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="col-md-8">
+                    <div id="Recent-Activities">
+                        <div class="panel">
+                            <div class="panel-heading" style="background: #2d5986; color:white">
+                                <div class="caption">
+                                    <i style="font-size: 17px; margin-top: 2px; " class="fa fa-list-alt"></i>&nbsp; Recent Activities
+                                </div>
+                            </div>
+                            <div class="panel-body">
+                                <div class="ul-scroller div-recent-activities">
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+        <div class="col-md-3">
+            <div class="row">
+                <div id="Leave-Notification">
+                    <div class="panel">
+                        <div class="panel-heading" style="background: #2d5986; color:white">
+                            <div class="caption">
+                                <i style="font-size: 17px; margin-top: 2px; " class="fa fa-minus-circle"></i>&nbsp; Leave Notification
+                                <span id="leave-notification-badge" class="badge badge-orange">0</span>
+                            </div>
+                        </div>
+                        <div class="panel-body">
+
+                            <div class="ul-scroller div-leave-notification marquee">
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+
+            <div class="row">
+                <div id="Office-Notice-Notification">
+                    <div class="panel">
+                        <div class="panel-heading" style="background: #2d5986; color:white">
+                            <div class="caption">
+                                <i style="font-size: 17px; margin-top: 2px; " class="fa fa-bullhorn"></i>&nbsp; Notice Board
+                                <span id="office-notice-notification-badge" class="badge badge-orange">0</span>
+                            </div>
+                        </div>
+                        <div class="panel-body">
+
+
+
+                            <div class="ul-scroller div-office-notice-notification marquee">
+                            </div>
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="row">
+                <div id="Birthday-Notification">
+                    <div class="panel">
+                        <div class="panel-heading" style="background: #2d5986; color:white">
+                            <div class="caption">
+                                <i style="font-size: 17px; margin-top: 2px; " class="fa fa-gift"></i>&nbsp; Birthday Notification
+                                <span id="birthday-notification-badge" class="badge badge-orange">0</span>
+                            </div>
+                        </div>
+                        <div class="panel-body">
+
+                            <div class="ul-scroller div-birthday-notification marquee">
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div id="Marriage-Anniversary-Notification">
+                    <div class="panel">
+                        <div class="panel-heading" style="background: #2d5986; color:white">
+                            <div class="caption">
+                                <i style="font-size: 17px; margin-top: 2px; " class="fa fa-gift"></i>&nbsp; Marriage Anniversary
+                                <span id="marriage-anni-notification-badge" class="badge badge-orange">0</span>
+                            </div>
+                        </div>
+                        <div class="panel-body">
+
+
+
+                            <div class="ul-scroller div-marriage-anni-notification marquee">
+                            </div>
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+        </div>
+
+
+        <div class="portlet box portlet-green" id="employeeWindow">
+            <div class="portlet-body">
+                <div class="table-responsive" id="div-list">
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<style type="text/css">
+    .marquee {
+        height: 170px;
+        overflow: hidden;
+    }
+
+    .comment {
+        width: 400px;
+        /*background-color: #f0f0f0;*/
+        margin: 0px;
+    }
+
+    a.moreLink {
+        text-decoration: none;
+        outline: none;
+    }
+
+    .morecontent span {
+        display: none;
+    }
+
+    .officenotice {
+        /*background: #b3e5fc;*/
+        background: #CCFF66;
+        margin-left: 1px;
+        /*border-left: 4px solid #03a9f4;*/
+        border-radius: 2px;
+    }
+
+    .published-date {
+        font-style: italic;
+        color: #708090;
+        font-size: 11px;
+    }
+
+    .activity-date {
+        font-style: italic;
+        color: #5f9ea0;
+        font-size: 11px;
+    }
+</style>
+
+<script id="templateCon" type="text/html">
+    <table class="table table-bordered table-striped table-hover" id="ConTable">
+        <thead>
+        <th>Employee ID</th>
+        <th>Name</th>
+        <th>Designation</th>
+        <th>Department</th>
+        </thead>
+        <tbody>
+            {{#Model}}
+            <tr>
+                <td> {{EmployeeId}}</td>
+                <td> {{EmployeeFullName}}</td>
+                <td> {{Designation}} </td>
+                <td> {{Department}} </td>
+            </tr>
+            {{/Model}}
+        </tbody>
+    </table>
+</script>
+
+@section scripts{
+
+    <script type="text/javascript">
+
+        $(window).load(function () {
+            $('.marquee').marquee({
+                direction: 'up',
+                pauseOnHover: true,
+            });
+        });
+        var showChar = 30;
+        var ellipsestext = ".....";
+        var moretext = "more";
+        var lesstext = "less";
+        //-------------------------------- No. of employees leave status ---------------------------------
+        var leaveType = [];
+        var totalEmployee = [];
+
+        function dailyEnjoyedLeaveStatus() {
+            $.ajax({
+                url: '/Dashboard/GetDailyEnjoyedLeaveStatus',
+                method: 'get',
+                dataType: 'json',
+                async: false,
+                global: false,
+                success: function (data) {
+                    $.each(data, function (i, item) {
+                        leaveType.push(item.LeaveName);
+                        totalEmployee.push(parseInt(item.TotalEmployee));
+                    });
+                },
+                error: function () {
+                    ShowNotification('2', 'No Information Found.');
+                }
+            });
+        }
+
+        function employeeDetailsInformation(leaveTypeId) {
+            var data = {
+                leaveTypeId: leaveTypeId
+            };
+            AjaxRequest('/Dashboard/GetLeaveEmployeeInfo', 'get', data, false, false, function (res) {
+                if (res == null) {
+                    res = [];
+                }
+                var templateWithData = Mustache.to_html($("#templateCon").html(), { Model: res });
+                $("#div-list").empty().html(templateWithData);
+                MakePaginationWithExport('EmployeeLeave', [0], "Employee Leave Types List", "", "portrait", "LeaveTypes");
+            });
+        };
+
+
+        $(document).ready(function () {
+
+            init();
+
+            dailyEnjoyedLeaveStatus();
+
+            $('#line-chart-leave').highcharts({
+                chart: {
+                    type: 'column',
+                    plotBackgroundColor: '#3390ff',
+                    plotBorderWidth: null,
+                    plotShadow: true
+                },
+                plotOptions: {
+                    series: {
+                        cursor: 'pointer',
+                        point: {
+                            events: {
+                                mouseOver: function () {
+                                    if (this.y > 0) {
+                                        employeeDetailsInformation(this.category.substring(0, 2));
+                                        $('#employeeWindow').dialog({
+                                            width: 500,
+                                            height: 330,
+                                            position: [550, 120],
+                                            title: 'Employee List',
+                                            modal: true,
+                                            show: {
+                                                effect: 'explode',
+                                                duration: 1000
+                                            },
+                                            hide: {
+                                                effect: 'explode',
+                                                duration: 1000
+                                            }
+                                        })
+                                            .mouseleave(function () {
+                                                $('#employeeWindow').dialog('close');
+                                            });
+                                        $('.ui-dialog-titlebar-close').css('visibility', 'hidden');
+                                        $('.ui-dialog-titlebar').css({ 'background-color': '#008000', 'border-color': 'transparent' });
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                title: {
+                    text: 'Daily No. Of Employees Leave Status',
+                    style: {
+                        fontSize: '12px',
+                        fontFamily: 'Verdana, sans-serif',
+                        fontWeight: 'bold',
+                        color: 'red'
+                    }
+                },
+                xAxis: {
+                    categories: leaveType,
+                    labels: {
+                        align: 'right',
+                        style: {
+                            fontSize: '10px',
+                            fontFamily: 'Verdana, sans-serif',
+                            color: 'black'
+                        }
+                    }
+                },
+                yAxis: {
+                    min: 0,
+                    title: {
+                        text: '<b>Total Employees</b>'
+                    },
+                    style: {
+                        fontSize: '10px',
+                        fontFamily: 'Verdana, sans-serif',
+                        color: 'black'
+                    }
+                },
+                legend: {
+                    enabled: true
+                },
+                tooltip: {
+                    pointFormat: 'Leave Total: <b>{point.y:.1f}</b>'
+                },
+                series: [
+                    {
+                        name: 'No. Of Employees',
+                        color: '#09096E',
+                        data: totalEmployee,
+                        dataLabels: {
+                            enabled: true,
+                            rotation: -90,
+                            color: '#FFFFFF',
+                            align: 'right',
+                            x: 4,
+                            y: 10,
+                            style: {
+                                fontSize: '13px',
+                                fontFamily: 'Verdana, sans-serif',
+                                textShadow: '0 0 3px black',
+                                fontWeight: 'bold'
+                            }
+                        }
+                    }
+                ]
+            });
+
+            $(".morelink").click(function () {
+
+                if ($(this).hasClass("less")) {
+                    $(this).removeClass("less");
+                    $(this).html(moretext);
+                } else {
+                    $(this).addClass("less");
+                    $(this).html(lesstext);
+                }
+                $(this).parent().prev().toggle();
+                $(this).prev().toggle();
+                return false;
+
+            });
+
+            $("#trial_period_message").click(function () {
+                window.location.href = "/Dashboard/UpdateKey";
+            });
+        });
+
+        function init() {
+
+            $('.ul-scroller').slimScroll({
+                "width": '100%',
+                "height": '170px',
+                "wheelStep": 30,
+                "scrollTo": "100px"
+            });
+
+            var days = GetTrialPeriodInformation(15);
+
+            GetNoticeBoardNotification();
+            GetLeaveNotification();
+            GetBirthdayNotificationData();
+            //GetMarriageAnniversaryNotification();
+            GetTopVisitedScreen();
+            GetRecentVisitedScreen();
+            GetRecentlyActivity();
+
+
+            if (parseInt(days) > 0) {
+                $("#expire_message_div").removeClass("collapse");
+                $("#trial_period_message").text("Your license will be expired within " + days + " days.");
+            }
+
+
+        }
+
+        function GetBirthdayNotificationData() {
+            $.ajax({
+                url: '/Dashboard/GrtBirthdayNotification',
+                method: 'get',
+                data: {
+
+                },
+                success: function (data) {
+                    if (data != null) {
+                        var res = jQuery.parseJSON(data);
+                        if (res.length > 0) {
+                            var $element = "";
+                            $.each(res, function (index) {
+                                $element += "<ul class='chats'>";
+                                $element += "<li class='in'>";
+                                $element += "<img src='data:image/jpg;base64," + res[index].EmployeePicture + "' class='avatar img-responsive' />";
+                                $element += "<div class='message'><span class='chat-arrow></span>";
+                                $element += " Today is  <a href='#' style='font-size: 12px;color: red;font-weight: bolder' class=''> " + res[index].EmployeeFullName + " </a>'s&nbsp;<span class='chat-datetime'>(" + res[index].DesignationName + ")</span> birthday.";
+                                $element += "</div>";
+                                $element += "</li>";
+                                $element += "</ul>";
+                            });
+                            $("#birthday-notification-badge").text(res.length);
+                            $(".div-birthday-notification").append($element);
+                        }
+                    } else {
+                        $(".div-birthday-notification").append("No information found.");
+                        $(".div-birthday-notification").removeClass("marquee");
+                    }
+                },
+                error: function () {
+
+                }
+            });
+        }
+
+        function GetMarriageAnniversaryNotification() {
+            $.ajax({
+                url: '/Dashboard/GetMarriageAnniversaryNotification',
+                method: 'get',
+                global: false,
+                data: {
+
+                },
+                success: function (data) {
+                    if (data != null) {
+                        var res = jQuery.parseJSON(data);
+                        if (res.length > 0) {
+                            var $element = "";
+                            $.each(res, function (index) {
+                                $element += "<ul class='chats'>";
+                                $element += "<li class='in'>";
+                                $element += "<img src='data:image/jpg;base64," + res[index].EmployeePicture + "' class='avatar img-responsive' />";
+                                $element += "<div class='message'><span class='chat-arrow'></span>";
+                                $element += " Today is  <a href='#' style='font-size: 12px;color: red;font-weight: bolder' class=''> " + res[index].EmployeeFullName + " </a>'s&nbsp;<span class='chat-datetime'>(" + res[index].DesignationName + ")</span> marriage anniversary.";
+                                $element += "</div>";
+                                $element += "</li>";
+                                $element += "</ul>";
+                            });
+                            $("#marriage-anni-notification-badge").text(res.length);
+                            $(".div-marriage-anni-notification").append($element);
+                        }
+                    } else {
+                        $(".div-marriage-anni-notification").append("No information found.");
+                        $(".div-marriage-anni-notification").removeClass("marquee");
+                    }
+                },
+                error: function () {
+
+                }
+            });
+        }
+
+        function GetNoticeBoardNotification() {
+            $.ajax({
+                url: '/Dashboard/GetNoticeBoardNotification',
+                method: 'get',
+                global: false,
+                data: {
+                    fDays: 7
+                },
+                success: function (data) {
+                    if (data != null) {
+                        var res = data;
+                        if (res.length > 0) {
+                            var $element = "";
+                            var maxLength = 100;
+                            var minBody = "";
+                            $.each(res, function (index) {
+                                var body = res[index].NoticeBody;
+                                if (body != "") {
+                                    if (body.length > maxLength) {
+                                        minBody = body.substr(0, maxLength);
+                                        minBody += '<a href="/Dashboard/NoticeDetails?identityCode=' + res[index].CompanyID + '&sl=' + res[index].Sl + '">...... Details</a>';
+                                    } else {
+                                        minBody = body;
+                                        minBody += '<a href="/Dashboard/NoticeDetails?identityCode=' + res[index].CompanyID + '&sl=' + res[index].Sl + '">...... Details</a>';
+                                    }
+                                }
+                                $element += "<div class='officenotice'>";
+                                $element += "<h6 style='margin-left:10px;font-weight:bolder;color:gray'>" + res[index].Title + "</h6>";
+                                $element += "<p class='published-date' style='margin-left: 10px;margin-top:-10px'> Published on : " + res[index].PublishedDate + "</p>";
+                                $element += "<p style='margin-left: 10px;margin-top:-10px'>" + minBody + "</p>";
+                                $element += "</div>";
+
+                            });
+                            $("#office-notice-notification-badge").text(res.length);
+                            $(".div-office-notice-notification").append($element);
+
+                        }
+                    } else {
+                        $(".div-office-notice-notification").append("No information found.");
+                        $(".div-office-notice-notification").removeClass("marquee");
+                    }
+                },
+                error: function () {
+
+                }
+            });
+        }
+
+        function GetLeaveNotification() {
+            $.ajax({
+                url: '/Dashboard/GetLeaveNotification',
+                method: 'get',
+                global: false,
+                data: {
+                    fDays: 0
+                },
+                success: function (data) {
+                    if (data != null) {
+                        var res = jQuery.parseJSON(data);
+                        if (res.length > 0) {
+                            var $element = "";
+                            $.each(res, function (index) {
+
+                                var isHalfDay = res[index].IsHalfDayLeave;
+                                var isSecondHalf = res[index].IsSecondHalf;
+                                var isFutureDays = res[index].IsFutureDayLeave;
+                                var leaveText = "on Leave.";
+                                //if (parseInt(isFutureDays) == 1) {
+                                //    leaveText = "will be in leave on " + FormatJsonDateToStringDate(res[index].LeaveFrom);
+                                //}
+                                $element += "<ul class='chats'>";
+                                $element += "<li class='in'>";
+                                $element += "<img src='data:image/jpg;base64," + res[index].EmployeePicture + "' class='avatar img-responsive' />";
+                                $element += "<div class='message'><span class='chat-arrow'></span>";
+                                $element += "<a href='#' style='font-size: 12px;color: red;font-weight: bolder' class=''> " + res[index].EmployeeFullName + " </a>'s&nbsp;<span class='chat-datetime'>(" + res[index].DesignationName + ")</span> " + leaveText;
+                                $element += "</div>";
+                                $element += "</li>";
+                                $element += "</ul>";
+                            });
+                            $("#leave-notification-badge").text(res.length);
+                            $(".div-leave-notification").append($element);
+                        }
+                    } else {
+                        $(".div-leave-notification").append("No information found.");
+                        $(".div-leave-notification").removeClass("marquee");
+                    }
+                },
+                error: function () {
+
+                }
+            });
+        }
+
+        function GetTopVisitedScreen() {
+            $.ajax({
+                url: '/Dashboard/GetTopVisitedScreen',
+                method: 'get',
+                global: false,
+                data: {
+                    count: 10
+                },
+                success: function (data) {
+                    if (data != null) {
+                        var res = jQuery.parseJSON(data);
+                        if (res.length > 0) {
+                            var $element = "";
+                            $element += "<div>";
+                            $element += "<ul>";
+                            $.each(res, function (index) {
+                                $element += "<li> <a href=" + res[index].URl + "> " + res[index].ScreenName + "</a></li>";
+                            });
+                            $element += "<ul>";
+                            $element += "</div>";
+
+                            $(".div-top-visited-screen").append($element);
+                        }
+                    } else {
+                        $(".div-top-visited-screen").append("No information found.");
+                    }
+                },
+                error: function () {
+
+                }
+            });
+        }
+
+        function GetRecentVisitedScreen() {
+            $.ajax({
+                url: '/Dashboard/GetRecentlyVisitedScreen',
+                method: 'get',
+                global: false,
+                data: {
+                    count: 10
+                },
+                success: function (data) {
+                    if (data != null) {
+                        var res = jQuery.parseJSON(data);
+                        if (res.length > 0) {
+                            var $element = "";
+                            $element += "<div>";
+                            $element += "<ul>";
+                            $.each(res, function (index) {
+                                $element += "<li> <a href=" + res[index].URl + "> " + res[index].ScreenName + "</a></li>";
+                            });
+                            $element += "<ul>";
+                            $element += "</div>";
+
+                            $(".div-recent-visited-screen").append($element);
+                        }
+                    } else {
+                        $(".div-recent-visited-screen").append("No information found.");
+                    }
+                },
+                error: function () {
+
+                }
+            });
+        }
+
+        function GetRecentlyActivity() {
+            $.ajax({
+                url: '/Dashboard/GetRecentlyActivity',
+                method: 'get',
+                data: {
+                    count: 50
+                },
+                success: function (data) {
+                    if (data != null) {
+                        var res = jQuery.parseJSON(data);
+                        if (res.length > 0) {
+                            var $element = "";
+                            $element += "<div>";
+                            $element += "<ul class='nav'>";
+                            $.each(res, function (index) {
+                                var icon = "";
+                                var background = "";
+                                if (res[index].Operation == "C") {
+                                    icon = '<i class="fa fa-pencil"></i>';
+                                    background = 'style="background-color: #D8CEF6; color: black"';
+                                } else if (res[index].Operation == "U") {
+                                    icon = '<i class="fa fa-edit"></i>';
+                                    background = 'style="background-color: #E2F35C; color: black"';
+                                } else if (res[index].Operation == "D") {
+                                    icon = '<i class="fa fa-trash-o"></i>';
+                                    background = 'style="background-color: #F5A9E1; color: black"';
+                                } else {
+                                    icon = '<i class="fa fa-info"></i>';
+                                    background = 'style="background-color: salmon; color: black"';
+                                }
+                                $element += "<li " + background + "> " + icon + " " + res[index].Remarks;
+                                $element += "<p class='activity-date'> at " + (res[index].VDate) + "</p></li>";
+                            });
+                            $element += "</ul>";
+                            $element += "</div>";
+
+                            $(".div-recent-activities").append($element);
+                        }
+                    } else {
+                        $(".div-recent-activities").append("No information found.");
+                    }
+                },
+                error: function () {
+
+                }
+            });
+        }
+
+
+        function SetMore() {
+            $(".more").each(function () {
+                var content = $(this).html();
+                if (content.length > showChar) {
+                    var c = content.substr(0, showChar);
+                    var h = content.substr(showChar - 1, content.length - showChar);
+                    var html = c + '<span class="moreelipses">' + ellipsestext + '</span>&nbsp;<span class="morecontent"> <span>' + h + '</span>&nbsp;&nbsp;<a href="" class="morelink">' + moretext + '</a></span>';
+                    $(this).html(html);
+                }
+            });
+        }
+    </script>
+}
+)

@@ -1,0 +1,337 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+This file is used by the publish/package process of your Web project. You can customize the behavior of this process
+by editing this MSBuild file. In order to learn more about this please visit http://go.microsoft.com/fwlink/?LinkID=208121. 
+-->
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <TimeStampOfAssociatedLegacyPublishXmlFile />
+    <_PublishTargetUrl>C:\Rafat\Published\PMS\Areas\Prescription</_PublishTargetUrl>
+  </PropertyGroup>
+  <ItemGroup>
+    <File Include="bin/Antlr3.Runtime.dll">
+      <publishTime>11/28/2016 19:54:30</publishTime>
+    </File>
+    <File Include="bin/BitMiracle.Docotic.Pdf.dll">
+      <publishTime>01/04/2016 23:16:14</publishTime>
+    </File>
+    <File Include="bin/CrystalDecisions.CrystalReports.Engine.dll">
+      <publishTime>05/29/2015 05:41:18</publishTime>
+    </File>
+    <File Include="bin/CrystalDecisions.ReportAppServer.ClientDoc.dll">
+      <publishTime>05/29/2015 05:41:18</publishTime>
+    </File>
+    <File Include="bin/CrystalDecisions.ReportAppServer.CommLayer.dll">
+      <publishTime>05/29/2015 05:41:18</publishTime>
+    </File>
+    <File Include="bin/CrystalDecisions.ReportAppServer.CommonControls.dll">
+      <publishTime>05/29/2015 05:41:20</publishTime>
+    </File>
+    <File Include="bin/CrystalDecisions.ReportAppServer.CommonObjectModel.dll">
+      <publishTime>05/29/2015 05:41:20</publishTime>
+    </File>
+    <File Include="bin/CrystalDecisions.ReportAppServer.Controllers.dll">
+      <publishTime>05/29/2015 05:41:20</publishTime>
+    </File>
+    <File Include="bin/CrystalDecisions.ReportAppServer.CubeDefModel.dll">
+      <publishTime>05/29/2015 05:41:20</publishTime>
+    </File>
+    <File Include="bin/CrystalDecisions.ReportAppServer.DataDefModel.dll">
+      <publishTime>05/29/2015 05:41:20</publishTime>
+    </File>
+    <File Include="bin/CrystalDecisions.ReportAppServer.DataSetConversion.dll">
+      <publishTime>05/29/2015 05:41:20</publishTime>
+    </File>
+    <File Include="bin/CrystalDecisions.ReportAppServer.ObjectFactory.dll">
+      <publishTime>05/29/2015 05:41:20</publishTime>
+    </File>
+    <File Include="bin/CrystalDecisions.ReportAppServer.Prompting.dll">
+      <publishTime>05/29/2015 05:41:20</publishTime>
+    </File>
+    <File Include="bin/CrystalDecisions.ReportAppServer.ReportDefModel.dll">
+      <publishTime>05/29/2015 05:41:20</publishTime>
+    </File>
+    <File Include="bin/CrystalDecisions.ReportAppServer.XmlSerialize.dll">
+      <publishTime>05/29/2015 05:41:20</publishTime>
+    </File>
+    <File Include="bin/CrystalDecisions.ReportSource.dll">
+      <publishTime>05/29/2015 05:41:20</publishTime>
+    </File>
+    <File Include="bin/CrystalDecisions.Shared.dll">
+      <publishTime>05/29/2015 05:41:20</publishTime>
+    </File>
+    <File Include="bin/DnsClient.dll">
+      <publishTime>05/01/2017 09:09:22</publishTime>
+    </File>
+    <File Include="bin/EntityFramework.dll">
+      <publishTime>11/28/2016 19:54:40</publishTime>
+    </File>
+    <File Include="bin/EntityFramework.SqlServer.dll">
+      <publishTime>11/28/2016 19:54:40</publishTime>
+    </File>
+    <File Include="bin/ExcelDataReader.DataSet.dll">
+      <publishTime>05/02/2019 04:39:58</publishTime>
+    </File>
+    <File Include="bin/ExcelDataReader.dll">
+      <publishTime>05/02/2019 04:39:52</publishTime>
+    </File>
+    <File Include="bin/HRMS.Core.dll">
+      <publishTime>10/28/2020 16:35:12</publishTime>
+    </File>
+    <File Include="bin/Ionic.Zip.dll">
+      <publishTime>01/04/2016 23:16:14</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AspNet.Identity.Core.dll">
+      <publishTime>11/28/2016 19:54:40</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AspNet.Identity.EntityFramework.dll">
+      <publishTime>11/28/2016 19:54:42</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AspNet.Identity.Owin.dll">
+      <publishTime>11/28/2016 19:54:42</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Owin.dll">
+      <publishTime>11/28/2016 19:54:42</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Owin.Host.SystemWeb.dll">
+      <publishTime>11/28/2016 19:54:42</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Owin.Security.Cookies.dll">
+      <publishTime>11/28/2016 19:54:44</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Owin.Security.dll">
+      <publishTime>11/28/2016 19:54:42</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Owin.Security.Facebook.dll">
+      <publishTime>11/28/2016 19:54:44</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Owin.Security.Google.dll">
+      <publishTime>11/28/2016 19:54:44</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Owin.Security.MicrosoftAccount.dll">
+      <publishTime>11/28/2016 19:54:44</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Owin.Security.OAuth.dll">
+      <publishTime>11/28/2016 19:54:46</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Owin.Security.Twitter.dll">
+      <publishTime>11/28/2016 19:54:46</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Web.Infrastructure.dll">
+      <publishTime>11/28/2016 19:54:34</publishTime>
+    </File>
+    <File Include="bin/MongoDB.Bson.dll">
+      <publishTime>06/27/2018 01:23:46</publishTime>
+    </File>
+    <File Include="bin/MongoDB.Driver.Core.dll">
+      <publishTime>06/27/2018 01:23:56</publishTime>
+    </File>
+    <File Include="bin/MongoDB.Driver.dll">
+      <publishTime>06/27/2018 01:24:04</publishTime>
+    </File>
+    <File Include="bin/Newtonsoft.Json.dll">
+      <publishTime>11/28/2016 19:54:34</publishTime>
+    </File>
+    <File Include="bin/Owin.dll">
+      <publishTime>11/28/2016 19:54:46</publishTime>
+    </File>
+    <File Include="bin/Prescription.dll">
+      <publishTime>12/20/2021 02:18:39</publishTime>
+    </File>
+    <File Include="bin/Project.Core.dll">
+      <publishTime>12/20/2021 02:18:37</publishTime>
+    </File>
+    <File Include="bin/Recruitment.dll">
+      <publishTime>10/28/2020 16:35:15</publishTime>
+    </File>
+    <File Include="bin/stdole.dll">
+      <publishTime>03/18/2010 23:21:56</publishTime>
+    </File>
+    <File Include="bin/System.Buffers.dll">
+      <publishTime>11/05/2016 04:55:30</publishTime>
+    </File>
+    <File Include="bin/System.Runtime.InteropServices.RuntimeInformation.dll">
+      <publishTime>06/11/2016 23:14:28</publishTime>
+    </File>
+    <File Include="bin/System.Web.Helpers.dll">
+      <publishTime>11/28/2016 19:54:34</publishTime>
+    </File>
+    <File Include="bin/System.Web.Mvc.dll">
+      <publishTime>11/28/2016 19:54:32</publishTime>
+    </File>
+    <File Include="bin/System.Web.Optimization.dll">
+      <publishTime>11/28/2016 19:54:32</publishTime>
+    </File>
+    <File Include="bin/System.Web.Razor.dll">
+      <publishTime>11/28/2016 19:54:32</publishTime>
+    </File>
+    <File Include="bin/System.Web.WebPages.Deployment.dll">
+      <publishTime>11/28/2016 19:54:34</publishTime>
+    </File>
+    <File Include="bin/System.Web.WebPages.dll">
+      <publishTime>11/28/2016 19:54:34</publishTime>
+    </File>
+    <File Include="bin/System.Web.WebPages.Razor.dll">
+      <publishTime>11/28/2016 19:54:34</publishTime>
+    </File>
+    <File Include="bin/Utility.dll">
+      <publishTime>12/20/2021 02:18:38</publishTime>
+    </File>
+    <File Include="bin/WebGrease.dll">
+      <publishTime>11/28/2016 19:54:36</publishTime>
+    </File>
+    <File Include="content/images/Jcrop.gif">
+      <publishTime>01/22/2021 23:15:49</publishTime>
+    </File>
+    <File Include="content/jquery.Jcrop.css">
+      <publishTime>01/22/2021 23:15:49</publishTime>
+    </File>
+    <File Include="content/jquery.Jcrop.min.css">
+      <publishTime>01/22/2021 23:15:49</publishTime>
+    </File>
+    <File Include="favicon.ico">
+      <publishTime>06/26/2019 08:01:36</publishTime>
+    </File>
+    <File Include="packages.config">
+      <publishTime>01/22/2021 23:15:49</publishTime>
+    </File>
+    <File Include="Reports/DataSet/PrescriptionDataSet.xsc">
+      <publishTime>08/15/2019 22:48:36</publishTime>
+    </File>
+    <File Include="Reports/DataSet/PrescriptionDataSet.xss">
+      <publishTime>08/15/2019 22:48:36</publishTime>
+    </File>
+    <File Include="Reports/DataSet/RecruitmentDataSet.xsc">
+      <publishTime>08/16/2019 02:48:36</publishTime>
+    </File>
+    <File Include="Reports/DataSet/RecruitmentDataSet.xss">
+      <publishTime>08/16/2019 02:48:36</publishTime>
+    </File>
+    <File Include="Reports/RptFiles/RptManpowerShortageAndExcessReport.rpt">
+      <publishTime>09/15/2020 17:33:47</publishTime>
+    </File>
+    <File Include="Scripts/Chember.js">
+      <publishTime>02/05/2021 23:15:08</publishTime>
+    </File>
+    <File Include="Scripts/DiagonosticTest.js">
+      <publishTime>02/07/2021 12:17:39</publishTime>
+    </File>
+    <File Include="Scripts/Doctor.js">
+      <publishTime>02/05/2021 23:40:25</publishTime>
+    </File>
+    <File Include="Scripts/FAQSetup.js">
+      <publishTime>11/09/2021 23:17:29</publishTime>
+    </File>
+    <File Include="Scripts/FileManagement.js">
+      <publishTime>12/20/2021 02:05:44</publishTime>
+    </File>
+    <File Include="Scripts/jquery.Jcrop.js">
+      <publishTime>01/22/2021 23:15:48</publishTime>
+    </File>
+    <File Include="Scripts/jquery.Jcrop.min.js">
+      <publishTime>01/22/2021 23:15:48</publishTime>
+    </File>
+    <File Include="Scripts/ManpowerPlanning.js">
+      <publishTime>08/04/2019 13:13:59</publishTime>
+    </File>
+    <File Include="Scripts/Medicine.js">
+      <publishTime>07/04/2021 20:25:40</publishTime>
+    </File>
+    <File Include="Scripts/PrescriptionManagement.js">
+      <publishTime>04/17/2021 22:23:11</publishTime>
+    </File>
+    <File Include="Scripts/Report/ManpowerShortageAndExcessReport.js">
+      <publishTime>08/16/2019 02:41:00</publishTime>
+    </File>
+    <File Include="Scripts/ResourceRequisition.js">
+      <publishTime>07/06/2019 17:49:15</publishTime>
+    </File>
+    <File Include="Scripts/ResourceRequisitionApproval.js">
+      <publishTime>07/06/2019 17:57:59</publishTime>
+    </File>
+    <File Include="Scripts/SmartRX.js">
+      <publishTime>11/27/2021 01:29:50</publishTime>
+    </File>
+    <File Include="Scripts/SmartRXApproval.js">
+      <publishTime>07/22/2021 21:45:44</publishTime>
+    </File>
+    <File Include="Views/Chember/Index.cshtml">
+      <publishTime>02/05/2021 23:38:03</publishTime>
+    </File>
+    <File Include="Views/DiagonosticTest/Index.cshtml">
+      <publishTime>02/07/2021 12:02:36</publishTime>
+    </File>
+    <File Include="Views/Doctor/Index.cshtml">
+      <publishTime>02/11/2021 16:34:12</publishTime>
+    </File>
+    <File Include="Views/FAQSetup/Index.cshtml">
+      <publishTime>11/09/2021 23:32:14</publishTime>
+    </File>
+    <File Include="Views/FileManagement/Index.cshtml">
+      <publishTime>12/20/2021 02:07:26</publishTime>
+    </File>
+    <File Include="Views/Instruction/Index.cshtml">
+      <publishTime>03/05/2021 20:17:55</publishTime>
+    </File>
+    <File Include="Views/ManpowerPlanning/Index.cshtml">
+      <publishTime>07/06/2019 17:16:46</publishTime>
+    </File>
+    <File Include="Views/Medicine/Generic.cshtml">
+      <publishTime>07/05/2021 21:00:08</publishTime>
+    </File>
+    <File Include="Views/Medicine/Index.cshtml">
+      <publishTime>07/05/2021 21:00:32</publishTime>
+    </File>
+    <File Include="Views/Medicine/Manufacturar.cshtml">
+      <publishTime>06/09/2021 21:36:20</publishTime>
+    </File>
+    <File Include="Views/Medicine/Medicine.cshtml">
+      <publishTime>07/05/2021 21:00:15</publishTime>
+    </File>
+    <File Include="Views/PrescriptionManagement/Index.cshtml">
+      <publishTime>04/17/2021 21:35:11</publishTime>
+    </File>
+    <File Include="Views/RecruitmentCommonReport/Index.cshtml">
+      <publishTime>08/07/2019 15:52:18</publishTime>
+    </File>
+    <File Include="Views/RecruitmentCommonReport/ManpowerShortageAndExcessReport.cshtml">
+      <publishTime>09/15/2020 19:56:11</publishTime>
+    </File>
+    <File Include="Views/ResourceRequisition/Index.cshtml">
+      <publishTime>07/06/2019 18:08:14</publishTime>
+    </File>
+    <File Include="Views/ResourceRequisitionApproval/Index.cshtml">
+      <publishTime>07/06/2019 17:59:36</publishTime>
+    </File>
+    <File Include="Views/Shared/Error.cshtml">
+      <publishTime>06/26/2019 12:02:12</publishTime>
+    </File>
+    <File Include="Views/Shared/_Layout.cshtml">
+      <publishTime>06/26/2019 12:02:12</publishTime>
+    </File>
+    <File Include="Views/Shared/_LoginPartial.cshtml">
+      <publishTime>06/26/2019 12:02:13</publishTime>
+    </File>
+    <File Include="Views/SmartRX/Index.cshtml">
+      <publishTime>11/27/2021 03:06:33</publishTime>
+    </File>
+    <File Include="Views/SmartRXApproval/Index.cshtml">
+      <publishTime>07/26/2021 21:19:35</publishTime>
+    </File>
+    <File Include="Views/SmartRXRecommendation/Index.cshtml">
+      <publishTime>07/26/2021 21:18:29</publishTime>
+    </File>
+    <File Include="Views/SmartRXUpdate/Index.cshtml">
+      <publishTime>11/27/2021 03:49:04</publishTime>
+    </File>
+    <File Include="Views/Web.config">
+      <publishTime>02/05/2021 23:25:24</publishTime>
+    </File>
+    <File Include="Views/_ViewStart.cshtml">
+      <publishTime>06/26/2019 08:01:36</publishTime>
+    </File>
+    <File Include="Web.config">
+      <publishTime>02/15/2021 21:38:30</publishTime>
+    </File>
+  </ItemGroup>
+</Project>

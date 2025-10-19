@@ -1,0 +1,147 @@
+﻿@using Project.Core.Models.Security
+@using Utility.Models
+@{
+    var session = Session["Session"] as AppSession;
+    var permission = TempData["ScreenPermission"] as ScreenPermission;
+
+    var collapse = "collapse";
+
+    if (session.UserAccessLevelType == UserAccessLevelTypes.Application)
+    {
+        collapse = "";
+    }
+}
+
+<div class="page-content">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="portlet box portlet-blue">
+                <div class="portlet-header">
+                    <div class="caption">
+                        Wrong Log In Information
+                    </div>
+                    <div class="tools">
+                        <i class="fa fa-chevron-up"></i>
+                    </div>
+                </div>
+                <div class="portlet-body">
+                    <div class="form-horizontal">
+                        <form name="DeptWiseEmployee" id="DeptWiseEmployee" action="javascript:;">
+                            <div class="form-group @collapse">
+                                <div class="col-md-2 control-label">
+                                    Company
+                                </div>
+                                <div class="col-md-4">
+                                    @Html.DropDownList("IdentityCode", ViewBag.Companies as IEnumerable<SelectListItem>, new { @class = "form-control", @name = "IdentityCode", @id = "IdentityCode" })
+                                </div>
+                            </div>
+
+                            <div class="panel panel-default">
+                                <div class="panel-heading ">
+                                    Filter Selection
+                                </div>
+                                <div class="panel-body">
+                                    <div class="form-group">
+                                        <label class="col-md-2">
+                                            User Name
+                                        </label>
+                                        <div class="col-md-3 ">
+                                            <select class="allCombo form-control" id="UserName" name="UserName"></select>
+                                        </div>
+
+                                    </div>
+                                    <div class="form-group">
+                                        <div class="col-md-2 ">
+                                            <label>
+                                                From Date
+                                            </label>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="input-group date">
+                                                @Html.TextBox(" ", null, new { @class = "form-control datepicker-not-allow-futuredate", @placeholder = "From Date", @readonly = "readonly", id = "fromDate", name = "FromDate" })
+                                                <div class="input-group-addon">
+                                                    <i class="fa fa-calendar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <label>
+                                                To Date
+                                            </label>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="input-group date">
+                                                @Html.TextBox(" ", null, new { @class = "form-control datepicker-not-allow-futuredate", @placeholder = "To Date", @readonly = "readonly", id = "toDate", name = "ToDate" })
+                                                <div class="input-group-addon">
+                                                    <i class="fa fa-calendar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <br />
+                                    <div class="form-group">
+                                        <div class="col-md-2"></div>
+                                        <div class="col-md-3">
+                                            <label>
+                                                <input type="radio" class="form-element" value="false" checked="checked" name="IsWrongLogin" />  User Log In Report
+                                            </label>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label>
+                                                <input type="radio" class="form-element" value="true" name="IsWrongLogin" />   Wrong Log In Try Report
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+
+                            @if (session.UserAccessLevelType == UserAccessLevelTypes.Application || permission.CanView)
+                            {
+                                <div class="row">
+                                    <div class="form-actions">
+                                        <div class="col-md-offset-3 col-md-9">
+                                            <button class="btn btn-primary " id="BtnSearch" type="button"><i class="fa fa-search"></i>&nbsp; Preview</button>
+                                            <button class="btn btn-blue " id="BtnExport" type="button"><i class="fa fa-cloud-download"></i>&nbsp; Export</button>
+                                            <button class="btn btn-green" type="button" id="BtnClear"><i class="fa fa-refresh"></i>&nbsp; Clear</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-md-3 control-label" for="ExportType">
+                                        Export Format
+                                    </label>
+                                    <div class="col-md-3">
+                                        <select class="form-control" id="ExportType" name="ExportType"></select>
+                                    </div>
+                                </div>
+
+                            }
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts
+{
+    <script type="text/javascript" src="~/Areas/Security/Scripts/WrongLogInInformation.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function() {
+            WrongLogin.init();
+            var vmMsg = @Html.Raw(Json.Encode(ViewBag.Message))
+            if (vmMsg != null) {
+                ShowNotification(vmMsg.MessageType, vmMsg.CurrentMessage, vmMsg.MessageList, vmMsg.RedirectUrl);
+            }
+
+        });
+    </script>
+
+}
+
+
+
+

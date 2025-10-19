@@ -1,0 +1,89 @@
+﻿
+
+@using Utility.Models
+@model IEnumerable<UserRole>
+@{
+    Layout = null;
+    ViewBag.Title = "User Role Setup";
+    var session = Session["Session"] as AppSession;
+    var permission = TempData["ScreenPermission"] as ScreenPermission;
+}
+
+
+
+@if (Model != null)
+{
+    <table id="tblUserRole" class="table table-bordered table-striped table-hover">
+        <thead>
+            <tr><th>Role Name</th><th>Description</th><th class="collapse">Company</th><th>Action</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var v in Model)
+            {
+                <tr>
+                    <td>@v.RoleName</td>
+                    <td>@v.RoleDescription</td>
+                    
+                   
+                    <td class="collapse">@v.ClientCompany.CompanyName</td>
+                    @if (session.UserAccessLevelType == UserAccessLevelTypes.Application || permission.CanModify)
+                    {
+                        <td class="action-md">
+                            <a class="btn btn-primary btn-xs updateuserrole" id="RoleEdit_@v.RoleId" href="@Url.Action("CreateOrUpdateRole", "UserRole", new {userRoleId = v.RoleId})"><i class="fa fa-edit"></i>&nbsp; Edit</a>
+                        </td>
+                    }
+                    else
+                    {
+                        <td></td>
+                    }
+                    @if (session.UserAccessLevelType == UserAccessLevelTypes.Application || permission.CanDelete)
+                    {
+                        <td class="action-md">
+                            <a class="btn btn-danger btn-xs deleteuserrole" id="RoleDelete_@v.RoleId" href="@Url.Action("CreateOrUpdateRole", "UserRole", new {userRoleId = v.RoleId})"><i class="fa fa-trash-o"></i>&nbsp; Delete</a>
+                        </td>
+                    }
+                    else
+                    {
+                        <td></td>
+                    }
+                    
+                    
+
+                </tr>
+            }
+
+        </tbody>
+    </table>
+}
+
+<script>
+
+    $(document).ready(function () {
+        window.MakePagination('tblUserRole');
+        $('.updateuserrole').click(function (e) {
+            e.preventDefault();
+            var userRoleId = $(this).prop('id').split('_')[1];
+            $.get('@Url.Action("GetUserRoleInfo", "UserRole")', { userRoleId: userRoleId }, function (res) {
+                SetFormData(res);
+            });
+        });
+
+        $('.deleteuserrole').click(function (e) {
+            e.preventDefault();
+            var userRoleId = $(this).prop('id').split('_')[1];
+            $.post('@Url.Action("Delete", "UserRole")', { userRoleId: userRoleId }, function (res) {
+                if (res) {
+                    ShowNotification(res.MessageType, res.CurrentMessage);
+                    window.location.reload();
+                }
+
+            });
+        });
+
+
+    });
+
+</script>
+
+
+

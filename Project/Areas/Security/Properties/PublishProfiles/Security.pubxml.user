@@ -1,0 +1,243 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+This file is used by the publish/package process of your Web project. You can customize the behavior of this process
+by editing this MSBuild file. In order to learn more about this please visit http://go.microsoft.com/fwlink/?LinkID=208121. 
+-->
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <_PublishTargetUrl>C:\Rafat\Published\PMS\Areas\Security</_PublishTargetUrl>
+  </PropertyGroup>
+  <ItemGroup>
+    <File Include="bin/BitMiracle.Docotic.Pdf.dll">
+      <publishTime>01/04/2016 23:16:14</publishTime>
+    </File>
+    <File Include="bin/CrystalDecisions.CrystalReports.Engine.dll">
+      <publishTime>05/29/2015 05:41:18</publishTime>
+    </File>
+    <File Include="bin/CrystalDecisions.ReportAppServer.ClientDoc.dll">
+      <publishTime>05/29/2015 05:41:18</publishTime>
+    </File>
+    <File Include="bin/CrystalDecisions.ReportAppServer.CommLayer.dll">
+      <publishTime>05/29/2015 05:41:18</publishTime>
+    </File>
+    <File Include="bin/CrystalDecisions.ReportAppServer.CommonControls.dll">
+      <publishTime>05/29/2015 05:41:20</publishTime>
+    </File>
+    <File Include="bin/CrystalDecisions.ReportAppServer.CommonObjectModel.dll">
+      <publishTime>05/29/2015 05:41:20</publishTime>
+    </File>
+    <File Include="bin/CrystalDecisions.ReportAppServer.Controllers.dll">
+      <publishTime>05/29/2015 05:41:20</publishTime>
+    </File>
+    <File Include="bin/CrystalDecisions.ReportAppServer.CubeDefModel.dll">
+      <publishTime>05/29/2015 05:41:20</publishTime>
+    </File>
+    <File Include="bin/CrystalDecisions.ReportAppServer.DataDefModel.dll">
+      <publishTime>05/29/2015 05:41:20</publishTime>
+    </File>
+    <File Include="bin/CrystalDecisions.ReportAppServer.DataSetConversion.dll">
+      <publishTime>05/29/2015 05:41:20</publishTime>
+    </File>
+    <File Include="bin/CrystalDecisions.ReportAppServer.ObjectFactory.dll">
+      <publishTime>05/29/2015 05:41:20</publishTime>
+    </File>
+    <File Include="bin/CrystalDecisions.ReportAppServer.Prompting.dll">
+      <publishTime>05/29/2015 05:41:20</publishTime>
+    </File>
+    <File Include="bin/CrystalDecisions.ReportAppServer.ReportDefModel.dll">
+      <publishTime>05/29/2015 05:41:20</publishTime>
+    </File>
+    <File Include="bin/CrystalDecisions.ReportAppServer.XmlSerialize.dll">
+      <publishTime>05/29/2015 05:41:20</publishTime>
+    </File>
+    <File Include="bin/CrystalDecisions.ReportSource.dll">
+      <publishTime>05/29/2015 05:41:20</publishTime>
+    </File>
+    <File Include="bin/CrystalDecisions.Shared.dll">
+      <publishTime>05/29/2015 05:41:20</publishTime>
+    </File>
+    <File Include="bin/DnsClient.dll">
+      <publishTime>05/01/2017 09:09:22</publishTime>
+    </File>
+    <File Include="bin/ExcelDataReader.DataSet.dll">
+      <publishTime>05/02/2019 04:39:58</publishTime>
+    </File>
+    <File Include="bin/ExcelDataReader.dll">
+      <publishTime>05/02/2019 04:39:52</publishTime>
+    </File>
+    <File Include="bin/HRMS.Core.dll">
+      <publishTime>10/28/2020 16:35:42</publishTime>
+    </File>
+    <File Include="bin/Ionic.Zip.dll">
+      <publishTime>01/04/2016 23:16:14</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Web.Infrastructure.dll">
+      <publishTime>11/28/2016 19:54:34</publishTime>
+    </File>
+    <File Include="bin/MongoDB.Bson.dll">
+      <publishTime>06/27/2018 01:23:46</publishTime>
+    </File>
+    <File Include="bin/MongoDB.Driver.Core.dll">
+      <publishTime>06/27/2018 01:23:56</publishTime>
+    </File>
+    <File Include="bin/MongoDB.Driver.dll">
+      <publishTime>06/27/2018 01:24:04</publishTime>
+    </File>
+    <File Include="bin/Newtonsoft.Json.dll">
+      <publishTime>11/28/2016 19:54:34</publishTime>
+    </File>
+    <File Include="bin/Project.Core.dll">
+      <publishTime>03/16/2021 22:43:42</publishTime>
+    </File>
+    <File Include="bin/Security.dll">
+      <publishTime>03/16/2021 22:43:51</publishTime>
+    </File>
+    <File Include="bin/stdole.dll">
+      <publishTime>03/18/2010 23:21:56</publishTime>
+    </File>
+    <File Include="bin/System.Buffers.dll">
+      <publishTime>11/05/2016 04:55:30</publishTime>
+    </File>
+    <File Include="bin/System.Runtime.InteropServices.RuntimeInformation.dll">
+      <publishTime>06/11/2016 23:14:28</publishTime>
+    </File>
+    <File Include="bin/System.Web.Helpers.dll">
+      <publishTime>11/28/2016 19:54:34</publishTime>
+    </File>
+    <File Include="bin/System.Web.Mvc.dll">
+      <publishTime>11/28/2016 19:54:32</publishTime>
+    </File>
+    <File Include="bin/System.Web.Razor.dll">
+      <publishTime>01/28/2015 18:02:32</publishTime>
+    </File>
+    <File Include="bin/System.Web.WebPages.Deployment.dll">
+      <publishTime>11/28/2016 19:54:34</publishTime>
+    </File>
+    <File Include="bin/System.Web.WebPages.dll">
+      <publishTime>11/28/2016 19:54:34</publishTime>
+    </File>
+    <File Include="bin/System.Web.WebPages.Razor.dll">
+      <publishTime>11/28/2016 19:54:34</publishTime>
+    </File>
+    <File Include="bin/Utility.dll">
+      <publishTime>03/16/2021 22:42:51</publishTime>
+    </File>
+    <File Include="DataSets/RoleWiseScreenPermission.xsc">
+      <publishTime>02/26/2019 16:29:28</publishTime>
+    </File>
+    <File Include="DataSets/RoleWiseScreenPermission.xss">
+      <publishTime>02/26/2019 16:29:28</publishTime>
+    </File>
+    <File Include="favicon.ico">
+      <publishTime>02/26/2019 16:29:28</publishTime>
+    </File>
+    <File Include="fonts/glyphicons-halflings-regular.eot">
+      <publishTime>02/26/2019 16:29:28</publishTime>
+    </File>
+    <File Include="fonts/glyphicons-halflings-regular.svg">
+      <publishTime>02/26/2019 16:29:28</publishTime>
+    </File>
+    <File Include="fonts/glyphicons-halflings-regular.ttf">
+      <publishTime>02/26/2019 16:29:28</publishTime>
+    </File>
+    <File Include="fonts/glyphicons-halflings-regular.woff">
+      <publishTime>02/26/2019 16:29:28</publishTime>
+    </File>
+    <File Include="packages.config">
+      <publishTime>02/26/2019 16:29:28</publishTime>
+    </File>
+    <File Include="Reports/RptRoleWiseScreenPermission.rpt">
+      <publishTime>02/26/2019 16:29:28</publishTime>
+    </File>
+    <File Include="Reports/RptUserActivity.rpt">
+      <publishTime>03/24/2019 12:17:30</publishTime>
+    </File>
+    <File Include="Reports/RptUserList.rpt">
+      <publishTime>06/08/2020 01:30:14</publishTime>
+    </File>
+    <File Include="Reports/RptWrongLoginInformation.rpt">
+      <publishTime>02/26/2019 16:29:28</publishTime>
+    </File>
+    <File Include="Scripts/applicaitonWiseScreen.js">
+      <publishTime>02/26/2019 16:29:28</publishTime>
+    </File>
+    <File Include="Scripts/QueryExecution.js">
+      <publishTime>06/27/2019 11:21:09</publishTime>
+    </File>
+    <File Include="Scripts/SelfServiceCategoryWiseScreen.js">
+      <publishTime>02/26/2019 16:29:28</publishTime>
+    </File>
+    <File Include="Scripts/User.js">
+      <publishTime>03/23/2019 18:17:26</publishTime>
+    </File>
+    <File Include="Scripts/UserActivity.js">
+      <publishTime>05/14/2020 02:26:28</publishTime>
+    </File>
+    <File Include="Scripts/UserList.js">
+      <publishTime>05/14/2020 02:07:14</publishTime>
+    </File>
+    <File Include="Scripts/WrongLoginInformation.js">
+      <publishTime>02/26/2019 16:29:28</publishTime>
+    </File>
+    <File Include="Views/ApplicationClient/Index.cshtml">
+      <publishTime>02/26/2019 16:29:28</publishTime>
+    </File>
+    <File Include="Views/ApplicationClient/SetScreens.cshtml">
+      <publishTime>02/26/2019 16:29:28</publishTime>
+    </File>
+    <File Include="Views/ApplicationClient/_GetSubModules.cshtml">
+      <publishTime>02/26/2019 16:29:28</publishTime>
+    </File>
+    <File Include="Views/EmailTemplateSetup/CreateTemplate.cshtml">
+      <publishTime>12/25/2020 20:38:32</publishTime>
+    </File>
+    <File Include="Views/QueryExecution/Index.cshtml">
+      <publishTime>12/25/2020 20:38:32</publishTime>
+    </File>
+    <File Include="Views/Screen/Index.cshtml">
+      <publishTime>02/26/2019 16:29:28</publishTime>
+    </File>
+    <File Include="Views/SecurityPolicySetup/Index.cshtml">
+      <publishTime>02/26/2019 16:29:28</publishTime>
+    </File>
+    <File Include="Views/SecurityReport/RoleWiseScreenPermission.cshtml">
+      <publishTime>12/25/2020 20:38:32</publishTime>
+    </File>
+    <File Include="Views/SecurityReport/UserActivityReport.cshtml">
+      <publishTime>12/25/2020 20:38:32</publishTime>
+    </File>
+    <File Include="Views/SecurityReport/UserListReport.cshtml">
+      <publishTime>12/25/2020 20:38:32</publishTime>
+    </File>
+    <File Include="Views/SecurityReport/WrongLoginInformationReport.cshtml">
+      <publishTime>12/25/2020 20:38:32</publishTime>
+    </File>
+    <File Include="Views/User/ChangePassword.cshtml">
+      <publishTime>03/16/2021 22:01:34</publishTime>
+    </File>
+    <File Include="Views/User/Index.cshtml">
+      <publishTime>03/16/2021 21:35:28</publishTime>
+    </File>
+    <File Include="Views/User/_UserList.cshtml">
+      <publishTime>02/26/2019 16:29:28</publishTime>
+    </File>
+    <File Include="Views/UserRole/Index.cshtml">
+      <publishTime>02/26/2019 16:29:29</publishTime>
+    </File>
+    <File Include="Views/UserRole/RoleWiseScreenPermission.cshtml">
+      <publishTime>06/29/2019 17:05:09</publishTime>
+    </File>
+    <File Include="Views/UserRole/_UserRoleList.cshtml">
+      <publishTime>02/26/2019 16:29:28</publishTime>
+    </File>
+    <File Include="Views/Web.config">
+      <publishTime>12/25/2020 20:43:32</publishTime>
+    </File>
+    <File Include="Views/_ViewStart.cshtml">
+      <publishTime>02/26/2019 16:29:28</publishTime>
+    </File>
+    <File Include="Web.config">
+      <publishTime>02/16/2021 02:38:41</publishTime>
+    </File>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,260 @@
+﻿@using Project.Core.Models.Security
+@using Utility.Models
+@{
+    var session = Session["Session"] as AppSession;
+    var permission = TempData["ScreenPermission"] as ScreenPermission;
+}
+
+<style>
+    .wrapper{
+  display: inline-flex;
+  height: 70px;
+  width: 400px;
+  align-items: center;
+  border-radius: 7px;
+  padding: 12px 10px;
+  font-size:13px;
+}
+.wrapper .option{
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  margin: 0 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  padding: 0 5px;
+  border: 2px solid lightgrey;
+  transition: all 0.3s ease;
+}
+    .wrapper .option .dot{
+  height: 15px;
+  width: 15px;
+  background: #d9d9d9;
+  border-radius: 50%;
+  position: relative;
+}
+.wrapper .option .dot::before{
+  position: absolute;
+  content: "";
+  top: 4px;
+  left: 4px;
+  width: 8px;
+  height: 8px;
+  background: #0069d9;
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(1.5);
+  transition: all 0.3s ease;
+}
+input[type="radio"]{
+  display: none;
+}
+#option-1:checked:checked ~ .option-1,
+#option-2:checked:checked ~ .option-2{
+  border-color: #0069d9;
+  background: #c0dcfa;
+}
+#option-1:checked:checked ~ .option-1 .dot,
+#option-2:checked:checked ~ .option-2 .dot{
+  background: #fff;
+}
+#option-1:checked:checked ~ .option-1 .dot::before,
+#option-2:checked:checked ~ .option-2 .dot::before{
+  opacity: 1;
+  transform: scale(1);
+}
+</style>
+
+<script id="templateCon" type="text/html">
+    <table class="table table-bordered table-striped table-hover" id="ConTable">
+        <thead>
+        <th class="collapse">QuestionType</th>
+        <th>SL</th>
+        <th>Question</th>
+        <th>Answer</th>
+
+        </thead>
+        <tbody>
+            {{#Model}}
+            <tr>
+                <td class="collapse"> {{QuestionType}}</td>
+                <td style="width:5%"> {{SL}}</td>
+                <td style="width:25%"> {{Question}}</td>
+                <td style="width:70%"> <textarea class="form-control" id="txt_{{SL}}">{{Answer}}</textarea> </td>
+            </tr>
+
+            {{/Model}}
+        </tbody>
+    </table>
+</script>
+
+<script id="templateConLab" type="text/html">
+    <table class="table table-bordered table-striped table-hover" id="ConTableLab">
+        <thead>
+        <th class="collapse">ID</th>
+        <th>Test</th>
+        <th>Updated</th>
+        <th>Action</th>
+        </thead>
+        <tbody>
+            {{#Model2}}
+            <tr>
+                <td class="collapse"> {{TestID}}</td>
+                <td> {{TestName}}</td>
+                <td>
+                    {{#IsUpdated}}
+                    <i style="color:green;" class="fa fa-check-circle"></i>
+                    {{/IsUpdated}}
+                    {{^IsUpdated}}
+                    <i style="color:red;" class="fa fa-times-circle"></i>
+                    {{/IsUpdated}}
+                </td>
+                <td class="action-sm">
+                    <a class="btn btn-primary btn-xs" onclick="FAQSetup.LoadData('{{TestID}}')"><i class="fa fa-edit"></i> Select</a>
+                </td>
+            </tr>
+
+            {{/Model2}}
+        </tbody>
+    </table>
+</script>
+
+<script id="templateConGeneric" type="text/html">
+    <table class="table table-bordered table-striped table-hover" id="ConTableGeneric">
+        <thead>
+        <th class="collapse">ID</th>
+        <th>Generic</th>
+        <th>Updated</th>
+        <th>Action</th>
+        </thead>
+        <tbody>
+            {{#Model}}
+            <tr>
+                <td class="collapse"> {{GenericID}}</td>
+                <td> {{GenericName}}</td>
+                <td>
+                    {{#IsUpdated}}
+                    <i style="color:green;" class="fa fa-check-circle"></i>
+                    {{/IsUpdated}}
+                    {{^IsUpdated}}
+                    <i style="color:red;" class="fa fa-times-circle"></i>
+                    {{/IsUpdated}}
+                </td>
+                <td class="action-sm">
+                    <a class="btn btn-primary btn-xs" onclick="FAQSetup.LoadData('{{GenericID}}')"><i class="fa fa-edit"></i> Select</a>
+                </td>
+            </tr>
+
+            {{/Model}}
+        </tbody>
+    </table>
+</script>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="portlet box portlet-blue">
+            <div class="portlet-header">
+                <div class="caption">
+                    FAQ Setup
+                </div>
+                <div class="tools">
+                    <i class="fa fa-chevron-up"></i>
+                </div>
+            </div>
+            <div class="portlet-body">
+                <div class="row">
+                    <div class="wrapper">
+                        <input type="radio" name="select" value="Lab" id="option-1" checked>
+                        <input type="radio" name="select" value="Medicine" id="option-2">
+                        <label for="option-1" class="option option-1">
+                            <div class="dot"></div>
+                            <span>&nbsp;Lab</span>
+                        </label>
+                        <label for="option-2" class="option option-2">
+                            <div class="dot"></div>
+                            <span>&nbsp;Medicine</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="form-group collapse" id="divTest">
+                        <div class="col-md-10">
+                            <select class="form-control" id="TestID" name="TestID"></select>
+                        </div>
+                    </div>
+                    <div class="form-group collapse" id="divGeneric">
+                        <div class="col-md-10">
+                            <select class="form-control" id="GenericID" name="GenericID"></select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-md-5">
+                            <select class="form-control" id="Filter" name="Filter">
+                                <option value="Priority">Priority Based</option>
+                                <option value="All">All Data</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <br />
+                <div class="table-responsive" id="div-list2">
+                <br />
+                
+
+            </div>
+        </div>
+    </div>
+</div>
+
+    <div id="FAQModal" role="dialog" class="modal fade">
+
+        <div class="row">
+
+            <div class="col-md-offset-2 col-lg-8">
+                <div class="portlet box portlet-blue">
+                    <div class="portlet-header">
+                        <div class="caption">FAQ List</div>
+                        <button class="close" data-dismiss="modal" style="color:#FFF;">x</button>
+                    </div>
+
+                    <div class="portlet-body">
+                        <div class="form-horizontal">
+                            <form name="frmDoctorModal" id="frmDoctorModal" action="javascript:;">
+
+                                <div class="row">
+                                    <div class="table-responsive" id="div-list">
+                                    </div>
+                                </div>
+                                <div class="form-actions">
+                                    <div class="col-md-offset-2 col-md-9">
+                                        <button id="BtnSave" class="btn btn-primary ladda-button" data-style="expand-left" type="button"> <i class="fa fa-save"></i>&nbsp;Save</button>
+                                        <button id="BtnReset" class="btn btn-green" data-dismiss="modal" type="button"><i class="fa fa-refresh"></i>&nbsp;Close</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+@section scripts{
+    <script type="text/javascript" src="~/Areas/Prescription/Scripts/FAQSetup.js"></script>
+    <script>
+        $(document).ready(function () {
+            FAQSetup.init();
+        });
+    </script>
+
+}
+
+
+
+
+
+
+
+

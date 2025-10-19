@@ -1,0 +1,147 @@
+﻿@using Utility.Models
+@model IEnumerable<Project.Core.Models.Security.RoleWiseScreenPermission>
+
+@{
+    var appSession = Session["Session"] as AppSession;
+    Layout = "~/Views/Shared/_DashBoardLayout.cshtml";
+}
+
+<style type="text/css">
+    #div-module {
+        display: block;
+        overflow: auto;
+    }
+
+    .g {
+        padding: 40px;
+        font-size: 2em;
+        float: left;
+        margin-right: 2%;
+        position:relative;
+        margin-bottom: 20px;
+        opacity: .9;
+    }
+
+    .g5 {
+        width: 18.4%;
+    }
+
+    .g4 {
+        width: 23.5%;
+    }
+
+    .g3 {
+        width: 32%;
+    }
+
+    .g2 {
+        width: 49%;
+    }
+
+    .g1 {
+        width: 100%;
+    }
+
+        .g5:nth-child(5n+5), .g4:nth-child(4n+4), .g3:nth-child(3n+3), .g2:nth-child(2n+2), .g1:nth-child(n+1) {
+            margin-right: 0 !important;
+        }
+
+    .power-off {
+        font-size: 3em;
+        color: #FFC34C;
+    }
+
+        .power-off:hover {
+            color: #ff6a00;
+            cursor: pointer;
+        }
+
+    
+    
+</style>
+
+
+
+
+
+<div style="margin:5%;">
+    <div style="text-align:center; width:100%;">
+        <img src="~/Images/Icons/ClientLogo.png" /><br />
+        <span style="color:olive; font-size:1.2em; font-weight:bold;">@appSession.ClientName</span>
+    </div>
+    <div class="row">
+        <div class="col-md-6">
+            <img src="~/Images/Icons/@ViewBag.ApplicationIcon" />
+        </div>
+        <div class="col-md-6" style="text-align:right">
+            <a title="Sign Out" class="power-off" href="@Url.Action("Logout", "Login")">
+                <i class="fa fa-power-off">
+
+                </i>
+            </a>
+        </div>
+    </div>
+    <div id="div-module">
+
+
+        @if (Model != null && Model.Count() != 0)
+        {
+             foreach (var v in Model.GroupBy(o => new {o.ModueId, o.ModuleName, o.ModuleIconName}).Select(o => new {Text = o.Key.ModuleName, Value = o.Key.ModueId, Icon = o.Key.ModuleIconName}))
+                {
+                    <a class="g btn btn-primary" style="text-align: center;" href="@Url.Action("Module", "Dashboard", new {Area = "", moduleId = @v.Value}, null)">
+                        <i class="fa @v.Icon"></i><br />
+                        @v.Text
+                    </a>
+                }
+            
+        }
+        else
+        {
+            <div class="col-md-9" style="text-align: center; font-size: 25px; color: red" align="center">
+                User has no previledge for this application. Please communicate with Admin!!!!
+            </div>
+        }
+
+
+    </div>
+</div>
+
+
+
+@section scripts{
+    <script>
+
+        Resize();
+
+        window.onresize = function (event) {
+            Resize();
+        };
+
+        function Resize() {
+            var width = parseInt($('#div-module').width());
+            $('.g').removeClass('g5 g4 g3 g2 g1');
+
+            if (width > 1280) {
+                $('.g').addClass('g5');
+            }
+            else if (width >= 1024 && width < 1280) {
+                $('.g').addClass('g4');
+            }
+            else if (width >= 700 && width < 1024) {
+                $('.g').addClass('g3');
+            }
+            else if (width >= 450 && width < 700) {
+                $('.g').addClass('g2');
+            }
+            else if (width < 450) {
+                $('.g').addClass('g1');
+            }
+        }
+
+
+    </script>
+}
+
+
+
+

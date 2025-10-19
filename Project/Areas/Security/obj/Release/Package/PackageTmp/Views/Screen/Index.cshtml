@@ -1,0 +1,256 @@
+﻿
+<div class="page-content">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="portlet box portlet-blue">
+                <div class="portlet-header">
+                    <div class="caption">
+                        Manage Screens
+                    </div>
+                    <div class="tools">
+                        <i class="fa fa-chevron-up"></i>
+                    </div>
+                </div>
+                <div class="portlet-body">
+                    <div class="form-horizontal form-separated">
+                        <form method="post" id="frm-Screen" data-bv-feedbackicons-valid="glyphicon glyphicon-ok" data-bv-feedbackicons-invalid="glyphicon glyphicon-remove" data-bv-feedbackicons-validating="glyphicon glyphicon-refresh">
+                            <div class="form-body">
+                                <div class="form-group">
+                                    <div class="col-md-2 control-label">
+                                        Module
+                                    </div>
+                                    <div class="col-md-4">
+                                        @Html.DropDownList("ModuleId", ViewBag.Modules as IEnumerable<SelectListItem>, new { @class = "form-control" })
+                                    </div>
+                                    <div class="col-md-2 control-label">
+                                        Sub Modules
+                                    </div>
+                                    <div class="col-md-4">
+
+                                        <select id="SubModuleId" name="SubModuleId" class="form-control"></select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="col-md-2 control-label">
+                                        Parent Screen
+                                    </div>
+                                    <div class="col-md-4">
+                                        <select id="ParentScreenCode" name="ParentScreenCode" class="form-control"></select>
+                                    </div>
+                                    <div class="col-md-2 control-label">
+                                        Screen Name
+                                    </div>
+                                    <div class="col-md-4">
+                                        <input id="ScreenName" name="ScreenName" type="text" class="form-control" data-bv-notempty="true" data-bv-notempty-message="Product Category is required and cannot be empty" />
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="col-md-2 control-label">
+                                        URL
+                                    </div>
+                                    <div class="col-md-10">
+                                        <input id="URL" name="URL" type="text" class="form-control" />
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="col-md-2 control-label">
+                                        Description
+                                    </div>
+                                    <div class="col-md-6">
+                                        <input id="Description" name="Description" type="text" class="form-control" />
+                                    </div>
+                                    <div class="col-md-2">
+
+                                        <div class="checkbox">
+                                            <label>
+                                                <input name="IsRequiredForApproval" type="checkbox"> Approval Required
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <div class="checkbox">
+                                            <label>
+                                                <input name="IsFinancialScreen" type="checkbox"> Financial Screen
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="col-md-offset-2 col-md-10">
+                                        <input type="button" id="btnSave" value="Save" class="btn btn-primary" />
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <h4>Screen List</h4>
+                    <div class="form-inline">
+                        <div class="form-group">
+                            @Html.DropDownList("Src-ModuleId", ViewBag.Modules as IEnumerable<SelectListItem>, new { @class = "form-control" })
+                        </div>
+                        <div class="form-group">
+                            <select id="Src-SubModuleId" class="form-control"></select>
+                        </div>
+                    </div>
+                    <br />
+                    <div class="table-responsive" id="div-screen-list">
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script id="templateScreens" type="text/html">
+    <table class="table table-bordered table-striped table-hover" id="example">
+        <thead>
+        <th>Code</th>
+        <th>Name</th>
+        <th>URL</th>
+        <th>Approval</th>
+        <th>Financial Screen</th>
+        <th class="action-sm">Action</th>
+        </thead>
+        {{#Screens}}
+        <tr>
+            <td>{{ScreenCode}}</td>
+            <td>{{ScreenName}}</td>
+            <td>{{URL}}</td>
+            <td>{{IsRequiredForApproval}}</td>
+            <td>{{IsFinancialScreen}}</td>
+
+            <td><a class="btn btn-primary btn-xs" href="javascript:;" onclick="Lock({{ScreenCode}})"><i class="fa fa-edit"></i>Edit</a></td>
+        </tr>
+        {{/Screens}}
+    </table>
+</script>
+
+@section scripts{
+    <script type="text/javascript">
+        //var msg = '@Html.Raw(Json.Encode(ViewBag.Message))'
+        //ShowNotification(msg.MessageType, msg.CurrentMessage);
+
+        $(document).ready(function () {
+            LoadSubModules();
+            LoadSrcSubModules();
+
+            function LoadSubModules() {
+                var moduleId = $('#ModuleId').val();
+                $.ajax({
+                    url: '@Url.Action("GetSubmodules", "Screen")',
+                    type: 'get',
+                    async:false,
+                    data: {
+                        moduleId: moduleId
+                    },
+                    success: function (res) {
+                        var option = '';
+                        for (var i = 0; i < res.length; i++) {
+                            option += '<option value="' + res[i].SubModuleId + '">' + res[i].Name + '</option>';
+                        }
+                        $('#SubModuleId').empty().append(option);
+                        LoadScreens();
+                    },
+                    error: function () {
+                    }
+                });
+            }
+            function LoadSrcSubModules() {
+                var moduleId = $('#Src-ModuleId').val();
+                $.ajax({
+                    url: '@Url.Action("GetSubmodules", "Screen")',
+                    type: 'get',
+                    async: false,
+                    data: {
+                        moduleId: moduleId
+                    },
+                    success: function (res) {
+                        var option = '';
+                        for (var i = 0; i < res.length; i++) {
+                            option += '<option value="' + res[i].SubModuleId + '">' + res[i].Name + '</option>';
+                        }
+                        $('#Src-SubModuleId').empty().append(option);
+                        LoadSrcScreens();
+                    },
+                    error: function () {
+                    }
+                });
+            }
+
+            function LoadSrcScreens(){
+                var subModuleId = $('#Src-SubModuleId').val();
+                $.getJSON("Screen/GetScreens?subModuleId=" + subModuleId, function (data) {
+                    var templateWithData = Mustache.to_html($("#templateScreens").html(), { Screens: data });
+                    $("#div-screen-list").empty().html(templateWithData);
+                   
+                });
+            }
+
+            function LoadScreens() {
+                var subModuleId = $('#SubModuleId').val();
+                $.ajax({
+                    url: '@Url.Action("GetScreens", "Screen")',
+                    type: 'get',
+                    data: {
+                        subModuleId: subModuleId
+                    },
+                    success: function (res) {
+                        if (res.length > 0) {
+                            var option = '';
+                            for (var i = 0; i < res.length; i++) {
+                                option += '<option value="' + res[i].ScreenCode + '">' + res[i].ScreenName + '</option>';
+                            }
+                            $('#ParentScreenCode').empty().append(option);
+                        }
+                    },
+                    error: function () {
+                    }
+                });
+            }
+
+           
+
+            $('#ModuleId').change(function () {
+                LoadSubModules();
+            });
+            $('#SubModuleId').change(function () {
+                LoadScreens();
+            });
+
+            $('#Src-ModuleId').change(function () {
+                LoadSrcSubModules();
+            });
+
+            $('#Src-SubModuleId').change(function () {
+                LoadSrcScreens();
+            });
+
+            $('#btnSave').click(function(){
+
+                var form=$('#frm-Screen');
+                var is= $(form).bootstrapValidator({
+                    group:'form-control'
+                }).bootstrapValidator('validate');
+
+                //form.submit();
+                $.ajax({
+                    url: '@Url.Action("SaveScreen", "Screen")',
+                    type: 'post',
+                    data: $('#frm-Screen').serialize(),
+                    success: function (res) {
+                        ShowNotification(res.MessageType, res.CurrentMessage);
+                    },
+                    error: function () {
+                    }
+                });
+
+            });
+
+        });
+
+      
+    </script>
+}

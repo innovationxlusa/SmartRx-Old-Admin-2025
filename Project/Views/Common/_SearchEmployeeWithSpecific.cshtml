@@ -1,0 +1,405 @@
+﻿@using Utility.Models
+
+@{
+    var session = Session["Session"] as AppSession;
+    var collapse = "collapse";
+
+    if (session.UserAccessLevelType == UserAccessLevelTypes.Application)
+    {
+        collapse = "";
+    }
+}
+
+<script id="templateEmployeeModal" type="text/html">
+    <table class="table table-bordered table-striped table-hover" id="EmployeeDataTableModal">
+        <thead>
+        <th class="collapse">CompanyID</th>
+        <th>Employee ID</th>
+        <th>Employee Name</th>
+        <th>Select</th>
+
+        </thead>
+        <tbody>
+            {{#Employee}}
+
+            <tr>
+                <td class="collapse"> {{CompanyID}}</td>
+                <td> {{{EmployeeID}}}</td>
+                <td> {{EmployeeFullName}}</td>
+                <td class="action-sm">
+                    <a class="btn btn-primary btn-xs" onclick="OnSelect('{{CompanyID}}', '{{{EmployeeID}}}')"><i class="fa fa-check-square "></i> Select</a>
+                </td>
+            </tr>
+
+            {{/Employee}}
+        </tbody>
+    </table>
+</script>
+
+
+
+<div class="row">
+    <div class="col-lg-12">
+        <div class="portlet box portlet-blue collapse">
+            <div class="portlet-header" style="background-color: #264d73;">
+                <div class="caption" style="color: #ffffff">Search Employee</div>
+                <div class="tools">
+                    <i class="fa fa-chevron-up" style="color: #ffffff"></i>
+                </div>
+            </div>
+
+            <div class="portlet-body">
+                <div class="form-horizontal">
+                    <form name="frmEmployeeSarch" id="frmEmployeeSarch" action="javascript:;">
+
+                        <div class="row">
+                            @Html.Partial("_CompanyCode");
+
+                            <div class="row">
+                                <fieldset>
+                                    <legend>Employee Name</legend>
+                                    <div class="form-group">
+                                        <label class="col-md-4 control-label">
+                                            Employee Filtering
+                                        </label>
+                                        <div class="col-md-6">
+                                            <div class="input-group">
+                                                <input type="text" class="form-control input-sm" id="EmployeeName_Modal" placeholder="Name" maxlength="60" />
+                                                <span class="input-group-btn">
+                                                    <button id="ToggleSearch" class="btn btn-blue input-sm" type="button" data-toggle="tooltip" value="1"> <i class="fa fa-search-plus"></i> </button>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+
+
+                            <div class="row" id="div-advance-search">
+                                <fieldset>
+                                    <legend>Advance</legend>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="col-md-4 control-label">
+                                                Job Status
+                                            </label>
+                                            <div class="col-md-8">
+                                                <select class="form-control input-sm" id="JobStatusID_Modal" name="JobStatusID_Modal"></select>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label class="col-md-4 control-label">
+                                                Job Base
+                                            </label>
+                                            <div class="col-md-8">
+                                                <select class="form-control input-sm" id="JobbaseID_Modal" name="JobbaseID_Modal"></select>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label class="col-md-4 control-label">
+                                                Designation
+
+                                            </label>
+                                            <div class="col-md-8">
+                                                <select class="form-control input-sm" id="DesignationID_Modal" name="DesignationID_Modal"></select>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group collapse">
+                                            <label class="col-md-4 control-label">
+                                                JobLevel
+                                            </label>
+                                            <div class="col-md-8">
+                                                <select class="form-control input-sm" id="JobLevelID_Modal" name="DesignationID_Modal"></select>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label class="col-md-4 control-label">
+                                                Functional Designation
+                                            </label>
+                                            <div class="col-md-8">
+                                                <select class="form-control input-sm" id="FunctionalDesignationID_Modal" name="FunctionalDesignationID_Modal"></select>
+                                            </div>
+                                        </div>
+
+
+
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="col-md-4 control-label">
+                                                Division
+                                            </label>
+                                            <div class="col-md-8">
+                                                <select class="form-control input-sm" id="DivisionID_Modal" name="DivisionID_Modal"></select>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label class="col-md-4 control-label">
+                                                Branch
+                                            </label>
+                                            <div class="col-md-8">
+                                                <select class="form-control input-sm" id="AreaID_Modal" name="AreaID_Modal"></select>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label class="col-md-4 control-label">
+                                                Department
+                                            </label>
+                                            <div class="col-md-8">
+                                                <select class="form-control input-sm" id="ProjectID_Modal" name="ProjectID_Modal"></select>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label class="col-md-4 control-label">
+                                                Unit
+                                            </label>
+                                            <div class="col-md-8">
+                                                <select class="form-control input-sm" id="UnitID_Modal" name="UnitID_Modal"></select>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label class="col-md-4 control-label">
+                                                Cell
+                                            </label>
+                                            <div class="col-md-8">
+                                                <select class="form-control input-sm" id="SectionID_Modal" name="SectionID_Modal"></select>
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+                                </fieldset>
+                            </div>
+
+
+                            <div class="form-actions">
+                                <div class="col-md-offset-4 col-md-9">
+                                    <button class="btn btn-primary btn-sm ladda-button " data-style="expand-left" id="BtnSearchModal" type="button"><i class="fa fa-search"></i>&nbsp; Search</button>
+                                    <button id="BtnResetModal" class="btn btn-success btn-sm" type="button" onclick="ModalContentClear()"><i class="fa fa-refresh"></i>&nbsp;Clear</button>
+                                </div>
+                            </div>
+
+                        </div>
+
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="portlet box portlet-blue">
+            <div class="portlet-header">
+                <div class="caption">
+                    Employee List
+                </div>
+                <div class="tools">
+                    <i class="fa fa-chevron-up"></i>
+                </div>
+            </div>
+            <div class="portlet-body">
+                <div class="table-responsive" id="div-employee-list-modal">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<style type="text/css">
+    fieldset {
+        margin: 18px;
+        border: 1px solid silver;
+        padding: 4px;
+        border-radius: 2px;
+    }
+
+    legend {
+        padding: 2px;
+        font-size: 14px;
+        font-weight: bold;
+        color: gray;
+    }
+</style>
+
+
+<script type="text/javascript">
+    $(document).ready(function () {
+            MakePagination('EmployeeDataTableModal');
+            $("#div-advance-search").hide();
+            $('#ToggleSearch').prop('title', 'Show Advace Search');
+            LoadComboEmployeeSearchModal();
+           // $('[data-toggle="tooltip"]').tooltip();
+
+            $('#BtnSearchModal').click(function () {
+                searchEmployee();
+            });
+
+            $("#ToggleSearch").click(function () {
+                if (this.value == 1) {
+                    if ($('#JobStatusID_Modal').val() == null) {
+                        ShowLoader();
+                        //LoadComboEmployeeSearchModal();
+                        HideLoader();
+                    }
+                    $("#div-advance-search").slideToggle('slow');
+                    $('#ToggleSearch').val(0);
+                    $('#ToggleSearch').prop('title', 'Hide Advace Search');
+                    $('#ToggleSearch').html('<i class="fa fa-level-up"></i>');
+
+                } else {
+                    $("#div-advance-search").slideToggle('slow');
+                    $('#ToggleSearch').val(1);
+                    $('#ToggleSearch').prop('title', 'Show Advace Search');
+                    $('#ToggleSearch').html('<i class="fa fa-level-down"></i>');
+                }
+
+            });
+
+
+        }); // end document ready
+    function OnSelect(companyId, employeeId) {
+        var empId = employeeId;
+        var setCtrlName = $('#nextId').val();
+        var iCode = $('#identityCode').val();
+        if (empId != null && empId != '') {
+            $('#' + iCode).val(companyId);
+            $('#' + setCtrlName).val(empId);
+            var nextCall = $('#nextMethod').val();
+            if (nextCall) {
+                //window.opener[nextCall](); // for page method call;
+                if (nextCall.indexOf('.')!=-1) {
+                    window[nextCall.split('.')[0]][nextCall.split('.')[1]]();
+                } else {
+                    window[nextCall]();
+                }
+            }
+
+            $('#SearchEmployeeWithSpecificModal').modal('hide');
+        }
+    }
+
+    function LoadComboEmployeeSearchModal() {
+        var companyId = $('#CompanyID').val();
+        GetJobStatus("JobStatusID_Modal", companyId, true);
+        GetJobBases("JobbaseID_Modal", companyId, true);
+        GetDesignations("DesignationID_Modal", companyId, true);
+        GetJobLevels("JobLevelID_Modal", companyId, true);
+        GetCompanyDivisions("DivisionID_Modal", companyId, true);
+        GetAreas("AreaID_Modal", companyId, true);
+        GetSections("SectionID_Modal", companyId, true);
+        GetUnits("UnitID_Modal", companyId, true);
+        GetDepartments("ProjectID_Modal", companyId, true);
+        GetFunctionalDesignations("FunctionalDesignationID_Modal", companyId, true);
+        GetEmployeeDetails();        
+
+    }
+
+    function ModalContentClear() {
+        $('#JobStatusID_Modal').get(0).selectedIndex = 0;
+        $('#JobbaseID_Modal').get(0).selectedIndex = 0;
+        $('#DesignationID_Modal').get(0).selectedIndex = 0;
+        $('#JobLevelID_Modal').get(0).selectedIndex = 0;
+        $('#ProjectID_Modal').get(0).selectedIndex = 0;
+        $('#AreaID_Modal').get(0).selectedIndex = 0;
+        $('#UnitID_Modal').get(0).selectedIndex = 0;
+        $('#SectionID_Modal').get(0).selectedIndex = 0;
+        $('#DivisionID_Modal').get(0).selectedIndex = 0;
+        $('#FunctionalDesignationID_Modal').get(0).selectedIndex = 0;
+        GetEmployeeDetails();
+    }
+
+    function GetEmployeeDetails() {
+        var result = null;
+        var url = '/Common/GetEmployeeDetails';
+        $.ajax({
+            url: url,
+            method: 'get',
+            async: false,
+            data: {
+            },
+            success: function (data) {
+                if (data) {
+                    if (data.AreaID) {
+                        $('#AreaID_Modal').val(data.AreaID);
+                    }
+                    if (data.DivisionID) {
+                        $('#DivisionID_Modal').val(data.DivisionID);
+                    }
+                    if (data.DepartmentID) {
+                        $('#ProjectID_Modal').val(data.DepartmentID);
+                    }
+                    if (data.UnitID) {
+                        $('#UnitID_Modal').val(data.UnitID);
+                    }
+                    if (data.SectionID) {
+                        $('#SectionID_Modal').val(data.SectionID);
+                    }
+                }
+                searchEmployee();
+            },
+            error: function () { }
+        });
+    }
+
+    function searchEmployee() {
+        var url = '@Url.Action("SearchWithoutSelf", "Common")';
+        var companyId = $("#CompanyID").val();
+        var employeeName = $('#EmployeeName_Modal').val();
+        var jobStatusId = $('#JobStatusID_Modal').val();
+        var jobbaseId = $('#JobbaseID_Modal').val();
+        var designationId = $('#DesignationID_Modal').val();
+        var jobLevelId = $('#JobLevelID_Modal').val();
+        var projectId = $('#ProjectID_Modal').val();
+        var areaId = $('#AreaID_Modal').val();
+        var unitId = $('#UnitID_Modal').val();
+        var divisionId = $('#DivisionID_Modal').val();
+        var functionalDesignationId = $('#FunctionalDesignationID_Modal').val();
+
+        if (true) {
+            $.ajax({
+                url: url,
+                async: false,
+                method: 'get',
+                data: {
+                    companyId: companyId,
+                    employeeName: employeeName,
+                    jobStatusId: jobStatusId,
+                    jobbaseId: jobbaseId,
+                    designationId: designationId,
+                    jobLevelId: jobLevelId,
+                    projectId: projectId,
+                    areaId: areaId,
+                    unitId: unitId,
+                    divisionId: divisionId,
+                    functionalDesignationId: functionalDesignationId
+                },
+                success: function (res) {
+                    if (res == null) res = [];
+                    var templateWithData = Mustache.to_html($("#templateEmployeeModal").html(), { Employee: res });
+                    $("#div-employee-list-modal").empty().html(templateWithData);
+                    MakePagination('EmployeeDataTableModal');
+                },
+                error: function () {
+                }
+            });
+        }
+    }
+
+</script>
+
+
+

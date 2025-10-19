@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<parameters>
+  <parameter name="IIS Web Application Name" description="" value="innovationxl-001-site1" tags="IisApp">
+    <parameterEntry kind="ProviderPath" scope="IisApp" match="^C:\\Rafat\\Project\\PMS\\HRMS\\obj\\Release\\Package\\PackageTmp$" />
+    <parameterEntry kind="ProviderPath" scope="setAcl" match="^C:\\Rafat\\Project\\PMS\\HRMS\\obj\\Release\\Package\\PackageTmp$" />
+  </parameter>
+  <parameter name="PMSConnectionString-Web.config Connection String" description="" value="Data Source=SQL5066.site4now.net;Initial Catalog=DB_A6F4CB_innovationXL;User Id=DB_A6F4CB_innovationXL_admin;Password=El@112233#" tags="">
+    <parameterEntry kind="XmlFile" scope="C:\\Rafat\\Project\\PMS\\HRMS\\obj\\Release\\Package\\PackageTmp\\Web\.config$" match="/configuration/connectionStrings/add[@name='PMSConnectionString']/@connectionString" />
+  </parameter>
+</parameters>

@@ -1,0 +1,76 @@
+﻿<div class="page-content">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="portlet box portlet-blue">
+                <div class="portlet-header">
+                    <div class="caption">Notice Details </div>
+                    <div class="tools">
+                        <i class="fa fa-chevron-up"></i>
+                    </div>
+                </div>
+                <div class="portlet-body">
+                    <div class="form-horizontal">
+                        
+                        <div class="form-group collapse">
+                            <div class="col-md-5 ">
+                                <input type="text" id="CompanyID" name="CompanyID" class="form-control" />
+                                <input type="text" id="Sl" name="Sl" class="form-control"   />
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label style="margin-left: 15px" id="noticeText">
+                              
+                            </label>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<style type="text/css">
+   
+    .published-date {
+        font-style: italic;
+        color: #708090;
+        font-size: 11px;
+    }
+</style>
+
+
+
+<script type="text/javascript">
+
+    $(document).ready(function() {
+        var data = @Html.Raw(Json.Encode(ViewBag.NoticeDetails));
+        if (data != null) {
+            $("#CompanyID").val(data.CompanyID);
+            $("#Sl").val(data.Sl);
+            var $element = "";
+            $element += "<div class='officenotice'>";
+            $element += "<h6 style='margin-left:10px;font-weight:bolder;color:gray'>" + data.Title + "</h6>";
+            $element += "<p class='published-date' style='margin-left: 10px;margin-top:-10px'> Published on : " + data.PublishedDate + "</p>";
+            $element += "<p style='margin-left: 10px;margin-top:-10px'>" + data.NoticeBody + "</p>";
+            if (data.AttachedFileUrl != "") {
+                $element +=  '<a id="download-link" class="btn btn-blue btn-xs"><i class="fa fa-download"></i> Download</a>';
+            }
+            $element += "</div>";
+            $("#noticeText").append($element);
+        }
+
+
+        $('#download-link').click(function() {
+            var companyId = $('#CompanyID').val();
+            var sl = $('#Sl').val();
+            var url = '/PublishNotice/DownloadFile';
+            var extendedUrl = '?companyId=' + companyId + '&sl=' + sl;
+            window.location.href = url + extendedUrl;
+        });
+
+        });
+</script>

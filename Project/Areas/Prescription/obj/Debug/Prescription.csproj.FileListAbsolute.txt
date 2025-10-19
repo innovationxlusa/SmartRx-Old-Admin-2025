@@ -1,0 +1,12 @@
+C:\Rafat\Project\PMS\HRMS\bin\Prescription.dll.config
+C:\Rafat\Project\PMS\HRMS\bin\Prescription.dll
+C:\Rafat\Project\PMS\HRMS\bin\Prescription.pdb
+C:\Rafat\Project\PMS\HRMS\Areas\Prescription\obj\Debug\Prescription.csprojResolveAssemblyReference.cache
+C:\Rafat\Project\PMS\HRMS\Areas\Prescription\obj\Debug\Prescription.dll
+C:\Rafat\Project\PMS\HRMS\Areas\Prescription\obj\Debug\Prescription.pdb
+C:\Rafat\Project\PMS_NEW\Project\Areas\Prescription\obj\Debug\Prescription.csprojResolveAssemblyReference.cache
+C:\Rafat\Project\PMS_NEW\Project\bin\Prescription.dll.config
+C:\Rafat\Project\PMS_NEW\Project\bin\Prescription.dll
+C:\Rafat\Project\PMS_NEW\Project\bin\Prescription.pdb
+C:\Rafat\Project\PMS_NEW\Project\Areas\Prescription\obj\Debug\Prescription.dll
+C:\Rafat\Project\PMS_NEW\Project\Areas\Prescription\obj\Debug\Prescription.pdb
